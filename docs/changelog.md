@@ -1,0 +1,61 @@
+# Changelog
+
+One line per meaningful change, newest on top: `YYYY-MM-DD · area · what (doc)`.
+
+- 2026-11-29 · engine · Hay rebalanced: bale $100; a year of feeding = cow 5 / pig 3 / sheep 3 / chicken 1 bales, eaten in ONE click (`feedAnimal`); milk income = feed cost +20% (cow $600, pig/sheep $360, chicken $120). New helpers `hayFor`, `hayNeeded`; the farm notice says how many bales the animal eats (game-design.md, engine.md)
+- 2026-11-29 · engine/ui · Hungry animals and the random `vet` event now make an animal sick; the shop always has a Vet row with a Treat button per sick animal (`treatAnimal(state, id)`, cash only) (events.md, engine.md)
+- 2026-11-29 · engine · Removed the feed-first lock (D-29, team-agreed): `canAdvance()` returns true, so investing/buying/advancing never blocked by hunger; "needs first" now taught by the death consequence (CLAUDE.md, decisions.md)
+- 2026-11-29 · scene · Death cutscene (≤5s) when a cow leaves: B&W night graveyard, red blood splat (CC0), R.I.P. tombstone, zombie hand, horror sting (CC0); `DeathCutscene.jsx` + `GORE` flag (`?soft` = gentle) (farm-scene.md, assets.md)
+- 2026-11-29 · assets · Added `graveyard/` (segart) + `gore/` (CC0 blood + sting) + `computer/` (licence TBD) pixel/audio packs (assets.md)
+- 2026-11-29 · scenario · Scripted 10-year demo scenario (2002–2011): 12 real companies unlocking 4→6→8→all, scripted farm events, BREAKING NEWS bubble, sick cows (treat or die), cow price shocks, Nortel bankruptcy; 40 tests, sim on the scenario (database.md, data.md, demo.md, events.md, engine.md, decisions D-28)
+- 2026-11-29 · scene · Real `moo.ogg` on feed (Wikimedia, CC BY-SA 3.0, synth fallback); `sound.js` now decodes one-shot samples and prefers them over the synth (assets.md, farm-scene.md)
+- 2026-11-29 · scene · Ported the sound system onto the v2 scene: synth SFX (`sound.js`) + `useGameSounds` diff + `MuteButton`; replaced the pack's 26MB/31MB WAVs with `music_lite.wav` (~2MB) as the music loop (farm-scene.md, assets.md)
+- 2026-11-29 · kb · Judging sheet added: criteria, Q&A answers, demo script + stability checklist, originality + next steps, pitch structure; demo.md rewritten for v2 with a fixed seed; min retirement age 28 for a 3-year demo (judging.md, demo.md, decisions D-27)
+- 2026-11-29 · farm/engine · Start with 6 cows (max 12; was 3/8), 12 cow names, tests read `CONFIG.startingCows`; game cows roam their pen without name labels (hover pauses them for clicking); more decorative animals (7 pigs, 7 sheep, 8 hens, more bunnies, a fox, a second cat and mouse, 3 birds) (game-design.md, engine.md, farm-scene.md, assets.md, CLAUDE.md, README.md, demo.md, team.md)
+- 2026-11-29 · farm · Sprite animations rebuilt without CSS variables in keyframes/steps (fixes flickering in Safari): new `Sprite.jsx`, per-animal movement keyframes with literal values; farmer walk uses frames 1-2-3-2 (farm-scene.md)
+- 2026-11-29 · farm · Animated sprites everywhere: cows use move strips (hungry walk in place, fed wander the pen), eggs wobble, idle critters now move; the farmer walks out and waters the corn plot in a loop (farm-scene.md, assets.md)
+- 2026-11-29 · farm/ui · Pigs/Sheep/Chickens pens show decorative wandering animals until the engine has animal types; PixelOperator8 font files added (regular + bold); stock cards wrap with the wider font; fixed 'Last year: NaN%' in Computer.jsx (lastYearChange returns a number) (farm-scene.md, assets.md)
+- 2026-11-29 · farm · Decor layer: vegetable plots, tall grass, bushes, pumpkins, haystacks, props, nest; animated bunnies, cats, mouse, hens and flying birds (`src/scene/Decor.jsx`) (farm-scene.md, assets.md)
+- 2026-11-29 · farm/ui · Farm scene rebuilt with SuperRetroRanch crops: tiled grass, farmhouse, 4 fenced pens (9-slice dirt + fence), trees/rocks/props, Stocks & Bank board with spinning coin, hay counter; farm CSS moved to `src/scene/Farm.css` (farm-scene.md, assets.md)
+- 2026-11-29 · design · No setup page: start at 25 with $10,000, retire at 65 with a $1M goal by default; intro only states age and assets (game-design.md, engine.md, app-shell.md, decisions D-26)
+- 2026-11-29 · all · v2 playable: setup screen with goal difficulty, HUD with age + goal bar, market stalls with last year's change + news + split bar, results, retirement summary; extras.json overlay (inflation, recaps, kid texts, 30 news, 7 events); v1 data files and compat aliases removed; played end to end in Chrome (modules/*, data.md, database.md, engine.md, game-design.md, decisions D-23–D-25)
+- 2026-11-29 · engine · v2 implemented: setup choices (start year, retirement age, goal $250k–$5M), hidden years, 4 random companies/year, random events, retirement summary (won / reasons / education), database.js auto-detecting the data team's file, 27 tests, sim retuned (engine.md, game-design.md, database.md, decisions D-20–D-22)
+- 2026-11-29 · design · v2: endless game with retirement goal + farmer age, hidden real years ≈2000–2010, 4 random companies per year, random events, database-driven with validation (game-design.md, database.md, engine.md, CLAUDE.md, architecture.md, team.md, decisions D-15–D-19)
+- 2026-11-29 · kb · /kb-sync after engine: removed stub/todo wording, simulate.mjs in folder map (engine.md, architecture.md, team.md)
+- 2026-11-29 · kb · kb:check no longer flags architecture.md on every src change (uses most-specific rule per file) (kb-maintenance.md)
+- 2026-11-29 · engine · All rules implemented (feeding lock, vet cascade, calf, hunger, milk, interest, stocks, inflation, feed shock, score, lessons); 22 tests; `npm run sim` balance check (engine.md, game-design.md)
+- 2026-11-29 · team · Enforced ownership on 4 branches (`ui`, `data`, `job-engine`, `job-farm`): PreToolUse block, blocking pre-commit, request inboxes, union-merged logs, `kb:status`, single `/job` skill, UI + data briefs; game sounds owned by the farm (team.md, kb-maintenance.md, jobs/*)
+- 2026-11-29 · team · Real split: #1 UI, #2 data, #3 `/job-engine`, #4 `/job-farm`; agent briefs + skills; one fixed scenario, randomness later (team.md, jobs/*, decisions.md)
+- 2026-11-29 · kb · Stop guard also checks git for uncommitted code without doc changes (catches Bash/IDE edits); `-uall` fix (kb-maintenance.md)
+- 2026-11-29 · all · Realigned to the team design doc: engine.js/screens/scene/rounds.json layout, ZM/AMZN/DE/DAL, scripted events, new economy (all docs)
+- 2026-11-29 · engine · Contract stubs + `createInitialState`; 15-test spec with `todo` markers; `fakeState.js` + `?fake` (engine.md)
+- 2026-11-29 · screens/scene · Placeholder screens + emoji farm wired to the engine via `act()` (modules/*)
+- 2026-11-29 · data · `rounds.json` 2020–2022 + `companies.json` (estimates, unverified) (data.md)
+- 2026-11-29 · kb · Knowledge base, CLAUDE.md, README, auto-sync hooks, `/kb-sync`, pre-commit (kb-maintenance.md)
+- 2026-11-29 · setup · Vite + React 19 scaffold, `npm test`, `kb:check` (setup.md)
+- 2026-11-29 — Tutorial: big farmer + bubble guides year 1 (`docs/modules/tutorial.md`)
+- 2026-11-29: vet is decided in the shop (Vet section, cash only, no auto-savings); unvisited vet = not treated
+- 2026-11-29: all company names (and brand mentions in news) replaced by fictional kid-friendly names; tickers unchanged
+- 2026-11-29: share price per company + buy by 1/5/10 shares in the Farm Computer (buyShares, sharePrice)
+- 2026-11-29: news = two old-newspaper pages, no modal; year 1 offers Sunny Oil (energy) instead of Mega Soft (tech, now from year 4)
+- 2026-11-29: news: removed Farm diary + Around the world strips; basket papers use the old pixel newspaper sprites
+- 2026-11-29: news = ONE newspaper, click to flip between Tech and Energy
+- 2026-11-29: news = ONE page with Tech + Energy sections (no flipping)
+- 2026-11-29: tutorial texts shorter + about learning money choices (not getting rich); smaller bubble
+- 2026-11-29: news screen shows only the current year's news
+- 2026-11-29 — Results: total stocks gain/loss ($ and %) row (`lastResults.stocksTotal`).
+- 2026-11-29 — Vet price lowered to $500 (config, scenario, extras).
+- 2026-11-29 — Cow price $1,000; Results shows stocks you did not buy (`lastResults.missed`).
+- 2026-11-29 — Cow price $800.
+- 2026-11-29 — Farm: a **Feed all** button per animal pen (`feedType`).
+- 2026-11-29 — Scripted scenario starts with 1 cow, 2 pigs, 1 sheep, 3 chickens (`startingAnimals`).
+- 2026-11-29 — Scripted scenario start roster: 3 cows, 2 pigs, 2 sheep, 3 chickens.
+- 2026-11-29 — Game over when no animal is left (`isGameOver`, `summarizeGameOver`, End + Results screens, D-30 reverses D-22); test bots now treat sick animals and keep a hay reserve.
+- 2026-11-29 — Results: removed the 'Stocks you did not buy' section (and `lastResults.missed`); the market still shows each company's last-year change.
+- 2026-11-29 — Event popup: the sick-cow 'Go to the shop' button grows with its text (no more overflow).
+- 2026-11-29 — Farm: when several animals die at once, every one gets its death cutscene in turn (queue in Farm.jsx).
+- 2026-11-29 — Fix: End screen crashed (blank green page) because `money` was no longer imported after the coin-icon change; it now imports it from Money.jsx. This also affected the retirement summary.
+- 2026-11-29 — Game over screen redesigned: night graveyard, one tombstone, one lesson, Try again (no data tables).
+- 2026-11-29 — Farm: all animals that die together share ONE death cutscene (replaces the one-after-the-other queue).
+- 2026-11-29 — Fix: the recap title said 'Year 0' after the first year; it now uses `lastResults.turn` (Year 1, 2, …).
+- 2026-11-30 — README rewritten for the public repo: hero GIF from the pitch deck, gameplay GIF, 8 screenshots, English renders of 5 slides (`.github/readme/`), architecture + team-process sections, full asset credits.

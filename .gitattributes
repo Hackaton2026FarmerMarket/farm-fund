@@ -1,0 +1,4 @@
+# Append-only docs: when two branches both add lines, git keeps both instead of conflicting.
+docs/changelog.md merge=union
+docs/decisions.md merge=union
+docs/requests/*.md merge=union

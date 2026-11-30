@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farm Fund — Pitch</title>
+<link rel="icon" href="favicon.svg">
+<!--
+  Farm Fund pitch deck. Self-contained: no build, no JS library, no network.
+  Open it with the dev server (http://localhost:5173/pitch.html), from the
+  production build (dist/pitch.html), or straight from disk.
+  Keys: → / Space / click = next · ← = back · F = fullscreen · Home/End
+  Assets: public/assets (SuperRetroRanch, credit "Gif"; PixelOperator8, CC0).
+-->
+<style>
+  @font-face { font-family: Pixel; src: url('assets/fonts/PixelOperator8.ttf') format('truetype'); }
+  @font-face { font-family: Pixel; src: url('assets/fonts/PixelOperator8-Bold.ttf') format('truetype'); font-weight: bold; }
+
+  :root {
+    --paper: #fff7e0;
+    --ink: #3b2f22;
+    --muted: #8a7a66;
+    --line: #e6d9b8;
+    --grass: #5a9e3e;
+    --good: #3c9a3c;
+    --bad: #c0492f;
+    --gold: #d9a420;
+    --pixel: Pixel, ui-monospace, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #2c2419;
+    color: var(--ink);
+    font-family: var(--sans);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, .px { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+  /* ---------- 16:9 stage, scaled to fit any screen ---------- */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform-origin: 0 0;
+  }
+  .slide {
+    position: absolute; inset: 0;
+    background: var(--paper);
+    padding: 72px 96px;
+    display: flex; flex-direction: column;
+    opacity: 0; visibility: hidden;
+    transition: opacity .35s ease, visibility .35s;
+    overflow: hidden;
+  }
+  .slide.on { opacity: 1; visibility: visible; }
+  .slide.grass { background: url('assets/scene/grass.png') 0 0 / 48px 48px; color: #fff; }
+
+  /* ---------- type ---------- */
+  .kicker { font: bold 13px var(--pixel); letter-spacing: .08em; text-transform: uppercase; color: var(--grass); margin-bottom: 22px; }
+  h1, h2 { font-family: var(--pixel); font-weight: bold; line-height: 1.25; letter-spacing: -.01em; }
+  h1 { font-size: 56px; white-space: nowrap; }
+  h2 { font-size: 38px; max-width: 960px; }
+  .lead { font-size: 26px; line-height: 1.45; color: var(--muted); max-width: 860px; margin-top: 22px; }
+  .lead b { color: var(--ink); font-weight: 600; }
+  .foot { margin-top: auto; font-size: 15px; color: var(--muted); }
+  .center { align-items: center; justify-content: center; text-align: center; }
+  .center .lead { margin-left: auto; margin-right: auto; }
+
+  /* ---------- sprites ---------- */
+  .sprite { display: inline-block; overflow: hidden; position: relative; vertical-align: bottom; }
+  .sprite > img { position: absolute; left: 0; top: 0; height: 100%; animation: strip steps(4) infinite; }
+  @keyframes strip { to { transform: translateX(-100%); } }
+  .s4 > img { width: 400%; }
+  .farmer {
+    display: inline-block;
+    width: 96px; height: 96px;
+    background: url('assets/scene/critters/farmer.png') 0 0 / 288px 1152px;
+    animation: farmer .6s steps(3) infinite;
+  }
+  @keyframes farmer { to { background-position: -288px 0; } }
+  .coin {
+    width: 40px; height: 40px;
+    background: url('assets/scene/coin_spin.png') 0 0 / 320px 40px;
+    animation: coin .8s steps(8) infinite; display: inline-block;
+  }
+  @keyframes coin { to { background-position: -320px 0; } }
+  .bob { animation: bob 1.6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-6px); } }
+
+  /* ---------- title slide ---------- */
+  .title-card {
+    background: var(--paper); color: var(--ink);
+    padding: 48px 64px; border-radius: 6px;
+    box-shadow: 0 0 0 6px #6b4a2b, 0 18px 0 6px rgba(0,0,0,.18);
+    text-align: center; max-width: 760px;
+  }
+  .title-card h1 { display: flex; align-items: center; justify-content: center; gap: 18px; }
+  .title-card .lead { margin-top: 16px; font-size: 22px; }
+  /* ---------- hero (slide 1): a living farm ---------- */
+  .hero { padding: 0; align-items: center; }
+  .hero .title-card { margin-top: 62px; position: relative; z-index: 3; }
+  .hero .prop, .hero .roam, .hero .pen, .hero .field, .hero .fly { position: absolute; }
+  /* roam = an invisible track (its width = how far the animal walks);
+     .face = the walker: walks to the end, turns, walks back. Keyframes use plain values (Safari-safe). */
+  .roam { height: 1px; z-index: 2; }
+  .face { position: absolute; left: 0; top: 0; display: block; animation: wander 10s linear infinite, face 10s linear infinite; }
+  @keyframes wander { 0% { left: 0; } 47%, 53% { left: 100%; } 97%, 100% { left: 0; } }
+  @keyframes face { 0%, 49.9% { transform: scaleX(1); } 50%, 100% { transform: scaleX(-1); } }
+  .pen {
+    border: 48px solid transparent;
+    border-image: url('assets/scene/fence_9.png') 16 fill / 48px;
+    box-sizing: border-box; overflow: visible; z-index: 1;
+  }
+  .pen > .roam, .pen > .rise { position: absolute; }
+  .field {
+    left: 560px; top: 612px; width: 560px; height: 130px; padding: 0 8px 30px;
+    border: 48px solid transparent; border-bottom: 0;
+    border-image: url('assets/scene/dirt_9.png') 16 16 0 16 fill / 48px 48px 0 48px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .field > img { width: 48px; }
+  .farmer.side { background-position: 0 -96px; animation-name: farmer-side; }
+  @keyframes farmer-side { from { background-position: 0 -96px; } to { background-position: -288px -96px; } }
+  .fly { left: -60px; z-index: 4; animation: fly linear infinite; }
+  @keyframes fly { from { left: -60px; } to { left: 1340px; } }
+  .fly > .sprite { animation: glide 2.4s ease-in-out infinite; }
+  @keyframes glide { 50% { transform: translateY(18px); } }
+  .peck { animation: peck 1.4s steps(1) infinite; transform-origin: 50% 100%; }
+  @keyframes peck { 0%, 60% { transform: rotate(0); } 70%, 90% { transform: rotate(22deg) translateY(4px); } }
+  .rise { position: absolute; opacity: 0; animation: coin .8s steps(8) infinite, rise 4.4s ease-out infinite; animation-delay: 0s, var(--r); }
+  @keyframes rise { 0% { opacity: 0; transform: translateY(0) scale(.6); } 15% { opacity: 1; transform: translateY(-14px) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-120px) scale(1); } }
+
+  /* entrance: replays every time slide 1 becomes active */
+  .slide.on .enter { animation: drop .8s cubic-bezier(.3, 1.6, .5, 1) both; }
+  @keyframes drop { from { opacity: 0; transform: translateY(-60px) scale(.94); } to { opacity: 1; transform: none; } }
+  .slide.on .pop { animation: pop .5s cubic-bezier(.3, 1.8, .5, 1) both; animation-delay: var(--d, 0s); }
+  .slide.on .peck.pop { animation: pop .5s cubic-bezier(.3, 1.8, .5, 1) both, peck 1.4s steps(1) 1.6s infinite; animation-delay: var(--d, 0s), 1.6s; }
+  @keyframes pop { from { opacity: 0; transform: translateY(24px) scale(.4); } to { opacity: 1; transform: none; } }
+
+  /* ---------- asset library (last slide) ---------- */
+  .library { padding: 44px 64px 36px; }
+  .library h2 { font-size: 30px; }
+  .lib { margin-top: 18px; display: grid; grid-template-columns: 120px 1fr; row-gap: 8px; }
+  .lib > .g { font: bold 12px var(--pixel); color: var(--grass); text-transform: uppercase; padding-top: 14px; border-top: 1px solid var(--line); }
+  .lib > .items { display: flex; flex-wrap: wrap; gap: 4px 6px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .asset { width: 56px; text-align: center; }
+  .asset .pic { height: 42px; display: flex; align-items: flex-end; justify-content: center; }
+  .asset .nm { font-size: 9.5px; line-height: 1.2; color: var(--muted); margin-top: 3px; word-break: break-word; }
+  .scene { position: absolute; left: 0; right: 0; bottom: 34px; height: 150px; pointer-events: none; }
+  .scene > * { position: absolute; bottom: 0; }
+  .walk { animation: walk 22s linear infinite; }
+  @keyframes walk { from { left: -140px; } to { left: 1300px; } }
+
+  /* ---------- grids ---------- */
+  .cols { display: grid; gap: 28px; margin-top: 52px; }
+  .c3 { grid-template-columns: repeat(3, 1fr); }
+  .c5 { grid-template-columns: repeat(5, 1fr); gap: 18px; }
+  .c5 .ico { height: 72px; }
+  .card { border-top: 3px solid var(--ink); padding-top: 18px; }
+  .card .ico { height: 56px; display: flex; align-items: flex-end; margin-bottom: 16px; }
+  .card h3 { font: bold 17px/1.35 var(--pixel); margin-bottom: 10px; }
+  .card p { font-size: 18px; line-height: 1.45; color: var(--muted); }
+
+  /* year loop */
+  .loop { display: flex; align-items: flex-start; margin: auto 0; padding-bottom: 40px; }
+  .step { flex: 1; text-align: center; padding: 0 8px; }
+  .step .ico { height: 72px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 18px; }
+  .step .n { font: bold 13px var(--pixel); color: var(--grass); }
+  .step h3 { font: bold 18px var(--pixel); margin: 8px 0; }
+  .step p { font-size: 16px; line-height: 1.4; color: var(--muted); }
+  .arrow { font: 26px var(--pixel); color: var(--line); padding-top: 36px; }
+  .lock { display: inline-block; margin-top: 10px; font: bold 11px var(--pixel); color: var(--bad); border: 2px solid var(--bad); border-radius: 4px; padding: 3px 7px; }
+
+  /* timeline */
+  .timeline { margin-top: 44px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px 24px; }
+  .tl { border-left: 3px solid var(--line); padding-left: 14px; }
+  .tl .y { font: bold 12px var(--pixel); color: var(--muted); }
+  .tl b { display: block; font-size: 18px; font-weight: 600; margin-top: 6px; line-height: 1.3; }
+  .tl.hot { border-color: var(--bad); }
+  .tl.hot .y { color: var(--bad); }
+  .tags { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag { font-size: 16px; border: 2px solid var(--line); border-radius: 999px; padding: 5px 14px; }
+
+  /* debrief mock */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; flex: 1; }
+  .debrief {
+    border: 3px solid #6b4a2b; border-radius: 6px; background: #fff;
+    padding: 28px 32px; box-shadow: 0 10px 0 rgba(0,0,0,.08);
+  }
+  .debrief .t { font: bold 18px var(--pixel); }
+  .debrief .big { font: bold 34px var(--pixel); color: var(--bad); margin: 12px 0 4px; }
+  .debrief .sub { color: var(--muted); font-size: 16px; }
+  .debrief ul { list-style: none; padding: 0; margin: 20px 0; border-top: 1px solid var(--line); }
+  .debrief li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
+  .debrief li::before { content: "✕ "; color: var(--bad); font-weight: 700; }
+  .debrief .tip { background: #fdf1cc; border-radius: 4px; padding: 12px 14px; font-size: 16px; }
+
+  /* tech */
+  .stats { display: flex; gap: 64px; margin-top: 48px; }
+  .stat .v { font: bold 54px var(--pixel); }
+  .stat .l { font-size: 17px; color: var(--muted); margin-top: 6px; max-width: 200px; }
+  .flow { margin-top: 56px; display: flex; align-items: center; gap: 18px; font-size: 18px; }
+  .box { border: 2px solid var(--ink); border-radius: 6px; padding: 14px 20px; background: #fff; }
+  .box small { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .flow .arrow { padding: 0; }
+
+  /* lists */
+  .rows { margin-top: 44px; border-top: 2px solid var(--ink); max-width: 1000px; }
+  .row { display: grid; grid-template-columns: 380px 1fr; gap: 32px; padding: 20px 0; border-bottom: 1px solid var(--line); font-size: 20px; }
+  .row b { font-weight: 600; }
+  .row span { color: var(--muted); }
+
+  /* demo */
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    margin-top: 40px; padding: 16px 28px;
+    font: bold 18px var(--pixel); color: var(--ink); text-decoration: none;
+    background: var(--paper); border: 3px solid #6b4a2b; border-radius: 6px;
+    box-shadow: 0 6px 0 #6b4a2b; transition: transform .1s, box-shadow .1s;
+  }
+  .btn:hover { transform: translateY(2px); box-shadow: 0 4px 0 #6b4a2b; }
+  .btn:active { transform: translateY(6px); box-shadow: 0 0 0 #6b4a2b; }
+
+
+  /* ---------- accroche (slide 2, juste après le titre): the Bitcoin question ---------- */
+  .hook .kicker { color: var(--grass); }
+  .hook h2 { font-size: 46px; line-height: 1.3; max-width: 1040px; }
+  .hook h2 q { color: #a8740c; quotes: "\00AB\00A0" "\00A0\00BB"; }
+  .hook .lead { color: #cdbf9f; }
+  .hook .lead b { color: var(--paper); }
+  .hands { display: flex; gap: 22px; margin-top: auto; align-items: flex-end; font-size: 54px; }
+  .slide.on .hands > span { animation: pop .5s cubic-bezier(.3, 1.8, .5, 1) both, wave 1.2s ease-in-out infinite; animation-delay: var(--d), calc(var(--d) + .5s); }
+  @keyframes wave { 50% { transform: rotate(-14deg) translateY(-6px); } }
+
+  /* stack technique */
+  .stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 32px; margin-top: 34px; }
+  .stack .card { padding-top: 12px; }
+  .stack .card h3 { margin-bottom: 6px; }
+  .stack .card p { font-size: 15px; }
+  .stack .card p b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- chrome ---------- */
+  .progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--gold); transition: width .35s ease; z-index: 5; }
+  .count { position: fixed; right: 18px; bottom: 14px; font: 11px var(--pixel); color: #a8987f; z-index: 5; user-select: none; }
+  .nav { position: fixed; top: 0; bottom: 0; width: 18%; z-index: 4; cursor: pointer; }
+  .nav.prev { left: 0; } .nav.next { right: 0; }
+  @media print {
+    body { background: none; overflow: visible; }
+    .stage { position: static; transform: none !important; }
+    .slide { position: relative; opacity: 1; visibility: visible; page-break-after: always; }
+    .progress, .count, .nav { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+
+  <!-- 1 · Title: a living farm, built from the game's own sprites (3× scale) -->
+  <section class="slide grass hero">
+    <!-- sky band: birds -->
+    <div class="fly" style="top:34px;animation-duration:17s"><span class="sprite s4" style="width:48px;height:60px"><img src="assets/scene/critters/bird_fly.png" alt="" style="animation-duration:.4s"></span></div>
+    <div class="fly" style="top:250px;animation-duration:23s;animation-delay:-11s"><span class="sprite s4" style="width:36px;height:45px"><img src="assets/scene/critters/bird_fly.png" alt="" style="animation-duration:.45s"></span></div>
+
+    <div class="title-card enter">
+      <h1><span class="coin"></span>Farm Fund<span class="coin"></span></h1>
+      <p class="lead">Un jeu de ferme pour apprendre à gérer son argent<br>avec de vraies entreprises et une vraie histoire boursière.</p>
+    </div>
+
+    <!-- background props -->
+    <img class="prop pop" src="assets/scene/tree_small.png"        style="left:96px;top:330px;width:96px;--d:.30s">
+    <img class="prop pop" src="assets/scene/tree_big.png"          style="left:-24px;top:372px;width:144px;--d:.35s">
+    <img class="prop pop" src="assets/scene/farmhouse.png"         style="left:150px;top:362px;width:192px;--d:.45s">
+    <img class="prop pop" src="assets/scene/lamp.png"              style="left:350px;top:410px;width:48px;--d:.55s">
+    <img class="prop pop" src="assets/scene/well.png"              style="left:398px;top:440px;width:96px;--d:.60s">
+    <img class="prop pop" src="assets/scene/barrel_water.png"      style="left:110px;top:478px;width:48px;--d:.65s">
+    <img class="prop pop" src="assets/scene/sign_wheat.png"        style="left:320px;top:520px;width:48px;--d:.70s">
+    <img class="prop pop" src="assets/scene/tree_big_orange.png"   style="left:1150px;top:360px;width:144px;--d:.40s">
+    <img class="prop pop" src="assets/scene/tree_small_orange.png" style="left:1080px;top:332px;width:96px;--d:.38s">
+    <img class="prop pop" src="assets/scene/crops/haystack.png"    style="left:990px;top:420px;width:54px;--d:.75s">
+    <img class="prop pop" src="assets/scene/crops/haystack.png"    style="left:1040px;top:440px;width:54px;--d:.80s">
+    <img class="prop pop" src="assets/scene/rock_1.png"            style="left:40px;top:560px;width:48px;--d:.9s">
+    <img class="prop pop" src="assets/scene/rock_2.png"            style="left:960px;top:560px;width:48px;--d:.9s">
+
+    <!-- the pen: animals roam, coins grow out of it -->
+    <div class="pen pop" style="left:512px;top:372px;width:470px;height:224px;--d:.5s">
+      <div class="roam" style="left:0;top:-30px;width:270px"><span class="face" style="animation-duration:14s"><span class="sprite s4" style="width:96px;height:96px"><img src="assets/sprites/cow/cow_01_brown_move_right_32x32_4frames.png" alt="" style="animation-duration:.7s"></span></span></div>
+      <div class="roam" style="left:30px;top:14px;width:240px"><span class="face" style="animation-duration:11s;animation-delay:-6s"><span class="sprite s4" style="width:96px;height:96px"><img src="assets/scene/critters/sheep_walk.png" alt="" style="animation-duration:.6s"></span></span></div>
+      <div class="roam" style="left:0;top:44px;width:250px"><span class="face" style="animation-duration:9s;animation-delay:-2s"><span class="sprite s4" style="width:96px;height:96px"><img src="assets/scene/critters/pig_walk.png" alt="" style="animation-duration:.5s"></span></span></div>
+      <div class="roam" style="left:170px;top:70px;width:130px"><span class="face" style="animation-duration:6s;animation-delay:-3s"><span class="sprite s4" style="width:72px;height:72px"><img src="assets/scene/critters/piglet_walk.png" alt="" style="animation-duration:.4s"></span></span></div>
+      <div class="roam" style="left:110px;top:4px;width:210px"><span class="face" style="animation-duration:8s;animation-delay:-5s"><span class="sprite s4" style="width:48px;height:48px"><img src="assets/scene/critters/lamb_walk.png" alt="" style="animation-duration:.45s"></span></span></div>
+      <span class="rise coin" style="left:90px;top:20px;--r:0s"></span>
+      <span class="rise coin" style="left:230px;top:50px;--r:1.1s"></span>
+      <span class="rise coin" style="left:340px;top:10px;--r:2.2s"></span>
+      <span class="rise coin" style="left:160px;top:90px;--r:3.0s"></span>
+    </div>
+
+    <!-- chickens by the nest -->
+    <img class="prop pop" src="assets/scene/critters/nest.png" style="left:1110px;top:520px;width:48px;--d:1s">
+    <span class="prop pop sprite s4" style="left:1112px;top:500px;width:48px;height:60px;--d:1.05s"><img src="assets/scene/critters/egg_wobble.png" alt="" style="animation-duration:.9s"></span>
+    <span class="prop pop peck" style="left:1040px;top:520px;--d:1.1s"><img src="assets/scene/critters/bird_idle.png" width="48" alt=""></span>
+    <span class="prop pop peck" style="left:1180px;top:540px;--d:1.15s"><img src="assets/scene/critters/bird_idle.png" width="48" alt="" style="transform:scaleX(-1)"></span>
+
+    <!-- bench + sleeping cat -->
+    <img class="prop pop" src="assets/scene/bench.png" style="left:440px;top:558px;width:96px;--d:.85s">
+    <span class="prop pop sprite" style="left:464px;top:516px;width:48px;height:60px;--d:.95s"><img src="assets/scene/critters/cat_sleep.png" alt="" style="width:200%;animation:strip 1.8s steps(2) infinite"></span>
+
+    <!-- the farmer walks the path -->
+    <div class="roam" style="left:150px;top:530px;width:200px"><span class="face" style="animation-duration:12s;animation-delay:-4s"><span class="farmer side"></span></span></div>
+
+    <!-- crop field -->
+    <div class="field pop" style="--d:.7s">
+      <img src="assets/scene/crops/wheat.png"><img src="assets/scene/crops/corn.png"><img src="assets/scene/crops/pumpkin.png">
+      <img src="assets/scene/crops/carrot.png"><img src="assets/scene/crops/cauliflower.png"><img src="assets/scene/crops/tomato.png">
+      <img src="assets/scene/crops/lettuce.png"><img src="assets/scene/crops/beetroot.png"><img src="assets/scene/crops/berry.png">
+    </div>
+
+    <!-- small runners in front -->
+    <div class="roam" style="left:30px;top:600px;width:60px"><span class="face" style="animation-duration:7s"><span class="sprite s4" style="width:48px;height:60px"><img src="assets/scene/critters/bunny_hop.png" alt="" style="animation-duration:.5s"></span></span></div>
+    <div class="roam" style="left:120px;top:640px;width:260px"><span class="face" style="animation-duration:5s;animation-delay:-1s"><span class="sprite s4" style="width:48px;height:60px"><img src="assets/scene/critters/mouse_run.png" alt="" style="animation-duration:.3s"></span></span></div>
+  </section>
+
+  <!-- 2 · Accroche : la question (la poser, attendre les mains) -->
+  <section class="slide hook">
+    <div class="kicker">Petite question</div>
+    <h2>Levez la main si vous avez déjà pensé :<br><q>J'aurais dû acheter du Bitcoin quand j'avais 10 ans.</q></h2>
+    <div class="hands">
+      <span style="--d:.6s">✋</span><span style="--d:.8s">🙋</span><span style="--d:1s">✋</span><span style="--d:1.2s">🙋‍♂️</span><span style="--d:1.4s">✋</span>
+      <span class="coin" style="margin-left:auto"></span>
+    </div>
+  </section>
+
+  <!-- 2 · Problem -->
+  <section class="slide">
+    <div class="kicker">Le problème</div>
+    <h2>On s’exerce rarement aux décisions financières avant qu’elles coûtent cher.</h2>
+    <p class="lead">Épargner, diversifier, faire face aux imprévus, l’inflation : on nous les présente comme des <b>règles à retenir</b>, jamais comme des <b>choix à vivre</b>. Et la première vraie erreur coûte souvent cher, à tout âge.</p>
+    <div class="foot" style="display:flex;align-items:flex-end;gap:24px">
+      <span class="farmer px"></span>
+      <span>Voici notre fermier : 25 ans, 10 000 $, quelques animaux… et chaque décision a un impact.</span>
+    </div>
+  </section>
+
+  <!-- 4 · A year -->
+  <section class="slide">
+    <div class="kicker">Comment on joue</div>
+    <h2>Un tour = une année dans la vie du fermier.</h2>
+    <div class="loop">
+      <div class="step">
+        <div class="ico" style="font-size:52px">📰</div>
+        <div class="n">01</div><h3>Lire</h3>
+        <p>Les nouvelles donnent des indices. Jamais les réponses.</p>
+      </div>
+      <div class="arrow">›</div>
+      <div class="step">
+        <div class="ico"><img src="assets/scene/hay.png" width="56" class="bob"></div>
+        <div class="n">02</div><h3>Nourrir</h3>
+        <p>Acheter du foin, nourrir chaque animal.</p>
+        <span class="lock">BLOQUE LE RESTE</span>
+      </div>
+      <div class="arrow">›</div>
+      <div class="step">
+        <div class="ico"><span class="coin" style="width:56px;height:56px;background-size:448px 56px;animation-name:coin56"></span></div>
+        <div class="n">03</div><h3>Décider</h3>
+        <p>Acheter des animaux, épargner à 3 % ou investir en bourse.</p>
+      </div>
+      <div class="arrow">›</div>
+      <div class="step">
+        <div class="ico"><img src="assets/sprites/cow/cow_01_purple_idle_down_32x32.png" width="64"></div>
+        <div class="n">04</div><h3>Imprévu</h3>
+        <p>Une nouvelle choc et un événement à la ferme : un veau, une sécheresse, le vétérinaire.</p>
+      </div>
+      <div class="arrow">›</div>
+      <div class="step">
+        <div class="ico"><span class="farmer px" style="width:72px;height:72px;background-size:216px 864px;animation-name:farmer72"></span></div>
+        <div class="n">05</div><h3>Résultats</h3>
+        <p>Un an plus tard : ce qui s’est passé et l’impact de vos choix.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · Demo -->
+  <section class="slide grass center">
+    <div class="title-card">
+      <div class="kicker" style="color:var(--grass)">Démo en direct</div>
+      <h1 style="font-size:48px">On joue !</h1>
+      <p class="lead">Dix années scénarisées, la même partie à chaque fois.</p>
+      <a class="btn" href="./" target="_blank" rel="noopener"><span class="coin" style="width:24px;height:24px;background-size:192px 24px;animation-name:coin24"></span>Ouvrir le jeu</a>
+    </div>
+    <div class="scene" style="height:110px">
+      <span class="sprite s4 walk" style="width:96px;height:96px;animation-duration:16s"><img src="assets/sprites/cow/cow_01_brown_move_right_32x32_4frames.png" alt=""></span>
+      <span class="sprite s4 walk" style="width:48px;height:60px;animation-duration:12s;animation-delay:-5s"><img src="assets/scene/critters/bunny_hop.png" alt=""></span>
+    </div>
+  </section>
+
+  <!-- 6 · Lessons -->
+  <section class="slide">
+    <div class="kicker">Ce qu’on apprend</div>
+    <h2>Cinq leçons qu’on vit au lieu de les lire.</h2>
+    <div class="cols c5">
+      <div class="card"><div class="ico"><img src="assets/scene/hay.png" width="56"></div><h3>Les besoins d’abord</h3><p>Nourrir le troupeau avant de prendre des risques.</p></div>
+      <div class="card"><div class="ico"><img src="assets/scene/chest.png" width="64"></div><h3>Un fonds d’urgence</h3><p>Un coussin évite de vendre au pire moment.</p></div>
+      <div class="card"><div class="ico"><span class="sprite s4" style="width:56px;height:70px"><img src="assets/scene/critters/egg_wobble.png" alt="" style="animation-duration:.8s"></span></div><h3>Plusieurs paniers</h3><p>Un pari chanceux peut se retourner contre vous.</p></div>
+      <div class="card"><div class="ico"><img src="assets/scene/sack.png" width="64"></div><h3>L’inflation est réelle</h3><p>Le foin coûte plus cher chaque année. L’argent qui dort fond.</p></div>
+      <div class="card"><div class="ico"><img src="assets/scene/tree_big.png" width="72"></div><h3>Le temps travaille</h3><p>Commencer tôt, rester constant.</p></div>
+    </div>
+  </section>
+
+  <!-- 7 · Stack technique -->
+  <section class="slide">
+    <div class="kicker">Sous le capot</div>
+    <h2 style="font-size:34px">Une stack simple, des règles strictes.</h2>
+    <div class="flow" style="margin-top:22px">
+      <div class="box"><b>data/*.json</b><small>entreprises, nouvelles, événements</small></div><span class="arrow">›</span>
+      <div class="box"><b>engine.js</b><small>fonctions pures : état → nouvel état</small></div><span class="arrow">›</span>
+      <div class="box"><b>App.jsx</b><small>le seul setState</small></div><span class="arrow">›</span>
+      <div class="box"><b>écrans + ferme</b><small>affichage seulement</small></div>
+    </div>
+    <div class="stack" style="margin-top:22px;gap:16px 32px">
+      <div class="card"><h3>Interface</h3><p><b>React 19</b> + <b>Vite 8</b>, JavaScript simple. CSS pur pour le pixel art et les animations.</p></div>
+      <div class="card"><h3>Moteur pur</h3><p>Aucun React dedans : testable dans Node. <b>useState</b> + <b>act(fn)</b>, pas de Redux.</p></div>
+      <div class="card"><h3>Tout dans config.js</h3><p>Prix, lait, taux, âge : on rééquilibre sans toucher au code.</p></div>
+      <div class="card"><h3>Données en JSON</h3><p>Précalculées, hors ligne. Une surcouche <b>extras.json</b> et un scénario de 10 ans.</p></div>
+      <div class="card"><h3>Validation</h3><p><b>validateDatabase()</b> tourne dans les tests : une donnée cassée fait échouer le build, pas la démo.</p></div>
+      <div class="card"><h3>Hasard à graine</h3><p><b>mulberry32</b> dans l’état, jamais <b>Math.random</b>. Même graine, même partie.</p></div>
+      <div class="card"><h3>Qualité</h3><p><b>47 tests</b> (runner natif de Node) et un simulateur qui joue 5 stratégies.</p></div>
+      <div class="card"><h3>Navigateur</h3><p>Sauvegarde <b>localStorage</b> versionnée, sons <b>Web Audio API</b>, année jamais affichée.</p></div>
+      <div class="card"><h3>Équipe &amp; déploiement</h3><p>1 branche et 1 dossier par rôle, hooks et doc synchronisée. Site statique <b>Vercel</b>, sans backend.</p></div>
+    </div>
+  </section>
+
+  <!-- 12 · Thanks -->
+  <section class="slide grass center">
+    <div class="title-card">
+      <h1 style="font-size:52px">Merci !</h1>
+      <p class="lead">Les besoins d’abord · Un fonds d’urgence · Plusieurs paniers<br>L’inflation est réelle · Commencer tôt</p>
+      <p style="margin-top:28px;font:bold 16px var(--pixel)">Des questions ?</p>
+    </div>
+    <div class="scene" style="height:110px">
+      <img src="assets/scene/tree_small.png" style="left:120px;width:96px">
+      <span class="farmer px" style="left:560px"></span>
+      <img src="assets/scene/tree_small_orange.png" style="right:120px;width:96px">
+    </div>
+    <p style="position:absolute;bottom:8px;left:0;right:0;font-size:12px;color:rgba(255,255,255,.7)">Graphismes : SuperRetroRanch par Gif · Police : PixelOperator8 (CC0)</p>
+  </section>
+
+  <!-- 13 · Asset library: every sprite the scenes can use (rendered from ASSETS below) -->
+  <section class="slide library">
+    <div class="kicker">Annexe · bibliothèque graphique</div>
+    <h2>Tout le décor de la ferme, prêt à l’emploi.</h2>
+    <div class="lib" id="lib"></div>
+    <p class="foot" style="margin-top:14px">public/assets/scene + sprites · SuperRetroRanch par Gif · plus 3 planches de sprites et 19 planches de tuiles dans public/assets</p>
+  </section>
+
+</div>
+
+<div class="nav prev" id="prev" aria-label="Diapositive précédente"></div>
+<div class="nav next" id="next" aria-label="Diapositive suivante"></div>
+<div class="progress" id="progress"></div>
+<div class="count" id="count"></div>
+
+<style>
+  /* size variants of the animated sprites (keyframes can't use variables in Safari) */
+  @keyframes coin56 { to { background-position: -448px 0; } }
+  @keyframes coin24 { to { background-position: -192px 0; } }
+  @keyframes farmer72 { to { background-position: -216px 0; } }
+</style>
+
+<script>
+  // Asset library: [group, [file (relative to assets/), label, frameW, frameH, frames, row]]
+  const A = 'assets/'
+  const ASSETS = [
+    ['Animaux', [
+      ['sprites/cow/cow_01_brown_idle_down_32x32.png', 'vache', 32, 32],
+      ['sprites/cow/cow_01_green_idle_down_32x32.png', 'vache malade', 32, 32],
+      ['sprites/cow/cow_01_purple_idle_down_32x32.png', 'vache faible', 32, 32],
+      ['sprites/cow/cow_01_brown_move_right_32x32_4frames.png', 'vache marche', 32, 32, 4],
+      ['sprites/pig/pig_01_pink_idle_down_32x32.png', 'cochon', 32, 32],
+      ['sprites/pig/pig_01_green_idle_down_32x32.png', 'cochon malade', 32, 32],
+      ['sprites/pig/pig_01_purple_idle_down_32x32.png', 'cochon faible', 32, 32],
+      ['scene/critters/pig_walk.png', 'cochon marche', 32, 32, 4],
+      ['scene/critters/pig_black_walk.png', 'cochon noir', 32, 32, 4],
+      ['scene/critters/pig_orange_walk.png', 'cochon roux', 32, 32, 4],
+      ['scene/critters/piglet_walk.png', 'porcelet', 32, 32, 4],
+      ['scene/critters/piglet_black_walk.png', 'porcelet noir', 32, 32, 4],
+      ['sprites/sheep/sheep_01_brown_brown_wooly_idle_down_32x32.png', 'mouton', 32, 32],
+      ['sprites/sheep/sheep_01_green_green_wooly_idle_down_32x32.png', 'mouton malade', 32, 32],
+      ['sprites/sheep/sheep_01_purple_purple_wooly_idle_down_32x32.png', 'mouton faible', 32, 32],
+      ['scene/critters/sheep_walk.png', 'mouton marche', 32, 32, 4],
+      ['scene/critters/sheep_brown_walk.png', 'mouton brun', 32, 32, 4],
+      ['scene/critters/sheep_tan_walk.png', 'mouton beige', 32, 32, 4],
+      ['scene/critters/lamb_walk.png', 'agneau', 16, 16, 4],
+      ['scene/critters/lamb_brown_walk.png', 'agneau brun', 16, 16, 4],
+    ]],
+    ['Petites bêtes', [
+      ['scene/critters/farmer.png', 'fermier', 32, 32, 3, 0],
+      ['scene/critters/farmer.png', 'fermier profil', 32, 32, 3, 1],
+      ['scene/critters/farmer.png', 'fermier arrose', 32, 32, 3, 5],
+      ['scene/critters/bird_fly.png', 'oiseau vol', 16, 20, 4],
+      ['scene/critters/bird_idle.png', 'poule', 16, 20],
+      ['scene/critters/bunny_hop.png', 'lapin saute', 16, 20, 4],
+      ['scene/critters/bunny_idle.png', 'lapin', 16, 20],
+      ['scene/critters/cat_walk.png', 'chat marche', 16, 20, 4],
+      ['scene/critters/cat_idle.png', 'chat', 16, 20],
+      ['scene/critters/cat_sleep.png', 'chat dort', 16, 20, 2],
+      ['scene/critters/mouse_run.png', 'souris', 16, 20, 4],
+      ['scene/critters/fox_walk.png', 'renard', 16, 20, 4],
+      ['scene/critters/egg_wobble.png', 'œuf bouge', 16, 20, 4],
+      ['scene/critters/egg.png', 'œuf', 16, 20],
+      ['scene/critters/nest.png', 'nid', 16, 20],
+    ]],
+    ['Cultures', [
+      ['scene/crops/wheat.png', 'blé', 18, 32], ['scene/crops/haystack.png', 'botte de foin', 18, 32],
+      ['scene/crops/corn.png', 'maïs', 16, 32], ['scene/crops/tomato.png', 'tomate', 16, 32],
+      ['scene/crops/tallgrass.png', 'herbes hautes', 16, 32], ['scene/crops/pumpkin.png', 'citrouille', 16, 16],
+      ['scene/crops/carrot.png', 'carotte', 16, 16], ['scene/crops/cauliflower.png', 'chou-fleur', 16, 16],
+      ['scene/crops/lettuce.png', 'laitue', 16, 16], ['scene/crops/beetroot.png', 'betterave', 16, 16],
+      ['scene/crops/berry.png', 'baies', 16, 16], ['scene/hay.png', 'foin', 16, 16],
+    ]],
+    ['Ferme et décor', [
+      ['scene/farmhouse.png', 'maison', 64, 48], ['scene/well.png', 'puits', 32, 32],
+      ['scene/tree_big.png', 'arbre', 48, 48], ['scene/tree_big_orange.png', 'arbre automne', 48, 48],
+      ['scene/tree_small.png', 'petit arbre', 32, 32], ['scene/tree_small_orange.png', 'petit automne', 32, 32],
+      ['scene/lamp.png', 'lampadaire', 16, 32], ['scene/chest.png', 'coffre', 16, 32],
+      ['scene/bench.png', 'banc', 32, 16], ['scene/barrel.png', 'tonneau', 16, 16],
+      ['scene/barrel_water.png', 'tonneau d’eau', 16, 16], ['scene/crate.png', 'caisse', 16, 16],
+      ['scene/sack.png', 'sac', 16, 16], ['scene/sign_blank.png', 'panneau', 16, 16],
+      ['scene/sign_plank.png', 'planche', 16, 16], ['scene/sign_wheat.png', 'panneau blé', 16, 16],
+      ['scene/rock_1.png', 'roche', 16, 16], ['scene/rock_2.png', 'roche 2', 16, 16],
+      ['scene/coin_spin.png', 'pièce', 16, 16, 8], ['sprites/heart.png', 'cœur', 16, 16],
+      ['scene/grass.png', 'herbe', 16, 16], ['scene/grass_dark.png', 'herbe foncée', 16, 16],
+      ['scene/dirt_9.png', 'terre 9-slice', 48, 48], ['scene/fence_9.png', 'clôture 9-slice', 48, 48],
+    ]],
+  ]
+
+  const lib = document.getElementById('lib')
+  for (const [group, items] of ASSETS) {
+    const g = document.createElement('div'); g.className = 'g'; g.textContent = group
+    const box = document.createElement('div'); box.className = 'items'
+    for (const [file, label, fw, fh, frames = 1, row = 0] of items) {
+      const k = Math.min(2.5, 42 / Math.max(fw, fh)) // fit a 42px box, never above 2.5×
+      const w = Math.round(fw * k), h = Math.round(fh * k)
+      const pic = document.createElement('span')
+      pic.className = 'sprite'
+      pic.style.cssText = `width:${w}px;height:${h}px`
+      const img = new Image()
+      img.src = A + file
+      img.alt = ''
+      if (file.endsWith('farmer.png')) {          // 3 × 12 sheet: show one row
+        img.style.cssText = `width:${w * 3}px;height:${h * 12}px;top:${-row * h}px;animation:strip .6s steps(3) infinite`
+      } else if (frames > 1) {
+        img.style.cssText = `width:${w * frames}px;height:${h}px;animation:strip ${(frames * 0.15).toFixed(2)}s steps(${frames}) infinite`
+      } else {
+        img.style.cssText = `width:${w}px;height:${h}px;animation:none`
+      }
+      pic.append(img)
+      const cell = document.createElement('div'); cell.className = 'asset'
+      const wrap = document.createElement('div'); wrap.className = 'pic'; wrap.append(pic)
+      const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = label
+      cell.append(wrap, nm); box.append(cell)
+    }
+    lib.append(g, box)
+  }
+
+  const stage = document.getElementById('stage')
+  const slides = [...stage.querySelectorAll('.slide')]
+  const progress = document.getElementById('progress')
+  const count = document.getElementById('count')
+  let i = 0
+
+  function fit() {
+    const s = Math.min(innerWidth / 1280, innerHeight / 720)
+    stage.style.transform = `scale(${s}) translate(-50%, -50%)`
+  }
+
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n))
+    slides.forEach((el, k) => el.classList.toggle('on', k === i))
+    progress.style.width = `${((i + 1) / slides.length) * 100}%`
+    count.textContent = `${i + 1} / ${slides.length}`
+    history.replaceState(null, '', `#${i + 1}`)
+  }
+
+  addEventListener('resize', fit)
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1) }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(i - 1) }
+    else if (e.key === 'Home') show(0)
+    else if (e.key === 'End') show(slides.length - 1)
+    else if (e.key === 'f' || e.key === 'F') {
+      document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()
+    }
+  })
+  document.getElementById('prev').onclick = () => show(i - 1)
+  document.getElementById('next').onclick = () => show(i + 1)
+
+  let x0 = null
+  addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX }, { passive: true })
+  addEventListener('touchend', (e) => {
+    if (x0 === null) return
+    const dx = e.changedTouches[0].clientX - x0
+    if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1))
+    x0 = null
+  })
+
+  fit()
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1)
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+// A rich fake state so screens and the farm scene can be built before the engine works.
+// Open the app with ?fake to use it (http://localhost:5173/?fake). Must follow the state
+// contract in docs/modules/engine.md — update both together.
+
+export const fakeState = {
+  phase: 'year', // try 'event', 'results', 'end' to build those screens
+  seed: 1,
+  rng: 1,
+  turn: 3,
+  age: 27,
+  retireAge: 65,
+  goal: 1_000_000,
+  firstYear: 2001,
+  dataYear: 2003,
+  cash: 8_200,
+  savings: 4_500,
+  hay: 1,
+  feedPrice: 832,
+  cowPrice: 3_120,
+  milkPrice: 2_080,
+  animals: [
+    { id: 1, name: 'Daisy', fed: true, weak: false },
+    { id: 2, name: 'Bella', fed: false, weak: false },
+    { id: 3, name: 'Rosie', fed: false, weak: true },
+    { id: 4, name: 'Clover', fed: true, weak: false },
+  ],
+  nextId: 5,
+  offered: ['AAPL', 'MSFT', 'XOM', 'JPM'],
+  holdings: { AAPL: 2_400, MSFT: 0, XOM: 1_800, JPM: 0 },
+  journal: [
+    { turn: 1, age: 25, kind: 'news', text: 'The internet is booming, but some worry it has gone too far.', topic: 'tech' },
+    { turn: 1, age: 25, kind: 'event', text: 'One of your cows is sick! The vet costs 2,500 coins.' },
+    { turn: 1, age: 25, kind: 'results', text: 'Tech stocks fell sharply. Some companies closed.' },
+    { turn: 2, age: 26, kind: 'news', text: 'Markets are still recovering. Oil companies are growing.', topic: 'energy' },
+    { turn: 3, age: 27, kind: 'news', text: 'A new device called the iPod is changing how people listen to music.', topic: 'tech' },
+  ],
+  newsAlert: 1,
+  lessons: [{ turn: 1, age: 25, type: 'allIn', text: 'At 25 you put 100% of your investments in one company.' }],
+  lastEvent: {
+    type: 'vet',
+    text: 'One of your cows is sick! The vet costs 2,500 coins.',
+    cost: 2_500,
+    paid: { cash: 2_000, savings: 500, stocks: [] },
+    animalLeft: null,
+    calfName: null,
+  },
+  lastResults: {
+    turn: 2,
+    age: 26,
+    recap: ['Tech stocks fell sharply.', 'Oil companies had a strong year.'],
+    milk: 6_000,
+    interest: 135,
+    stocks: { AAPL: { before: 1_000, after: 2_400, pct: 1.4 }, XOM: { before: 1_500, after: 1_800, pct: 0.2 } },
+    inflation: 0.028,
+    feedPriceBefore: 816,
+    feedPriceAfter: 832,
+    becameSick: ['Rosie'],
+    left: [],
+  },
+  stats: {
+    years: 2, milk: 10_000, interest: 235, stockGain: 1_700, emergencyCost: 2_500, forcedSales: 0,
+    cowsLost: 0, weakCows: 1, idleCashYears: 0, investedYears: 2, allInYears: 1, noHayYears: 0, priceIndex: 1.028,
+  },
+  end: null,
+}

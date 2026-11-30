@@ -1,0 +1,126 @@
+{
+  "$comment": "Overlay on investment_market.json, merged by src/database.js (by calendar year and ticker). The data team's file stays untouched. Years: 2000 = year 1 of investment_market.json. Texts must never contain a year number. Format: docs/database.md",
+  "years": [
+    {
+      "year": 2000,
+      "inflation": 0.027,
+      "recap": ["A good year almost everywhere: every company on the market went up.", "Phones and oil led the way."]
+    },
+    {
+      "year": 2001,
+      "inflation": 0.025,
+      "recap": ["A boom year! Phones and uranium soared.", "Computer chips were the exception: too many chips, not enough buyers."]
+    },
+    {
+      "year": 2002,
+      "inflation": 0.023,
+      "recap": ["A split year: technology kept climbing, but mining, oil and airplane makers fell.", "Investors who had spread their money barely noticed. The market as a whole stayed flat."]
+    },
+    {
+      "year": 2003,
+      "inflation": 0.028,
+      "recap": ["A big rebound: miners and oil companies came roaring back.", "Uranium and Shiny Fruit grew by more than 40%."]
+    },
+    {
+      "year": 2004,
+      "inflation": 0.019,
+      "recap": ["Gold and music players shone.", "Phone makers started to struggle: BerryPhone and Brick Phones lost ground."]
+    },
+    {
+      "year": 2005,
+      "inflation": 0.022,
+      "recap": ["A hard year: most companies lost value, some by a third.", "A few steady companies still grew, like Mega Soft and the clean-electricity company. Spreading your money softened the fall."]
+    },
+    {
+      "year": 2006,
+      "inflation": 0.02,
+      "recap": ["Energy and mining boomed again.", "BerryPhone and Brick Phones kept sliding as new phones arrived."]
+    },
+    {
+      "year": 2007,
+      "inflation": 0.021,
+      "recap": ["Calm, steady growth for almost every company."]
+    },
+    {
+      "year": 2008,
+      "inflation": 0.024,
+      "feedShock": 1.2,
+      "recap": ["A shaky year: many companies fell, especially phones, planes and miners.", "Steady businesses like software, banks and clean electricity still grew."]
+    },
+    {
+      "year": 2009,
+      "inflation": 0.003,
+      "recap": ["Recovery! Most companies grew again.", "BerryPhone kept losing ground to phones with big touchscreens."]
+    }
+  ],
+  "companies": [
+    { "ticker": "ABX", "emoji": "🪙", "kidText": "Digs gold out of big mines.", "genericName": "a gold mining company" },
+    { "ticker": "INE", "emoji": "⚡", "kidText": "Makes clean electricity from rivers and wind.", "genericName": "a clean electricity company" },
+    { "ticker": "CCO", "emoji": "⚛️", "kidText": "Mines uranium, the fuel of nuclear power plants.", "genericName": "a uranium mining company" },
+    { "ticker": "TECK.B", "emoji": "⛏️", "kidText": "Mines copper and other metals used in wires and buildings.", "genericName": "a metal mining company" },
+    { "ticker": "MSFT", "emoji": "💻", "kidText": "Makes the Mega Windows and Office software on most computers.", "genericName": "a software company" },
+    { "ticker": "AAPL", "emoji": "🍎", "kidText": "Makes computers, music players and phones.", "genericName": "a computer and phone maker" },
+    { "ticker": "INTC", "emoji": "🔌", "kidText": "Makes the chips that power computers.", "genericName": "a computer chip maker" },
+    { "ticker": "BB", "emoji": "📱", "kidText": "Makes BerryPhone phones with tiny keyboards for email.", "genericName": "a phone maker" },
+    { "ticker": "NOK", "emoji": "📞", "kidText": "Makes mobile phones for millions of people.", "genericName": "a mobile phone maker" },
+    { "ticker": "BBD.B", "emoji": "✈️", "kidText": "Builds airplanes and trains.", "genericName": "a plane and train maker" },
+    { "ticker": "GIB.A", "emoji": "🖥️", "kidText": "Builds computer systems for banks and governments.", "genericName": "a computer services company" },
+    { "ticker": "SU", "emoji": "⛽", "kidText": "Turns oil sands into fuel for cars and trucks.", "genericName": "an oil company" },
+    { "ticker": "CNQ", "emoji": "🛢️", "kidText": "Pumps oil and natural gas.", "genericName": "an oil and gas company" },
+    { "ticker": "NA", "emoji": "🏦", "kidText": "A bank: keeps people's savings and lends money.", "genericName": "a bank" }
+  ],
+  "news": [
+    { "year": 2000, "text": "Families are buying their first mobile phones.", "tickers": ["BB", "NOK", "AAPL"] },
+    { "year": 2000, "text": "Factories around the world need more metal.", "tickers": ["TECK.B", "CCO"] },
+    { "year": 2000, "text": "Banks say people are borrowing and saving more.", "tickers": ["NA"] },
+
+    { "year": 2001, "text": "Everyone wants the newest gadget for their birthday.", "tickers": ["AAPL", "BB"] },
+    { "year": 2001, "text": "Some chip factories have too many chips and not enough buyers.", "tickers": ["INTC"] },
+    { "year": 2001, "text": "New nuclear power plants are being planned.", "tickers": ["CCO"] },
+
+    { "year": 2002, "text": "Business people can't put down their email phones.", "tickers": ["BB"] },
+    { "year": 2002, "text": "Airlines are ordering fewer new planes.", "tickers": ["BBD.B"] },
+    { "year": 2002, "text": "Metal and oil prices are slipping.", "tickers": ["TECK.B", "SU", "CNQ", "ABX"] },
+
+    { "year": 2003, "text": "Builders are busy: cities need steel, copper and fuel.", "tickers": ["TECK.B", "SU", "CNQ"] },
+    { "year": 2003, "text": "People keep their old computers longer before buying new ones.", "tickers": ["MSFT"] },
+    { "year": 2003, "text": "Clean energy projects are waiting for good weather.", "tickers": ["INE"] },
+
+    { "year": 2004, "text": "A new music player is in every kid's backpack.", "tickers": ["AAPL"] },
+    { "year": 2004, "text": "Phone makers are fighting a price war.", "tickers": ["BB", "NOK"] },
+    { "year": 2004, "text": "Collectors and jewelers are buying more gold.", "tickers": ["ABX"] },
+
+    { "year": 2005, "text": "Experts warn that prices on the stock market went up too fast.", "tickers": [] },
+    { "year": 2005, "text": "Families are spending less and saving more.", "tickers": [] },
+    { "year": 2005, "text": "Clean electricity from rivers keeps flowing, rain or shine.", "tickers": ["INE"] },
+
+    { "year": 2006, "text": "Mines can't dig fast enough to keep up with demand.", "tickers": ["TECK.B", "CCO"] },
+    { "year": 2006, "text": "Rumors say phones with big touchscreens are coming.", "tickers": ["AAPL", "BB", "NOK"] },
+    { "year": 2006, "text": "Planes are flying full again.", "tickers": ["BBD.B"] },
+
+    { "year": 2007, "text": "The economy is calm and steady.", "tickers": [] },
+    { "year": 2007, "text": "Watching videos and shopping online is more popular than ever.", "tickers": ["AAPL", "GIB.A"] },
+    { "year": 2007, "text": "Canadian banks report good results.", "tickers": ["NA"] },
+
+    { "year": 2008, "text": "Some big banks in other countries are in trouble.", "tickers": [] },
+    { "year": 2008, "text": "A drought makes hay and grain more expensive this year.", "tickers": [] },
+    { "year": 2008, "text": "Even in hard times, people still need software and electricity.", "tickers": ["MSFT", "INE", "GIB.A"] },
+
+    { "year": 2009, "text": "Factories are starting up again after a hard time.", "tickers": ["TECK.B", "CCO"] },
+    { "year": 2009, "text": "Everyone wants a phone with apps and a big screen. Keyboard phones look old-fashioned.", "tickers": ["AAPL", "BB"] },
+    { "year": 2009, "text": "Oil is in demand again.", "tickers": ["SU", "CNQ"] }
+  ],
+  "events": [
+    { "id": "vet", "kind": "bad", "effect": "sick", "cost": 500, "weight": 3,
+      "text": "One of your cows is sick! The vet can treat her for 500 coins." },
+    { "id": "fence", "kind": "bad", "effect": "bill", "cost": 1500, "targetsAnimal": true, "weight": 2,
+      "text": "A storm broke the fence. Repairs cost 1,500 coins.",
+      "unpaid": "The fence stayed broken and a cow wandered off to a neighbor's farm." },
+    { "id": "roof", "kind": "bad", "effect": "bill", "cost": 2000, "weight": 1,
+      "text": "Hail damaged the barn roof. Repairs cost 2,000 coins." },
+    { "id": "calf", "kind": "good", "effect": "newCow", "weight": 2, "text": "A calf is born on your farm!" },
+    { "id": "fair", "kind": "good", "effect": "cash", "amount": 3000, "weight": 2, "text": "Your milk won first prize at the county fair: +3,000 coins!" },
+    { "id": "cheese", "kind": "good", "effect": "cash", "amount": 1500, "weight": 1, "text": "A cheese maker bought your extra milk: +1,500 coins!" },
+    { "id": "quiet", "kind": "neutral", "effect": "none", "weight": 2, "text": "A calm year on the farm. Nothing special happened." }
+  ]
+}

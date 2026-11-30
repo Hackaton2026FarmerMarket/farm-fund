@@ -1,0 +1,5 @@
+#!/bin/sh
+# 1. BLOCKS a commit on a role branch (ui, data, job-engine, job-farm) that touches another role's files.
+# 2. Reminds you (non-blocking) when code is committed without its KB doc.
+# Installed by `npm install` (prepare script sets core.hooksPath). Bypass: git commit --no-verify
+exec node scripts/kb/kb.mjs check --staged

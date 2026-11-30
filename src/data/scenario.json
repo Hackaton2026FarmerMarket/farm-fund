@@ -1,0 +1,933 @@
+{
+  "$comment": "Farm Fund demo scenario: 10 deterministic years (real calendar years 2002-2011, never shown to the player). Annual returns are real (companiesmarketcap.com annual price performance, USD listings; SkyTrain Works on the TSX). Companies unlock 4 -> 6 -> 8 -> all: a company is offered from availableFrom (its returns start that year). Each year has a scripted farmEvent and an optional breakingNews shown mid-year. Format: docs/database.md",
+  "scenario": {
+    "id": "demo-2002",
+    "startYear": 2002,
+    "retireAge": 35,
+    "goal": 120000,
+    "offerAll": true,
+    "startingAnimals": { "cow": 3, "pig": 2, "sheep": 2, "chicken": 3 }
+  },
+  "years": [
+    {
+      "year": 2002,
+      "inflation": 0.023,
+      "feedShock": 1.3,
+      "recap": [
+        "The internet bubble kept deflating: technology companies fell hard. Net Nest lost almost 80%.",
+        "Royal Bank was the calm exception and grew."
+      ],
+      "farmEvent": {
+        "id": "drought",
+        "kind": "neutral",
+        "effect": "none",
+        "text": "A long drought dried up the Prairies all summer. Hay cost 30% more this year, but your cows are fine."
+      }
+    },
+    {
+      "year": 2003,
+      "inflation": 0.028,
+      "cowPriceShock": 0.5,
+      "recap": [
+        "Markets bounced back strongly after three hard years. Even Net Nest more than doubled.",
+        "Gold and banks did well too."
+      ],
+      "breakingNews": {
+        "title": "Mad cow crisis in Canada",
+        "text": "A sick cow is found in Alberta. The United States closes its border to Canadian beef. Cow prices crash by half.",
+        "topic": "world"
+      },
+      "farmEvent": {
+        "id": "calf",
+        "kind": "good",
+        "effect": "newCow",
+        "text": "A calf is born on your farm!"
+      }
+    },
+    {
+      "year": 2004,
+      "inflation": 0.019,
+      "recap": [
+        "Music players and email phones made Shiny Fruit and BerryPhone soar.",
+        "SkyTrain Works lost half its value as airlines ordered fewer planes."
+      ],
+      "breakingNews": {
+        "title": "Searchy goes public!",
+        "text": "The famous search engine sells its shares on the stock market for the first time. You will be able to buy it next year.",
+        "topic": "tech"
+      },
+      "farmEvent": {
+        "id": "sick",
+        "kind": "bad",
+        "effect": "sick",
+        "cost": 500,
+        "text": "One of your cows is sick! The vet can treat her for 500 coins."
+      }
+    },
+    {
+      "year": 2005,
+      "inflation": 0.022,
+      "recap": [
+        "Fuel prices jumped: oil companies like Suncor boomed.",
+        "Bolt Motors's big trucks sold badly when gas got expensive."
+      ],
+      "breakingNews": {
+        "title": "Hurricane Katrina",
+        "text": "A huge hurricane hits the coast of the United States. Oil platforms stop working and gas prices soar.",
+        "topic": "energy"
+      },
+      "farmEvent": {
+        "id": "fair",
+        "kind": "good",
+        "effect": "cash",
+        "amount": 3000,
+        "text": "Your milk won first prize at the county fair: +3,000 coins!"
+      },
+      "cowPriceShock": 1.8
+    },
+    {
+      "year": 2006,
+      "inflation": 0.02,
+      "recap": [
+        "A calm, positive year for most companies.",
+        "Net Nest kept sliding: its problems were not fixed."
+      ],
+      "farmEvent": {
+        "id": "twins",
+        "kind": "good",
+        "effect": "newCow",
+        "count": 2,
+        "text": "Twin calves are born on your farm!"
+      }
+    },
+    {
+      "year": 2007,
+      "inflation": 0.021,
+      "recap": [
+        "Smartphones were everywhere: Shiny Fruit and BerryPhone kept rising.",
+        "Net Nest and Bolt Motors kept losing ground."
+      ],
+      "breakingNews": {
+        "title": "Shiny Fruit reveals the FruitPhone",
+        "text": "A phone with a big touchscreen and no keyboard. Everyone wants one.",
+        "topic": "tech"
+      },
+      "farmEvent": {
+        "id": "sick",
+        "kind": "bad",
+        "effect": "sick",
+        "cost": 1500,
+        "text": "One of your cows hurt her leg! The vet can treat her for 500 coins."
+      }
+    },
+    {
+      "year": 2008,
+      "inflation": 0.024,
+      "feedShock": 1.2,
+      "recap": [
+        "The worst year in decades: almost every company fell, some by two thirds.",
+        "Only Happy Burger grew: families kept eating cheap burgers."
+      ],
+      "breakingNews": {
+        "title": "Lemon Brothers goes bankrupt",
+        "text": "One of the biggest banks in the world collapses. Stock markets everywhere crash.",
+        "topic": "world"
+      },
+      "farmEvent": {
+        "id": "food",
+        "kind": "bad",
+        "effect": "none",
+        "text": "Food prices jumped around the world. Your hay cost 20% more this year."
+      }
+    },
+    {
+      "year": 2009,
+      "inflation": 0.003,
+      "recap": [
+        "A big comeback: companies that survived bounced back.",
+        "Bolt Motors, which refused government help, quadrupled. Net Nest's shares became almost worthless."
+      ],
+      "breakingNews": {
+        "title": "Net Nest and Big Wheels Motors go bankrupt",
+        "text": "Net Nest, once Canada's most valuable company, and the car giant Big Wheels cannot pay their debts. Net Nest shares are almost worthless.",
+        "topic": "tech"
+      },
+      "farmEvent": {
+        "id": "quiet",
+        "kind": "neutral",
+        "effect": "none",
+        "text": "A calm year on the farm. Nothing special happened."
+      }
+    },
+    {
+      "year": 2010,
+      "inflation": 0.018,
+      "recap": [
+        "A steady recovery for most companies.",
+        "Gold kept shining as people looked for safe places for their money."
+      ],
+      "breakingNews": {
+        "title": "Flash crash!",
+        "text": "In just a few minutes, the stock market drops 9% and then bounces back. Computers trading too fast are blamed.",
+        "topic": "world"
+      },
+      "farmEvent": {
+        "id": "calf",
+        "kind": "good",
+        "effect": "newCow",
+        "text": "A calf is born on your farm!"
+      }
+    },
+    {
+      "year": 2011,
+      "inflation": 0.029,
+      "recap": [
+        "A shaky year: oil, cars and planes fell.",
+        "BerryPhone collapsed as people switched to touchscreen phones. Happy Burger and Shiny Fruit held up."
+      ],
+      "breakingNews": {
+        "title": "BerryPhone loses the phone war",
+        "text": "Customers leave BerryPhone for FruitPhone and Android phones. Its stock collapses.",
+        "topic": "tech"
+      },
+      "farmEvent": {
+        "id": "sick",
+        "kind": "bad",
+        "effect": "sick",
+        "cost": 500,
+        "text": "One of your cows is sick! The vet can treat her for 500 coins."
+      }
+    }
+  ],
+  "companies": [
+    {
+      "ticker": "KO",
+      "startPrice": 42,
+      "name": "Fizzy Cola",
+      "emoji": "🥤",
+      "sector": "Soft drinks",
+      "kidText": "Sells soft drinks all over the world.",
+      "genericName": "a soft drink company",
+      "availableFrom": 2002,
+      "returns": {
+        "2002": {
+          "end": 0.9387
+        },
+        "2003": {
+          "end": 1.1547
+        },
+        "2004": {
+          "end": 0.8454
+        },
+        "2005": {
+          "end": 0.9958
+        },
+        "2006": {
+          "end": 1.2133
+        },
+        "2007": {
+          "end": 1.2957
+        },
+        "2008": {
+          "end": 0.7625
+        },
+        "2009": {
+          "end": 1.2851
+        },
+        "2010": {
+          "end": 1.1894
+        },
+        "2011": {
+          "end": 1.1038
+        }
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "startPrice": 28,
+      "name": "Mega Soft",
+      "emoji": "💻",
+      "sector": "Software",
+      "kidText": "Makes the Mega Windows and Office software on most computers.",
+      "genericName": "a software company",
+      "availableFrom": 2005,
+      "returns": {
+        "2005": {
+          "end": 0.9899
+        },
+        "2006": {
+          "end": 1.1286
+        },
+        "2007": {
+          "end": 1.2084
+        },
+        "2008": {
+          "end": 0.5621
+        },
+        "2009": {
+          "end": 1.5344
+        },
+        "2010": {
+          "end": 0.9206
+        },
+        "2011": {
+          "end": 0.9525
+        }
+      }
+    },
+    {
+      "ticker": "RY",
+      "startPrice": 55,
+      "name": "Royal Piggy Bank",
+      "emoji": "🏦",
+      "sector": "Bank",
+      "kidText": "Canada's biggest bank: keeps savings and lends money.",
+      "genericName": "a bank",
+      "availableFrom": 2002,
+      "returns": {
+        "2002": {
+          "end": 1.1867
+        },
+        "2003": {
+          "end": 1.3341
+        },
+        "2004": {
+          "end": 1.1541
+        },
+        "2005": {
+          "end": 1.5304
+        },
+        "2006": {
+          "end": 1.241
+        },
+        "2007": {
+          "end": 1.1118
+        },
+        "2008": {
+          "end": 0.6121
+        },
+        "2009": {
+          "end": 1.8491
+        },
+        "2010": {
+          "end": 1.0009
+        },
+        "2011": {
+          "end": 1.0033
+        }
+      }
+    },
+    {
+      "ticker": "NT",
+      "startPrice": 35,
+      "name": "Net Nest",
+      "emoji": "📡",
+      "sector": "Telecom equipment",
+      "kidText": "Builds the equipment that carries phone calls and internet.",
+      "genericName": "a telecom equipment maker",
+      "availableFrom": 2002,
+      "returns": {
+        "2002": {
+          "end": 0.2077
+        },
+        "2003": {
+          "end": 2.2742
+        },
+        "2004": {
+          "end": 0.7728
+        },
+        "2005": {
+          "end": 0.862
+        },
+        "2006": {
+          "end": 0.8406
+        },
+        "2007": {
+          "end": 0.5906
+        },
+        "2008": {
+          "end": 0.0174
+        },
+        "2009": {
+          "end": 0.0793
+        }
+      },
+      "delistedAfter": 2009
+    },
+    {
+      "ticker": "AAPL",
+      "startPrice": 20,
+      "name": "Shiny Fruit",
+      "emoji": "🍎",
+      "sector": "Technology",
+      "kidText": "Makes Mac computers and music players.",
+      "genericName": "a computer maker",
+      "availableFrom": 2003,
+      "returns": {
+        "2003": {
+          "end": 1.4439
+        },
+        "2004": {
+          "end": 3.0263
+        },
+        "2005": {
+          "end": 2.2718
+        },
+        "2006": {
+          "end": 1.135
+        },
+        "2007": {
+          "end": 2.3637
+        },
+        "2008": {
+          "end": 0.4381
+        },
+        "2009": {
+          "end": 2.3221
+        },
+        "2010": {
+          "end": 1.5072
+        },
+        "2011": {
+          "end": 1.2289
+        }
+      }
+    },
+    {
+      "ticker": "ABX",
+      "startPrice": 18,
+      "name": "Golden Digger",
+      "emoji": "🪙",
+      "sector": "Gold mining",
+      "kidText": "Digs gold out of big mines.",
+      "genericName": "a gold mining company",
+      "availableFrom": 2003,
+      "returns": {
+        "2003": {
+          "end": 1.4645
+        },
+        "2004": {
+          "end": 1.0644
+        },
+        "2005": {
+          "end": 1.1936
+        },
+        "2006": {
+          "end": 1.073
+        },
+        "2007": {
+          "end": 1.4222
+        },
+        "2008": {
+          "end": 0.8088
+        },
+        "2009": {
+          "end": 1.1055
+        },
+        "2010": {
+          "end": 1.3296
+        },
+        "2011": {
+          "end": 0.8694
+        }
+      }
+    },
+    {
+      "ticker": "BB",
+      "startPrice": 30,
+      "name": "BerryPhone",
+      "emoji": "📱",
+      "sector": "Phones",
+      "kidText": "Makes BerryPhone phones with tiny keyboards for email.",
+      "genericName": "a phone maker",
+      "availableFrom": 2004,
+      "returns": {
+        "2004": {
+          "end": 2.3807
+        },
+        "2005": {
+          "end": 0.8329
+        },
+        "2006": {
+          "end": 1.9183
+        },
+        "2007": {
+          "end": 2.6464
+        },
+        "2008": {
+          "end": 0.3569
+        },
+        "2009": {
+          "end": 1.6112
+        },
+        "2010": {
+          "end": 0.8817
+        },
+        "2011": {
+          "end": 0.246
+        }
+      }
+    },
+    {
+      "ticker": "BBD",
+      "startPrice": 12,
+      "name": "SkyTrain Works",
+      "emoji": "✈️",
+      "sector": "Planes and trains",
+      "kidText": "Builds airplanes and trains in Quebec.",
+      "genericName": "a plane and train maker",
+      "availableFrom": 2004,
+      "returns": {
+        "2004": {
+          "end": 0.4802
+        },
+        "2005": {
+          "end": 1.3088
+        },
+        "2006": {
+          "end": 1.405
+        },
+        "2007": {
+          "end": 1.7798
+        },
+        "2008": {
+          "end": 0.6191
+        },
+        "2009": {
+          "end": 1.1989
+        },
+        "2010": {
+          "end": 1.0869
+        },
+        "2011": {
+          "end": 0.7852
+        }
+      }
+    },
+    {
+      "ticker": "SU",
+      "startPrice": 22,
+      "name": "Sunny Oil",
+      "emoji": "⛽",
+      "sector": "Oil",
+      "kidText": "Turns oil sands into fuel for cars and trucks.",
+      "genericName": "an oil company",
+      "availableFrom": 2002,
+      "returns": {
+        "2002": {
+          "end": 1.08
+        },
+        "2003": {
+          "end": 1.32
+        },
+        "2004": {
+          "end": 1.45
+        },
+        "2005": {
+          "end": 1.8722
+        },
+        "2006": {
+          "end": 1.2083
+        },
+        "2007": {
+          "end": 1.4773
+        },
+        "2008": {
+          "end": 0.3552
+        },
+        "2009": {
+          "end": 1.6882
+        },
+        "2010": {
+          "end": 1.0546
+        },
+        "2011": {
+          "end": 0.7518
+        }
+      }
+    },
+    {
+      "ticker": "F",
+      "startPrice": 15,
+      "name": "Bolt Motors",
+      "emoji": "🚗",
+      "sector": "Cars",
+      "kidText": "Builds cars and pickup trucks.",
+      "genericName": "a car maker",
+      "availableFrom": 2005,
+      "returns": {
+        "2005": {
+          "end": 0.5461
+        },
+        "2006": {
+          "end": 0.9912
+        },
+        "2007": {
+          "end": 0.8961
+        },
+        "2008": {
+          "end": 0.347
+        },
+        "2009": {
+          "end": 4.065
+        },
+        "2010": {
+          "end": 1.6333
+        },
+        "2011": {
+          "end": 0.6238
+        }
+      }
+    },
+    {
+      "ticker": "MCD",
+      "startPrice": 25,
+      "name": "Happy Burger",
+      "emoji": "🍔",
+      "sector": "Restaurants",
+      "kidText": "Runs burger restaurants around the world.",
+      "genericName": "a restaurant chain",
+      "availableFrom": 2005,
+      "returns": {
+        "2005": {
+          "end": 1.0815
+        },
+        "2006": {
+          "end": 1.3548
+        },
+        "2007": {
+          "end": 1.3781
+        },
+        "2008": {
+          "end": 1.101
+        },
+        "2009": {
+          "end": 1.0142
+        },
+        "2010": {
+          "end": 1.2626
+        },
+        "2011": {
+          "end": 1.3494
+        }
+      }
+    },
+    {
+      "ticker": "GOOG",
+      "startPrice": 100,
+      "name": "Searchy",
+      "emoji": "🔍",
+      "sector": "Internet",
+      "kidText": "Runs the most popular search engine.",
+      "genericName": "an internet search company",
+      "availableFrom": 2005,
+      "returns": {
+        "2005": {
+          "end": 2.0466
+        },
+        "2006": {
+          "end": 1.058
+        },
+        "2007": {
+          "end": 1.4788
+        },
+        "2008": {
+          "end": 0.449
+        },
+        "2009": {
+          "end": 1.9295
+        },
+        "2010": {
+          "end": 0.9477
+        },
+        "2011": {
+          "end": 1.0688
+        }
+      }
+    }
+  ],
+  "news": [
+    {
+      "year": 2002,
+      "text": "Many internet companies that promised a lot are running out of money.",
+      "tickers": [
+        "NT",
+        "MSFT"
+      ]
+    },
+    {
+      "year": 2002,
+      "text": "Canadian banks say they are being careful with their loans.",
+      "tickers": [
+        "RY"
+      ]
+    },
+    {
+      "year": 2002,
+      "text": "A long drought is drying up the hay fields on the Prairies.",
+      "tickers": [],
+      "topic": "world"
+    },
+    {
+      "year": 2002,
+      "text": "Oil prices are steady while the world economy is slow.",
+      "tickers": [],
+      "topic": "energy"
+    },
+    {
+      "year": 2003,
+      "text": "After two hard years, some investors think prices have fallen too far.",
+      "tickers": [],
+      "topic": "world"
+    },
+    {
+      "year": 2003,
+      "text": "A new music player that holds 1,000 songs is getting popular.",
+      "tickers": [
+        "AAPL"
+      ]
+    },
+    {
+      "year": 2003,
+      "text": "People are buying gold to keep their money safe.",
+      "tickers": [
+        "ABX"
+      ]
+    },
+    {
+      "year": 2003,
+      "text": "Wi-fi lets people use the internet in cafes, with no wires.",
+      "tickers": [],
+      "topic": "tech"
+    },
+    {
+      "year": 2003,
+      "text": "A big power cut leaves millions of homes in the dark for a day.",
+      "tickers": [],
+      "topic": "energy"
+    },
+    {
+      "year": 2004,
+      "text": "Business people can't stop checking email on their phones.",
+      "tickers": [
+        "BB"
+      ]
+    },
+    {
+      "year": 2004,
+      "text": "Airlines are ordering fewer new planes.",
+      "tickers": [
+        "BBD"
+      ]
+    },
+    {
+      "year": 2004,
+      "text": "A popular search engine is thinking about selling shares to the public.",
+      "tickers": [],
+      "topic": "tech"
+    },
+    {
+      "year": 2004,
+      "text": "Oil is getting more expensive because more people drive cars.",
+      "tickers": [],
+      "topic": "energy"
+    },
+    {
+      "year": 2005,
+      "text": "Gas prices are climbing and drivers want smaller cars.",
+      "tickers": [
+        "SU",
+        "F"
+      ]
+    },
+    {
+      "year": 2005,
+      "text": "Ads next to search results are becoming a giant business.",
+      "tickers": [
+        "GOOG"
+      ]
+    },
+    {
+      "year": 2005,
+      "text": "Burger chains add salads and healthier meals to their menus.",
+      "tickers": [
+        "MCD"
+      ]
+    },
+    {
+      "year": 2006,
+      "text": "The economy is growing calmly.",
+      "tickers": [],
+      "topic": "world"
+    },
+    {
+      "year": 2006,
+      "text": "Orders for trains and planes are coming back.",
+      "tickers": [
+        "BBD"
+      ]
+    },
+    {
+      "year": 2006,
+      "text": "Net Nest is still trying to fix its accounting problems.",
+      "tickers": [
+        "NT"
+      ]
+    },
+    {
+      "year": 2006,
+      "text": "People are sharing little videos on a new website.",
+      "tickers": [],
+      "topic": "tech"
+    },
+    {
+      "year": 2006,
+      "text": "Farmers wonder if corn can be turned into fuel for cars.",
+      "tickers": [],
+      "topic": "energy"
+    },
+    {
+      "year": 2007,
+      "text": "Rumours: a phone with no keyboard, only a touchscreen, is coming.",
+      "tickers": [
+        "AAPL",
+        "BB"
+      ]
+    },
+    {
+      "year": 2007,
+      "text": "Oil prices keep reaching new highs.",
+      "tickers": [
+        "SU"
+      ]
+    },
+    {
+      "year": 2007,
+      "text": "Some families are buying houses they can't really afford.",
+      "tickers": [
+        "RY"
+      ]
+    },
+    {
+      "year": 2008,
+      "text": "Banks in the United States are losing money on home loans.",
+      "tickers": [
+        "RY"
+      ]
+    },
+    {
+      "year": 2008,
+      "text": "Food and grain prices are jumping around the world.",
+      "tickers": [],
+      "topic": "world"
+    },
+    {
+      "year": 2008,
+      "text": "When times are hard, families look for cheap meals.",
+      "tickers": [
+        "MCD"
+      ]
+    },
+    {
+      "year": 2008,
+      "text": "Phones can now download little programs called apps.",
+      "tickers": [],
+      "topic": "tech"
+    },
+    {
+      "year": 2008,
+      "text": "Fuel for tractors and trucks costs a lot, so food costs more too.",
+      "tickers": [],
+      "topic": "energy"
+    },
+    {
+      "year": 2009,
+      "text": "Governments are helping car makers and banks to survive.",
+      "tickers": [
+        "F"
+      ]
+    },
+    {
+      "year": 2009,
+      "text": "Some say this is a good time to buy, because prices are very low.",
+      "tickers": [],
+      "topic": "world"
+    },
+    {
+      "year": 2009,
+      "text": "Gold rises as people worry about their money.",
+      "tickers": [
+        "ABX"
+      ]
+    },
+    {
+      "year": 2009,
+      "text": "Websites where friends chat and share photos are growing fast.",
+      "tickers": [],
+      "topic": "tech"
+    },
+    {
+      "year": 2009,
+      "text": "Oil prices fell a lot, then started to climb again.",
+      "tickers": [],
+      "topic": "energy"
+    },
+    {
+      "year": 2010,
+      "text": "Factories and shops are slowly hiring again.",
+      "tickers": [],
+      "topic": "world"
+    },
+    {
+      "year": 2010,
+      "text": "Tablets are the new gadget everyone wants.",
+      "tickers": [
+        "AAPL"
+      ]
+    },
+    {
+      "year": 2010,
+      "text": "Gold reaches record prices.",
+      "tickers": [
+        "ABX"
+      ]
+    },
+    {
+      "year": 2010,
+      "text": "A huge oil leak in the sea worries fishermen and oil companies.",
+      "tickers": [],
+      "topic": "energy"
+    },
+    {
+      "year": 2011,
+      "text": "Touchscreen phones with apps are taking over; keyboard phones look old-fashioned.",
+      "tickers": [
+        "BB",
+        "AAPL"
+      ]
+    },
+    {
+      "year": 2011,
+      "text": "Oil companies face lower prices.",
+      "tickers": [
+        "SU"
+      ]
+    },
+    {
+      "year": 2011,
+      "text": "Car makers struggle as customers wait before buying.",
+      "tickers": [
+        "F"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "quiet",
+      "kind": "neutral",
+      "effect": "none",
+      "weight": 1,
+      "text": "A calm year on the farm. Nothing special happened."
+    }
+  ]
+}

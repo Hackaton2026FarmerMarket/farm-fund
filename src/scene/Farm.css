@@ -1,0 +1,476 @@
+/* Farm scene. Pixel art is 16px tiles drawn at 2-3x with image-rendering: pixelated.
+   Docs: docs/modules/farm-scene.md */
+
+.farm-area {
+  overflow: hidden;
+  position: relative;
+}
+
+.farm {
+  --tile: 48px; /* one 16px tile drawn at 3x */
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  image-rendering: pixelated;
+  background:
+    radial-gradient(ellipse 28% 22% at 18% 50%, rgb(40 90 50 / 0.28), transparent 70%),
+    radial-gradient(ellipse 26% 20% at 82% 52%, rgb(40 90 50 / 0.24), transparent 70%),
+    radial-gradient(ellipse 30% 18% at 50% 4%, rgb(255 255 200 / 0.18), transparent 70%),
+    radial-gradient(ellipse 24% 18% at 50% 98%, rgb(40 90 50 / 0.22), transparent 70%),
+    url('/assets/scene/grass.png') 0 0 / var(--tile) var(--tile) repeat;
+}
+.farm img { image-rendering: pixelated; }
+
+/* Transient banner (e.g. "no hay left"): fades in at the top, auto-dismissed from JS. */
+.farm__notice {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 8px 16px;
+  background: #b5452f;
+  color: #fff3d6;
+  border: 3px solid #5b2318;
+  border-radius: 6px;
+  box-shadow: inset 0 -3px 0 #8f3322, inset 0 2px 0 #d9765f, 0 3px 0 rgb(0 0 0 / 0.3);
+  font-size: 13px;
+  text-shadow: 1px 1px 0 #5b2318;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: farm-notice 0.18s ease-out;
+}
+@keyframes farm-notice { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translateX(-50%); } }
+.farm__notice-hay { height: 18px; vertical-align: -4px; margin: 0 2px; }
+
+/* ---- Wooden plaque (pen signs, farm label, hay, computer) ---- */
+.plaque {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  background: #c98a56;
+  color: #fff3d6;
+  border: 3px solid #5b3320;
+  border-radius: 4px;
+  box-shadow: inset 0 -3px 0 #a5643a, inset 0 2px 0 #e3a873, 0 3px 0 rgb(0 0 0 / 0.25);
+  font-size: 12px;
+  text-shadow: 1px 1px 0 #5b3320;
+  white-space: nowrap;
+}
+.plaque b { color: #ffe28a; }
+
+/* ---- Decorative props ---- */
+.farm__decor {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 4px 2px rgb(0 0 0 / 0.18));
+}
+.farm__decor--tree-1, .farm__decor--tree-3, .farm__decor--tree-5 { width: 144px; }   /* 48px → 3x */
+.farm__decor--tree-2, .farm__decor--tree-4, .farm__decor--tree-6 { width: 96px; }    /* 32px → 3x */
+.farm__decor--tree-1 { top: -34px; left: -26px; }
+.farm__decor--tree-2 { top: 40%; left: -30px; }
+.farm__decor--tree-3 { top: -40px; right: -30px; }
+.farm__decor--tree-4 { top: 38%; right: -34px; }
+.farm__decor--tree-5 { bottom: -40px; left: -38px; }
+.farm__decor--tree-6 { bottom: -22px; right: -24px; }
+.farm__decor--rock-1, .farm__decor--rock-2 { width: 40px; z-index: 1; }
+.farm__decor--rock-1 { top: 3%; left: 40%; }
+.farm__decor--rock-2 { bottom: 3%; right: 38%; }
+.farm__decor--well { width: 72px; top: 15%; left: 50%; transform: translate(-50%, -50%); z-index: 3; }
+.farm__decor--barrel-1, .farm__decor--barrel-2 { width: 40px; z-index: 6; }
+.farm__decor--barrel-1 { top: calc(50% + 36px); left: calc(50% + 74px); }
+.farm__decor--barrel-2 { top: calc(50% + 40px); left: calc(50% + 104px); }
+.farm__decor--lamp { width: 36px; height: 72px; top: calc(50% - 64px); left: calc(50% - 118px); z-index: 6; }
+
+/* ---- Farmhouse (center) ---- */
+.farmhouse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -54%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 5;
+  pointer-events: none;
+}
+.farmhouse__building {
+  width: 176px; /* 64px → 2.75x */
+  filter: drop-shadow(0 6px 3px rgb(0 0 0 / 0.25));
+}
+.farmhouse__label { margin-top: -6px; font-size: 13px; }
+
+/* ---- Pens ---- */
+.pen {
+  position: absolute;
+  width: 35%;
+  height: 30%;
+  display: flex;
+  flex-direction: column;
+  z-index: 4;
+  /* dirt patch: 3x3 tiles, 9-slice */
+  border: 24px solid transparent;
+  border-image: url('/assets/scene/dirt_9.png') 16 fill / 24px round;
+}
+/* fence drawn on top of the dirt, 9-slice too */
+.pen::after {
+  content: '';
+  position: absolute;
+  inset: -22px;
+  border: 30px solid transparent;
+  border-image: url('/assets/scene/fence_9.png') 16 / 30px round;
+  pointer-events: none;
+  z-index: 0;
+}
+.pen--top-left { top: 7%; left: 6%; }
+.pen--top-right { top: 7%; right: 6%; }
+.pen--bottom-left { bottom: 9%; left: 6%; }
+.pen--bottom-right { bottom: 9%; right: 6%; }
+
+.pen__sign {
+  position: absolute;
+  top: -38px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+/* Bottom pens (sheep, chickens): sign under the terrain, not above — keeps the centre clear. */
+.pen--bottom-left .pen__sign,
+.pen--bottom-right .pen__sign {
+  top: auto;
+  bottom: -38px;
+}
+
+.pen__ground {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 4px 40px;
+  min-height: 0;
+}
+
+.pen__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #8a5a36;
+  font-size: 11px;
+}
+
+/* Decorative nests (each with an egg) on the Chickens pen floor, behind the hens. */
+.pen__nest {
+  position: absolute;
+  width: 28px;
+  height: 22px;
+  z-index: 0;
+}
+.pen__nest img { position: absolute; image-rendering: pixelated; }
+.pen__nest-img { left: 0; bottom: 0; width: 28px; filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.25)); }
+.pen__egg { left: 6px; bottom: 7px; width: 18px; }
+
+
+/* ---- Plant computer (clickable sprite on the grass) ---- */
+.farm__computer {
+  position: absolute;
+  top: calc(50% - 13px); /* sprite level with the News basket icon (the basket's label sits below its centre) */
+  right: calc(6% + 17.5%);
+  transform: translate(50%, -50%);
+  transition: transform 0.12s;
+  z-index: 7;
+  width: 76px;
+  height: 76px;
+}
+/* Hovering the computer grows the sprite and its label together, like the News basket. */
+.farm__computer:hover { transform: translate(50%, -50%) scale(1.1); }
+/* Same wooden plaque as the pen signs, tucked under the computer like the News label. */
+.farm__computer-label {
+  position: absolute;
+  top: calc(100% - 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+.farm__computer-sprite {
+  width: 76px;
+  height: 76px;
+  image-rendering: pixelated;
+  cursor: pointer;
+  transition: transform 0.15s;
+  animation: computer-idle 1.2s steps(1) infinite;
+  filter: drop-shadow(0 4px 2px rgb(0 0 0 / 0.3));
+}
+.farm__computer-sprite:focus-visible { outline: 3px solid #ffe28a; outline-offset: 4px; border-radius: 4px; }
+@keyframes computer-idle {
+  0%   { content: url('/assets/sprites/computer-plant/idle1.png'); }
+  33%  { content: url('/assets/sprites/computer-plant/idle2.png'); }
+  66%  { content: url('/assets/sprites/computer-plant/idle3.png'); }
+}
+
+/* ---- Hay counter (bottom center) ---- */
+.farm__hay {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 6px;
+  background: #fff3d6;
+  border: 3px solid #5b3320;
+  border-radius: 6px;
+  box-shadow: 0 3px 0 rgb(0 0 0 / 0.25);
+  font-size: 14px;
+  z-index: 7;
+}
+.farm__hay img { width: 32px; height: 32px; }
+
+/* ---- Animals (game animals roam their pen; position + movement inline from Animal.jsx) ---- */
+.animal {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  display: block;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.animal:focus-visible { outline: 2px solid #ffe28a; border-radius: 4px; }
+.animal__body { display: block; }
+.animal__sprite { display: block; width: 64px; height: 64px; transition: transform 0.15s; }
+.animal--hungry:hover .animal__sprite { transform: scale(1.12); }
+.animal--hungry:hover { animation-play-state: paused; }
+@keyframes turn { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(-1); } }
+
+.animal__bubble {
+  position: absolute;
+  top: -14px;
+  left: 20px;
+  width: 24px;
+  height: 24px;
+  padding: 2px;
+  background: #fff3d6;
+  border: 2px solid #5b3320;
+  border-radius: 50%;
+  z-index: 2;
+  animation: nudge 1.4s ease-in-out infinite;
+}
+.animal__alert {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  z-index: 2;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes bob { 50% { transform: translateY(-3px); } }
+@keyframes nudge { 50% { transform: translateY(-3px); } }
+@keyframes pulse { 50% { opacity: 0.5; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .farm *, .farm *::before, .farm *::after { animation: none !important; }
+}
+
+/* ===== Sprite strips (src/scene/Sprite.jsx) ===== */
+.sprite { display: block; overflow: hidden; }
+.sprite__strip {
+  display: block;
+  width: auto;
+  max-width: none;
+  image-rendering: pixelated;
+  animation-name: strip;
+  animation-iteration-count: infinite;
+}
+/* the strip slides left by its full width in N equal jumps: one jump per frame */
+@keyframes strip { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+.sprite__strip--2 { animation-timing-function: steps(2); }
+.sprite__strip--3 { animation-timing-function: steps(3); }
+.sprite__strip--4 { animation-timing-function: steps(4); }
+
+/* ===== Decorative layer (src/scene/Decor.jsx) ===== */
+.decor { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+
+.decor__prop {
+  position: absolute;
+  height: auto;
+  filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.18));
+}
+
+/* Vegetable plots: small dirt patch with a grid of ripe crops */
+.plot {
+  position: absolute;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 0 4px;
+  padding: 2px;
+  border: 16px solid transparent;
+  border-image: url('/assets/scene/dirt_9.png') 16 fill / 16px round;
+}
+.plot img { width: 32px; height: 32px; }
+.plot--tall img { height: 64px; }
+
+/* Wild animals: size, position and movement come inline from Decor.jsx */
+.critter { position: absolute; }
+.critter__body, .critter__peck { display: block; }
+.sky { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
+.critter--fly { z-index: 2; filter: drop-shadow(0 14px 2px rgb(0 0 0 / 0.15)); }
+@keyframes critter-fly { from { left: -40px; } to { left: calc(100% + 40px); } }
+.pen__ground .critter { z-index: 1; }
+.critter--click { cursor: pointer; }
+.critter--click:hover { animation-play-state: paused; filter: brightness(1.08); }
+.critter--click:focus-visible { outline: 2px solid #ffe28a; border-radius: 4px; }
+/* hens pecking the ground */
+.critter__peck { animation: critter-peck 1.4s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes critter-peck { 0%, 60%, 100% { transform: none; } 70%, 85% { transform: translateY(3px) rotate(14deg); } }
+
+/* ===== Farmer ===== */
+/* Combined sheet farmer.png: 3 frames × 12 rows of 32×32 → drawn at 2x (192×768).
+   Rows 0-3 walk (down, left, right, up) · 4-7 water · 8-11 idle. */
+.farmer {
+  position: absolute;
+  left: calc(50% - 64px);
+  top: calc(50% + 66px);
+  width: 64px;
+  height: 64px;
+  margin: -60px 0 0 -32px; /* anchor = feet */
+  z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 1px rgb(0 0 0 / 0.2));
+  animation: farmer-path 24s linear infinite;
+}
+.farmer__sprite {
+  width: 100%;
+  height: 100%;
+  background: url('/assets/scene/critters/farmer.png') 0 0 / 192px 768px no-repeat;
+  image-rendering: pixelated;
+  animation:
+    farmer-step 0.8s step-end infinite,
+    farmer-pose 24s linear infinite;
+}
+/* walk cycle uses all 3 frames as 1-2-3-2 (frame 2 = standing), like the pack's RPG Maker sheets */
+@keyframes farmer-step {
+  0%   { background-position-x: 0; }
+  25%  { background-position-x: -64px; }
+  50%  { background-position-x: -128px; }
+  75%  { background-position-x: -64px; }
+  100% { background-position-x: 0; }
+}
+@keyframes farmer-path {
+  0%, 8%    { left: calc(50% - 64px);  top: calc(50% + 66px); }
+  16%       { left: calc(50% - 64px);  top: calc(66% - 2px); }
+  24%, 40%  { left: calc(50% - 40px);  top: calc(66% - 2px); }
+  50%, 66%  { left: calc(50% + 46px);  top: calc(66% - 2px); }
+  74%       { left: calc(50% - 64px);  top: calc(66% - 2px); }
+  84%, 100% { left: calc(50% - 64px);  top: calc(50% + 66px); }
+}
+/* which row: idle down → walk down → walk left → water → walk right → water → walk left → walk up → idle */
+@keyframes farmer-pose {
+  0%, 7.99%    { background-position-y: -512px; }
+  8%, 15.99%   { background-position-y: 0; }
+  16%, 23.99%  { background-position-y: -64px; }
+  24%, 39.99%  { background-position-y: -256px; }
+  40%, 49.99%  { background-position-y: -128px; }
+  50%, 65.99%  { background-position-y: -256px; }
+  66%, 73.99%  { background-position-y: -64px; }
+  74%, 83.99%  { background-position-y: -192px; }
+  84%, 100%    { background-position-y: -512px; }
+}
+
+/* ---- News basket (left of the farmhouse, mirrors the Stocks & Bank board) ---- */
+.farm__basket {
+  position: absolute;
+  top: calc(50% - 4px);
+  left: 24%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  z-index: 7;
+  transition: transform 0.12s;
+}
+.farm__basket:hover { transform: translate(-50%, -50%) scale(1.1); }
+.farm__basket:focus-visible { outline: 3px solid #ffe28a; outline-offset: 4px; }
+.farm__basket-icon {
+  position: relative;
+  display: block;
+  width: 78px;
+  height: 66px;
+  filter: drop-shadow(0 5px 2px rgb(0 0 0 / 0.3));
+}
+/* little newspapers sticking out of the basket (pixel sprites) */
+.farm__paper {
+  position: absolute;
+  top: 0;
+  width: 36px; /* 12 px sprite x 3 = the same 3px-per-pixel grid as the basket */
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.3));
+}
+.farm__paper--1 { left: 6px; transform: rotate(-16deg); }
+.farm__paper--2 { left: 36px; transform: rotate(14deg); }
+.farm__paper--3 { left: 21px; top: -8px; transform: rotate(-2deg); }
+.farm__basket:hover .farm__paper--3 { animation: paper-peek 0.5s ease-in-out infinite alternate; }
+@keyframes paper-peek { to { transform: translateY(-5px) rotate(4deg); } }
+.farm__basket-label {
+  margin-top: -4px;
+  padding: 2px 10px;
+  background: #c98a56;
+  color: #fff3d6;
+  font-size: 13px;
+  font-weight: bold;
+  border: 3px solid #5b3320;
+  border-radius: 6px;
+  box-shadow: inset 0 -3px 0 #a5643a, 0 3px 0 rgb(0 0 0 / 0.25);
+  text-shadow: 1px 1px 0 #5b3320;
+}
+.farm__basket-badge {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  min-width: 22px;
+  padding: 1px 6px;
+  background: #c8102e;
+  color: #fff;
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+  border: 2px solid #fff;
+  border-radius: 12px;
+  animation: pulse 1s ease-in-out infinite;
+}
+.farm__basket-img { position: absolute; left: 0; bottom: 0; width: 78px; image-rendering: pixelated; }
+
+/* Sick or recovering pigs, sheep and chickens turn green, like the cows. */
+.critter--sick .critter__body { filter: hue-rotate(75deg) saturate(1.8) brightness(0.95); }
+
+/* "Feed all" button: sits on the pen's fence line, on the same side as the sign. */
+.pen__feed {
+  position: absolute;
+  top: -38px;
+  right: 0;
+  z-index: 4;
+  padding: 3px 8px;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  background: #f3e9d6;
+  border: 2px solid #6b4a2b;
+  border-radius: 6px;
+}
+.pen__feed:hover { background: #fff3d0; }
+.pen--bottom-left .pen__feed,
+.pen--bottom-right .pen__feed { top: auto; bottom: -38px; }

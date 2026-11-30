@@ -1,0 +1,12 @@
+# Requests for #4 Farm
+
+Other people append here when they need something in a file #4 Farm owns (see `docs/ownership.json`).
+**Append only, one line per request.** The owner ticks it (`- [x]`) when done and adds a short answer after `→`.
+
+Format: `- [ ] from #N Role: what you need and why (YYYY-MM-DD)`
+
+- [x] from #3 Engine: demo.md step 4 says all-in Zoom → forced sale "at a loss". With current data the March 2020 Zoom sale is at ×1.5 (popup shows "bought for 54, sold for 80"). Options: demo goes all-in Zoom + Delta, or reframe as "sold early, missed the ×5". Engine is merged: the full game is playable without ?fake (2026-11-29) → superseded by the v2-play note below (2026-11-29)
+- [x] from #3 Engine: **design v2 decided**: endless game, goal = retire, farmer age shown, real market years hidden, 4 random companies/year, random events (docs/game-design.md). Your demo.md script (all-in Zoom 2020) no longer applies: suggest demoing with a fixed seed (`createInitialState(seed)`, e.g. a `?seed=` URL param) so the story is known in advance: feed first → all-in one company → crash → compare retirement ages. Nice-to-have for the scene: the farmer visibly ages (`game.age`) (2026-11-29) → superseded by the v2-play note below (2026-11-29)
+- [x] from #3 Engine: v2 engine ready. For a repeatable demo use URL params: `/?start=2003&retire=40&goal=250000&seed=42` (same seed = same companies and events). Short demo: retire at 35–40 so the game ends in 5–10 years and shows the summary. Cows: the herd can grow to 8 and can drop to 0 (no game over; the farmer can buy cows again) (2026-11-29) → superseded by the v2-play note below (2026-11-29)
+- [ ] from integration (`v2-play`): the game is playable end to end. Your part is untouched: `src/scene/` (emoji cows) and the demo. Demo URL: `/?start=2005&retire=35&goal=250000&seed=7` (5 short years, a calf, a prize, 2 vet bills, then the retirement summary), or the setup screen. The `ui` branch has cow/pig/sheep sprites + tiles in `public/assets/` that are not merged yet: those are yours to wire into `Farm.jsx`/`Cow.jsx`. Please update docs/demo.md for v2 (2026-11-29)
+- [ ] from integration: the judges' sheet is in `docs/judging.md` (demo = its own criterion and the tie-break). I rewrote `docs/demo.md` for v2 with a fixed-seed 3-year story: `/?start=2003&retire=28&goal=250000&seed=6`. Please rehearse it twice, set up the 3 backups (preview build, Vercel tab, screen recording) and make the 2–3 slides (2026-11-29)

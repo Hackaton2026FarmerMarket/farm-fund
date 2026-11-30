@@ -1,0 +1,37 @@
+{
+  "$comment": "Maps code paths to the KB docs that describe them. Prefix match; the LONGEST matching prefix wins (ties: all). Used by scripts/kb/kb.mjs (Claude hooks, pre-commit, npm run kb:check). When you add a file/folder no rule covers, add a rule here.",
+  "ignore": [
+    "node_modules/",
+    "dist/",
+    ".git/",
+    ".vercel/",
+    "package-lock.json",
+    ".claude/.kb-pending.json",
+    ".claude/settings.local.json",
+    ".DS_Store"
+  ],
+  "docPaths": ["docs/", "CLAUDE.md", "README.md"],
+  "rules": [
+    { "match": [".github/readme/"], "docs": ["README.md"] },
+    { "match": ["src/engine.js", "src/engine.test.js", "src/mock/", "scripts/simulate.mjs"], "docs": ["docs/modules/engine.md"] },
+    { "match": ["src/config.js"], "docs": ["docs/modules/engine.md", "docs/game-design.md"] },
+    { "match": ["src/database.js"], "docs": ["docs/modules/engine.md", "docs/database.md"] },
+    { "match": ["src/data/"], "docs": ["docs/data.md", "docs/database.md"] },
+
+    { "match": ["src/App.jsx", "src/main.jsx", "src/index.css", "src/screens/Modal.jsx", "src/screens/HUD.jsx", "src/screens/ActionBar.jsx"], "docs": ["docs/modules/app-shell.md"] },
+    { "match": ["src/screens/Shop"], "docs": ["docs/modules/shop.md"] },
+    { "match": ["src/screens/Market"], "docs": ["docs/modules/market.md"] },
+    { "match": ["src/screens/Bank"], "docs": ["docs/modules/bank.md"] },
+    { "match": ["src/screens/EventPopup"], "docs": ["docs/modules/events.md"] },
+    { "match": ["src/screens/Results"], "docs": ["docs/modules/results.md"] },
+    { "match": ["src/screens/End"], "docs": ["docs/modules/end-screen.md"] },
+    { "match": ["src/scene/"], "docs": ["docs/modules/farm-scene.md"] },
+    { "match": ["src/"], "docs": ["docs/architecture.md"] },
+
+    { "match": ["public/"], "docs": ["docs/assets.md"] },
+    { "match": ["package.json", "vite.config.js", ".oxlintrc.json", ".githooks/", ".gitignore", "vercel.json", "index.html"], "docs": ["docs/setup.md", "CLAUDE.md"] },
+    { "match": ["scripts/kb/", ".claude/", "docs/kb-map.json", ".gitattributes"], "docs": ["docs/kb-maintenance.md"] },
+    { "match": ["docs/ownership.json"], "docs": ["docs/team.md", "docs/kb-maintenance.md"] },
+    { "match": [".claude/skills/job"], "docs": ["docs/team.md"] }
+  ]
+}

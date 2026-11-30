@@ -1,0 +1,56 @@
+{
+  "$comment": "Who owns which files, per git branch. On a role branch, Claude is BLOCKED from editing files owned by another role, and the pre-commit hook refuses commits that touch them. Paths not listed under any role are SHARED: anyone may edit, keep it minimal and announce it. On main (integration) nothing is enforced. Prefix match, longest wins. Docs: docs/team.md#ownership",
+  "roles": {
+    "ui": {
+      "label": "#1 UI",
+      "branch": "ui",
+      "brief": "docs/jobs/ui.md",
+      "owns": [
+        "src/screens/",
+        "docs/modules/app-shell.md",
+        "docs/modules/shop.md",
+        "docs/modules/market.md",
+        "docs/modules/bank.md",
+        "docs/modules/events.md",
+        "docs/modules/results.md",
+        "docs/modules/end-screen.md",
+        "docs/jobs/ui.md"
+      ]
+    },
+    "data": {
+      "label": "#2 Data",
+      "branch": "data",
+      "brief": "docs/jobs/data.md",
+      "owns": ["src/data/", "docs/data.md", "docs/jobs/data.md"]
+    },
+    "engine": {
+      "label": "#3 Engine",
+      "branch": "job-engine",
+      "brief": "docs/jobs/engine.md",
+      "owns": [
+        "src/engine.js",
+        "src/database.js",
+        "src/engine.test.js",
+        "src/config.js",
+        "src/mock/",
+        "scripts/simulate.mjs",
+        "docs/modules/engine.md",
+        "docs/game-design.md",
+        "docs/jobs/engine.md"
+      ]
+    },
+    "farm": {
+      "label": "#4 Farm",
+      "branch": "job-farm",
+      "brief": "docs/jobs/farm.md",
+      "owns": [
+        "src/scene/",
+        "public/",
+        "docs/modules/farm-scene.md",
+        "docs/assets.md",
+        "docs/demo.md",
+        "docs/jobs/farm.md"
+      ]
+    }
+  }
+}

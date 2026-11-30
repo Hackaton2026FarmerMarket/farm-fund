@@ -1,0 +1,304 @@
+
+{
+  "metadata": {
+    "title": "Stock Market Simulation",
+    "currency": "CAD",
+    "period_years": 10,
+    "description": "Investment simulation inspired by the 2000-2010 stock market. All prices and returns are fictional and expressed in CAD.",
+    "rules": {
+      "initial_price": "Starting share price in CAD",
+      "yearly_growth_percent": "Annual percentage change",
+      "price_calculation": "new_price = previous_price * (1 + growth_percent / 100)",
+      "newspaper_required_before_investing": true
+    }
+  },
+  "investments": [
+    {
+      "ticker": "ABX",
+      "name": "Golden Digger",
+      "category": "natural_resources",
+      "sector": "Gold",
+      "initial_price": 45.00,
+      "yearly_growth_percent": [12, 18, -9, 25, 31, -14, 22, 8, -17, 19]
+    },
+    {
+      "ticker": "INE",
+      "name": "Splashy Power",
+      "category": "energy",
+      "sector": "Hydroelectricity",
+      "initial_price": 12.00,
+      "yearly_growth_percent": [8, 11, 14, -6, 17, 9, -12, 16, 13, 7]
+    },
+    {
+      "ticker": "CCO",
+      "name": "Glow Atom",
+      "category": "natural_resources",
+      "sector": "Uranium",
+      "initial_price": 25.00,
+      "yearly_growth_percent": [15, 32, -18, 45, 27, -22, 38, 19, -12, 26]
+    },
+    {
+      "ticker": "TECK.B",
+      "name": "Rocky Metals",
+      "category": "natural_resources",
+      "sector": "Copper and mining",
+      "initial_price": 35.00,
+      "yearly_growth_percent": [18, 24, -21, 37, 16, -28, 31, 12, -15, 23]
+    },
+    {
+      "ticker": "MSFT",
+      "name": "Mega Soft",
+      "category": "company",
+      "sector": "Technology",
+      "initial_price": 65.00,
+      "yearly_growth_percent": [10, 14, 8, -7, 19, 12, 9, -5, 16, 13]
+    },
+    {
+      "ticker": "AAPL",
+      "name": "Shiny Fruit",
+      "category": "company",
+      "sector": "Technology",
+      "initial_price": 25.00,
+      "yearly_growth_percent": [22, 35, 18, 42, 28, -15, 31, 24, 12, 19]
+    },
+    {
+      "ticker": "INTC",
+      "name": "Tiny Chips",
+      "category": "company",
+      "sector": "Semiconductors",
+      "initial_price": 30.00,
+      "yearly_growth_percent": [8, -12, 15, 9, -18, 11, -7, 13, -15, 6]
+    },
+    {
+      "ticker": "BB",
+      "name": "BerryPhone",
+      "category": "company",
+      "sector": "Mobile Technology",
+      "initial_price": 40.00,
+      "yearly_growth_percent": [25, 38, 45, 32, -18, -35, -22, 12, -28, -15]
+    },
+    {
+      "ticker": "NOK",
+      "name": "Brick Phones",
+      "category": "company",
+      "sector": "Telecommunications",
+      "initial_price": 28.00,
+      "yearly_growth_percent": [14, 18, -8, 12, -15, -22, -18, 9, -12, 7]
+    },
+    {
+      "ticker": "BBD.B",
+      "name": "SkyTrain Works",
+      "category": "company",
+      "sector": "Aerospace",
+      "initial_price": 15.00,
+      "yearly_growth_percent": [12, 19, -25, 28, 16, -18, 22, 14, -20, 11]
+    },
+    {
+      "ticker": "GIB.A",
+      "name": "Code Genie",
+      "category": "company",
+      "sector": "IT Services",
+      "initial_price": 18.00,
+      "yearly_growth_percent": [9, 13, 11, 16, 8, -6, 14, 12, 10, 15]
+    },
+    {
+      "ticker": "SU",
+      "name": "Sunny Oil",
+      "category": "company",
+      "sector": "Oil and Gas",
+      "initial_price": 35.00,
+      "yearly_growth_percent": [18, 27, -19, 35, 22, -24, 31, 16, -11, 20]
+    },
+    {
+      "ticker": "CNQ",
+      "name": "Maple Oil",
+      "category": "company",
+      "sector": "Oil and Gas",
+      "initial_price": 30.00,
+      "yearly_growth_percent": [16, 21, -15, 29, 18, -20, 26, 13, -9, 17]
+    },
+    {
+      "ticker": "NA",
+      "name": "Maple Bank",
+      "category": "company",
+      "sector": "Banking",
+      "initial_price": 45.00,
+      "yearly_growth_percent": [7, 11, 5, 13, 8, -9, 12, 6, 10, 9]
+    }
+  ],
+  "newspaper": {
+    "name": "The Market Chronicle",
+    "editions": [
+      {
+        "year": 1,
+        "articles": [
+          {
+            "headline": "Gold Prices Rise Amid Global Uncertainty",
+            "body": "Investors are turning toward gold as economic uncertainty increases. Mining companies are reporting stronger demand for their production.",
+            "related_tickers": ["ABX"],
+            "sentiment": "positive"
+          },
+          {
+            "headline": "Oil Demand Reaches New Highs",
+            "body": "Growing industrial activity and transportation demand are pushing oil prices upward. Canadian energy producers could benefit.",
+            "related_tickers": ["SU", "CNQ"],
+            "sentiment": "positive"
+          }
+        ]
+      },
+      {
+        "year": 2,
+        "articles": [
+          {
+            "headline": "The Smartphone Revolution Accelerates",
+            "body": "Consumers are increasingly adopting smartphones. Technology companies investing in mobile devices are attracting significant investor attention.",
+            "related_tickers": ["AAPL", "BB", "NOK"],
+            "sentiment": "positive"
+          },
+          {
+            "headline": "Copper Demand Surges in China",
+            "body": "Rapid industrialization is increasing demand for copper. Mining companies are expanding production to meet global needs.",
+            "related_tickers": ["TECK.B"],
+            "sentiment": "positive"
+          }
+        ]
+      },
+      {
+        "year": 3,
+        "articles": [
+          {
+            "headline": "Global Financial Markets Enter Turbulent Period",
+            "body": "Credit markets are tightening and investors are becoming more cautious. Banking institutions and companies dependent on financing could face difficulties.",
+            "related_tickers": ["NA", "BBD.B"],
+            "sentiment": "negative"
+          },
+          {
+            "headline": "Uranium Demand Increases as Nuclear Projects Expand",
+            "body": "Several countries are announcing new nuclear energy projects. Uranium producers may benefit from increasing long-term demand.",
+            "related_tickers": ["CCO"],
+            "sentiment": "positive"
+          }
+        ]
+      },
+      {
+        "year": 4,
+        "articles": [
+          {
+            "headline": "Technology Companies Report Record Earnings",
+            "body": "Demand for personal computers, software and consumer electronics continues to increase. Major technology companies are reporting strong results.",
+            "related_tickers": ["MSFT", "AAPL", "INTC"],
+            "sentiment": "positive"
+          },
+          {
+            "headline": "Oil Prices Fall as Recession Concerns Grow",
+            "body": "Economic uncertainty is reducing expectations for global energy consumption. Oil producers could experience lower revenues.",
+            "related_tickers": ["SU", "CNQ"],
+            "sentiment": "negative"
+          }
+        ]
+      },
+      {
+        "year": 5,
+        "articles": [
+          {
+            "headline": "BerryPhone Faces Growing Competition",
+            "body": "New touchscreen smartphones are changing consumer expectations. Traditional mobile manufacturers are under pressure to innovate.",
+            "related_tickers": ["BB", "NOK"],
+            "sentiment": "negative"
+          },
+          {
+            "headline": "Hydroelectricity Attracts New Investment",
+            "body": "Governments are encouraging renewable energy development. Long-term hydroelectric projects are attracting institutional investors.",
+            "related_tickers": ["INE"],
+            "sentiment": "positive"
+          }
+        ]
+      },
+      {
+        "year": 6,
+        "articles": [
+          {
+            "headline": "Global Economic Recovery Boosts Industrial Demand",
+            "body": "Manufacturing activity is recovering. Demand for copper and other industrial metals is increasing.",
+            "related_tickers": ["TECK.B"],
+            "sentiment": "positive"
+          },
+          {
+            "headline": "Technology Sector Faces Market Correction",
+            "body": "Investors are reconsidering the valuations of technology companies after a period of rapid growth. Some stocks are experiencing significant declines.",
+            "related_tickers": ["INTC", "AAPL"],
+            "sentiment": "negative"
+          }
+        ]
+      },
+      {
+        "year": 7,
+        "articles": [
+          {
+            "headline": "Nuclear Energy Returns to the Spotlight",
+            "body": "Governments are reconsidering nuclear power as a source of reliable electricity. Uranium producers are attracting renewed attention.",
+            "related_tickers": ["CCO"],
+            "sentiment": "positive"
+          },
+          {
+            "headline": "Canadian Aerospace Industry Gains Momentum",
+            "body": "New aircraft orders are creating opportunities for Canadian aerospace manufacturers. Production capacity remains a concern.",
+            "related_tickers": ["BBD.B"],
+            "sentiment": "positive"
+          }
+        ]
+      },
+      {
+        "year": 8,
+        "articles": [
+          {
+            "headline": "Gold Market Loses Momentum",
+            "body": "Improving economic confidence is reducing demand for safe-haven investments. Gold prices are showing signs of weakness.",
+            "related_tickers": ["ABX"],
+            "sentiment": "negative"
+          },
+          {
+            "headline": "Cloud Computing Changes the Software Industry",
+            "body": "Businesses are increasingly adopting online software and cloud services. Established technology companies are investing heavily in new platforms.",
+            "related_tickers": ["MSFT", "GIB.A"],
+            "sentiment": "positive"
+          }
+        ]
+      },
+      {
+        "year": 9,
+        "articles": [
+          {
+            "headline": "Oil Supply Concerns Push Energy Prices Higher",
+            "body": "Supply disruptions and geopolitical uncertainty are putting pressure on global oil markets. Energy producers may benefit from higher prices.",
+            "related_tickers": ["SU", "CNQ"],
+            "sentiment": "positive"
+          },
+          {
+            "headline": "Mobile Phone Competition Intensifies",
+            "body": "New manufacturers are entering the smartphone market. Established companies must innovate to maintain their market share.",
+            "related_tickers": ["BB", "NOK"],
+            "sentiment": "negative"
+          }
+        ]
+      },
+      {
+        "year": 10,
+        "articles": [
+          {
+            "headline": "Copper and Gold Markets Experience Volatility",
+            "body": "Changing global demand and investor uncertainty are creating unpredictable movements in metal prices. Mining stocks could experience significant fluctuations.",
+            "related_tickers": ["ABX", "TECK.B"],
+            "sentiment": "mixed"
+          },
+          {
+            "headline": "Canadian Banks Report Stable Financial Results",
+            "body": "Major Canadian banks are reporting resilient earnings despite changing economic conditions. Analysts expect moderate growth.",
+            "related_tickers": ["NA"],
+            "sentiment": "positive"
+          }
+        ]
+      }
+    ]
+  }
+}

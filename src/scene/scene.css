@@ -1,0 +1,176 @@
+/* Scene additions owned by #4 (branch job-farm), kept out of the shared index.css.
+   Docs: docs/modules/farm-scene.md */
+
+/* Mute button, top-right of the farm. z-index stays below the modal (100). */
+.mute-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 7;
+  padding: 4px 8px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ===== Death cutscene (≤5s, easter-egg; gated by GORE in Farm.jsx) =====
+   Black & white night graveyard, only the blood stays red (Sin City). */
+.death {
+  position: fixed;
+  inset: 0;
+  z-index: 300; /* above the modal (z-index 100) */
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #000;
+  image-rendering: pixelated;
+  animation: death-fade 5s forwards;
+}
+
+@keyframes death-fade {
+  0% { opacity: 0; }
+  4% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.death__bg {
+  position: absolute;
+  inset: 0;
+  background: url(/assets/graveyard/parallax/bg.png) center / cover no-repeat;
+  image-rendering: pixelated;
+  filter: grayscale(1) contrast(1.2) brightness(0.72);
+  animation: death-shake 0.25s linear 8;
+}
+
+@keyframes death-shake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-6px, 3px); }
+  50% { transform: translate(5px, -4px); }
+  75% { transform: translate(-3px, -4px); }
+}
+
+.death__stage {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  max-width: 92vw;
+  margin-bottom: 18vh; /* leave room for the tombstones */
+}
+
+.death__one {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size, 150px);
+  height: var(--size, 150px);
+}
+
+.death__victim {
+  width: var(--size, 150px);
+  height: var(--size, 150px);
+  image-rendering: pixelated;
+  filter: grayscale(1) contrast(1.15);
+  transform-origin: center bottom;
+  animation: death-victim 0.9s ease-in forwards;
+}
+
+@keyframes death-victim {
+  0% { transform: scale(1) rotate(0); opacity: 1; }
+  55% { transform: scale(1.18) rotate(-7deg); opacity: 1; }
+  100% { transform: scale(0.85) rotate(10deg) translateY(14px); opacity: 0.12; }
+}
+
+/* The ONE thing that stays red. 7-frame strip (224x32), shown at 200px/frame. */
+.death__blood {
+  position: absolute;
+  width: var(--size, 150px);
+  height: var(--size, 150px);
+  background: url(/assets/gore/blood_splatter.png) 0 0 / calc(var(--size, 150px) * 7) var(--size, 150px) no-repeat;
+  image-rendering: pixelated;
+  opacity: 0;
+  animation:
+    death-blood-in 0.08s linear 0.45s forwards,
+    death-blood 0.8s steps(6) 0.45s forwards;
+}
+
+@keyframes death-blood-in { to { opacity: 1; } }
+@keyframes death-blood { from { background-position-x: 0; } to { background-position-x: calc(var(--size, 150px) * -6); } }
+
+.death__graves {
+  position: absolute;
+  bottom: 6%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 4px 14px;
+}
+
+.death__grave {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  animation: death-grave 0.8s ease-out 2.8s forwards;
+}
+
+@keyframes death-grave {
+  from { transform: translateY(90px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.death__stone {
+  width: calc(var(--size, 150px) * 0.8);
+  height: calc(var(--size, 150px) * 0.8);
+  image-rendering: pixelated;
+  filter: grayscale(1) contrast(1.1) drop-shadow(0 0 6px #000);
+}
+
+.death__rip {
+  font-family: var(--pixel, ui-monospace, monospace);
+  font-size: clamp(9px, calc(var(--size, 150px) * 0.15), 22px);
+  line-height: 1.2;
+  text-align: center;
+  color: #eaeaea;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.death__hand {
+  position: absolute;
+  bottom: 5%;
+  left: 60%;
+  width: 66px;
+  height: 66px;
+  image-rendering: pixelated;
+  filter: grayscale(1);
+  transform: translateY(80px);
+  animation: death-hand 0.5s ease-out 3.4s forwards;
+}
+
+@keyframes death-hand { to { transform: translateY(0) rotate(-8deg); } }
+
+.death__flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  animation: death-flash 0.45s ease-out 0.3s 2;
+}
+
+@keyframes death-flash {
+  0% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .death__bg, .death__victim, .death__blood, .death__grave, .death__hand, .death__flash {
+    animation-duration: 0.01s;
+  }
+}
