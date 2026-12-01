@@ -303,7 +303,7 @@ src/
 └── mock/fakeState.js  a full fake state to build UI before the engine exists
 public/
 ├── pitch.html         the pitch deck: one self-contained file
-└── assets/            sprites, tiles, fonts, sounds (see Credits)
+└── assets/            empty in this public repo (art, fonts and sounds: see Credits)
 scripts/
 ├── simulate.mjs       the balance simulator
 └── kb/kb.mjs          the knowledge-base sync engine (hooks, pre-commit, CLI)
