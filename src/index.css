@@ -288,7 +288,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   content: '';
   width: 18px;
   height: 18px;
-  background: url('/assets/scene/coin.png') center / contain no-repeat;
+  background: url('/assets/icons/coin.svg') center / contain no-repeat;
   image-rendering: pixelated;
 }
 .computer__status .shop__hint { opacity: 0.9; }
@@ -431,11 +431,15 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   min-height: 100vh;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
   padding: 24px; text-align: center; color: #eaeaea;
-  background: linear-gradient(rgb(8 10 20 / 0.55), rgb(8 10 20 / 0.8)), url(/assets/graveyard/parallax/bg.png) center / cover no-repeat;
+  /* night sky with a moon over a strip of grass tiles */
+  background:
+    radial-gradient(circle at 80% 16%, #f4f1e0 0 34px, rgb(244 241 224 / 0.2) 36px 54px, transparent 56px),
+    url('/assets/tiles-and-ui/grass-tile.svg') 0 100% / 48px 48px repeat-x,
+    linear-gradient(#070a14, #1b2233 70%, #233024);
   image-rendering: pixelated;
 }
 .gameover__grave { position: relative; display: grid; place-items: center; }
-.gameover__stone { width: 200px; height: 200px; image-rendering: pixelated; filter: grayscale(1) drop-shadow(0 0 10px #000); }
+.gameover__stone { width: 192px; height: 192px; image-rendering: pixelated; filter: drop-shadow(0 0 10px #000); } /* 16px → 12x */
 .gameover__title { margin: 4px 0 0; font-size: 40px; color: #fff; text-shadow: 3px 3px 0 #000; }
 .gameover__text { margin: 0; font-size: 16px; }
 .gameover__lesson { max-width: 420px; margin: 6px 0 10px; font-size: 13px; line-height: 1.6; opacity: 0.8; }
@@ -524,7 +528,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   animation: newsplane-bob 1.2s ease-in-out infinite;
   filter: drop-shadow(0 14px 4px rgb(0 0 0 / 0.25));
 }
-.newsplane__btn:hover .newsplane__plane { transform: rotate(90deg) scale(1.15); }
+.newsplane__btn:hover .newsplane__plane { transform: scale(1.15); }
 .newsplane__banner {
   display: flex;
   align-items: center;
@@ -542,11 +546,8 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 }
 .newsplane__rope { width: 26px; height: 3px; background: #5b3320; }
 .newsplane__plane {
-  width: 96px;
-  height: 96px;
-  margin: -20px 0 -20px -18px;
-  image-rendering: pixelated;
-  transform: rotate(90deg); /* the sprite points up: turn it to fly right */
+  /* plane-fly-32x16-2f at 3x (size set by <Sprite>); it already faces right */
+  margin-left: -4px;
   transition: transform 0.15s;
 }
 /* little smoke puffs behind the plane's tail */
@@ -578,7 +579,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   50% { margin-top: 10px; }
 }
 
-/* ===== NEWS BOOK: two pages drawn with the pixel newspaper sprite (9-slice, 1.5x) ===== */
+/* ===== NEWS BOOK: paper pages drawn with the panel 9-slice (24px, 8px corners, at 2x) ===== */
 .modal--wide { width: min(1020px, 96vw); }
 .book {
   display: grid;
@@ -589,9 +590,9 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 }
 .book__page {
   position: relative;
-  border-style: solid;
-  border-width: 84px 42px 12px;
-  border-image: url('/assets/news/newspaper_old_blank_beige.png') 56 28 8 fill / 84px 42px 12px stretch;
+  border: 16px solid transparent;
+  border-image: url('/assets/tiles-and-ui/panel-9slice.svg') 33.334% fill / 16px stretch;
+  padding: 56px 10px 0;
   image-rendering: pixelated;
   filter: drop-shadow(0 6px 0 rgb(0 0 0 / 0.25));
   animation: page-open 0.6s cubic-bezier(0.2, 1, 0.4, 1) both;
@@ -603,20 +604,23 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   to { transform: none; opacity: 1; }
 }
 .book__page--left { --flip: -70deg; }
-/* the title sits in the blank masthead plate of the sprite */
+/* the masthead: a newspaper icon on each side of the title, a double rule under it */
 .book__title { font-size: 20px !important;
   position: absolute;
-  top: -74px;
-  left: 0;
-  right: 0;
-  margin: 0 auto;
-  width: 108px;
-  height: 34px;
-  line-height: 34px;
+  top: 0;
+  left: 10px;
+  right: 10px;
+  margin: 0;
+  height: 44px;
+  line-height: 44px;
   font-size: 15px;
   text-align: center;
   color: #3b3530;
   white-space: nowrap;
+  border-bottom: 4px double #6b625b;
+  background:
+    url('/assets/icons/newspaper.svg') left center / 32px 32px no-repeat,
+    url('/assets/icons/newspaper.svg') right center / 32px 32px no-repeat;
 }
 .book__scroll {
   height: min(40vh, 340px);
@@ -687,17 +691,18 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   max-width: min(640px, calc(100vw - 32px));
   pointer-events: auto;
 }
-/* farmer.png: 3x12 frames of 32px → one frame drawn at 6x (192px). Row 8 = idle, facing down. */
+/* farmer-idle-16x24-2f: 2 frames of 16×24 → one frame drawn at 8x (128×192); frame 2 is a blink. */
 .tutorial__farmer {
   flex: none;
-  width: 192px;
+  width: 128px;
   height: 192px;
-  background: url('/assets/scene/critters/farmer.png') 0 -1536px / 576px 2304px no-repeat;
+  background: url('/assets/animation-strips/farmer-idle-16x24-2f.svg') 0 0 / 256px 192px no-repeat;
   image-rendering: pixelated;
   filter: drop-shadow(0 6px 2px rgb(0 0 0 / 0.35));
-  animation: tutorial-bob 1.2s ease-in-out infinite;
+  animation: tutorial-bob 1.2s ease-in-out infinite, tutorial-blink 2.4s step-end infinite;
 }
 @keyframes tutorial-bob { 50% { transform: translateY(-6px); } }
+@keyframes tutorial-blink { 0% { background-position-x: 0; } 92% { background-position-x: -128px; } 100% { background-position-x: 0; } }
 .tutorial__bubble {
   position: relative;
   margin-bottom: 70px;
@@ -764,6 +769,18 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .news-overlay .book--single { filter: drop-shadow(0 6px 0 rgb(0 0 0 / 0.25)); }
 .news-overlay .story { border-radius: 6px; }
 .news-overlay__close { border-radius: 6px; }
+
+/* ===== COMPANY MARK (16px, shown at 24px = 1.5x before the name) ===== */
+.company__logo {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin-right: 4px;
+  vertical-align: -6px;
+  image-rendering: pixelated;
+  text-align: center;
+  line-height: 24px;
+}
 
 /* ===== MONEY (number + coin) ===== */
 .money { white-space: nowrap; }

@@ -1,120 +1,66 @@
 # Assets
 
-**Status:** 🟢 added · **Owner:** P3 (scene) / P4 (licences)
+**Status:** 🟢 the team's own 8-bit art, 184 SVG sprites in `public/assets/` · **Owner:** #4 (scene)
 
-## Sources
+## Our own art
 
-| Asset | Source | Licence | Use |
-|---|---|---|---|
-| Tileset: ground, fences, trees, rocks, cliffs, water | SuperRetroRanch Premium v35 | check pack licence | Farm scene background |
-| Coin sprite | SuperRetroRanch | check pack licence | Money gains |
-| Heart sprite | SuperRetroRanch | check pack licence | Animal health |
-| Cows (brown/green/purple, idle + move, 32×32) | SuperRetroRanch | check pack licence | Cows: healthy / sick / dying |
-| Pigs (pink/green/purple, idle, 32×32) | SuperRetroRanch | check pack licence | Pigs: healthy / sick / dying |
-| Sheep (brown/green/purple, wooly idle, 32×32) | SuperRetroRanch | check pack licence | Sheep: healthy / sick / dying |
-| Birds (idle, 16×20) + nest | SuperRetroRanch | check pack licence | Chickens |
-| Wheat crops (growth + icon) | SuperRetroRanch | check pack licence | Hay/feed icon |
-| Building sprite | SuperRetroRanch | check pack licence | Barn / stable |
-| Object sheets | SuperRetroRanch | check pack licence | Scene props |
-| Background music (village.wav, field.wav) | SuperRetroRanch | check pack licence | Loop, with mute button |
+Every sprite, tile and icon in the game was **drawn from scratch for Farm Fund** by the team: no pixel is traced from or derived from SuperRetroRanch, Kenney or any company's real logo. Because the team owns it, it ships in this public repository. (The hackathon build used the *SuperRetroRanch* pack by Gif, which may not be redistributed; it has been fully replaced.) **Licence:** the team's to choose; CC0 would match the font.
 
-### Scene crops (`public/assets/scene/`)
+Each file is an SVG drawn at **4× its native pixel size** with `shape-rendering="crispEdges"`, so it stays sharp at any whole-number scale. Animation strips put frames side by side, left to right, at the size in their name (`cow-walk-32x32-4f` = four 32×32 frames). Each folder has a `README.md` with its usage notes.
 
-The pack's tiles come as 256×256 sheets. The farm scene uses small PNGs cropped from them, so CSS can show one piece without `object-position` tricks:
-
-| File | Cropped from | Use |
+| Folder (`public/assets/…`) | What | Used in the game |
 |---|---|---|
-| `grass.png` | `tiles/ground_01` (4,9) | Field background, tiled at 48px |
-| `dirt_9.png` | `tiles/ground_01` (0–2, 3–5) | Pen floor, CSS `border-image` 9-slice |
-| `fence_9.png` | `tiles/fence_01` (0–2, 1–3), rails rebuilt | Pen fence, CSS `border-image` 9-slice |
-| `farmhouse.png` | `buildings/building_01` (0–3, 1–3) | Farmhouse in the center |
-| `tree_*.png` | `tiles/tree_02` | Trees at the edges (green + orange) |
-| `rock_1/2.png` | `tiles/rock_01` | Decoration |
-| `well`, `barrel*`, `lamp` | `objects/objects_01/02` | Decoration around the house |
-| `hay.png` | `crops/wheat/icon` frame 5 | Hay counter + hungry bubble |
-| `coin_spin.png` | `objects/coins/coin_01` (8 frames) | Spinning coin on the Stocks & Bank board |
-| `sign_*`, `crate`, `bench`, `sack`, `chest` | `objects/objects_01` | Props |
-| `crops/*.png` | ripe frame of each `crops/<name>/growth_basic` strip (+ `wheat` frame 6 = haystack, `tallgrass` frame 4) | Vegetable plots, bushes, tall grass |
-| `critters/*.png` | `animals/{bunnies,cats,mouses,birds,egg}` (16×20; move strips = 4 frames) | Wild animals in the decor layer |
-| `critters/{pig,pig_black,piglet,sheep,sheep_brown,lamb}_walk.png` | `animals/pigs/pig_01/{pink,black}`, `animals/sheeps/sheep_01/{lightgrey_lightgrey,darkbrown_lightgrey}` move right (32×32, lamb 16×16) | Decorative animals in the Pigs/Sheep pens (+ `pig_orange`, `piglet_black`, `sheep_tan`, `lamb_brown`, `fox_walk`) |
-| `critters/farmer.png` | `characters/males/male_01` hat: walk (rows 0-3) + water (4-7) + idle ×3 (8-11), 3 frames of 32×32 per row | The farmer |
-| `critters/egg_wobble.png` | `animals/egg/move` (4 frames) | Eggs in the nests |
-| `public/assets/fonts/PixelOperator8(-Bold).ttf` | Brackeys platformer pack (CC0; SuperRetroRanch only ships Roboto) | UI font (`--pixel` in index.css) |
+| `animals/` | Idle stills of cow, pig, sheep, chicken in 3 health states (`-sick`, `-weak`) + calf | HUD, shop rows, death cutscene (`-weak`) |
+| `animation-strips/` | 4-frame walks for every animal and health state, coin spin, farmer blink, news plane, duck, bee, rain/snow, … | Animals in the pens, ducks and bees, farmer, news plane, pitch deck |
+| `icons/` | 27 objects at 16×16: coin, hay, heart, crate, sign-wheat, calendar, computer, news-basket, newspaper, vet, milk, egg, star, sound on/off, hay and heart speech bubbles, … | HUD, bottom bar, shop, events, recap, mute button, farm computer |
+| `companies/` | One mark per company (a mascot object, never the real logo) | Farm computer rows, via `logo` in the data (`docs/database.md`) |
+| `farm/` | Farmhouse, trees, bush, well, haystack, barrel, gravestone, farmer, crops | Farm scene, game over, pitch deck |
+| `farmland/` | Movable plot tiles, growth stages for 6 crops, seed packets, tools | The vegetable plot (`plot-watered` + `*-3-ripe`); the rest is the FarmPlot kit ([feature-ideas.md](feature-ideas.md)) |
+| `tiles-and-ui/` | Grass and dirt tiles, 9-slice fence, panel, buttons, tab | Field, pen floors and fences, news page |
+| `weather-and-seasons/`, `market/`, `loans/`, `insurance/`, `badges/`, `news-desk/`, `expansion/` | Starter sets for seven possible features | Not in the game yet ([feature-ideas.md](feature-ideas.md)); the pitch deck uses a few badges. Ducks and bees from `animation-strips/` roam the farm as wildlife |
 
-### Licence
+**In code, never hard-code a path:** use the helpers in `src/scene/art.js` (`icon('hay')`, `farm('tree')`, `animalStill(type, health)`, `animalWalk(type, health)`, `companyLogo(logo)`, …). CSS backgrounds (grass, dirt, fence, farmer, news page) use the paths directly.
 
-SuperRetroRanch Premium licence: commercial and non-commercial use and modifications are allowed; **redistributing the assets themselves is not** (even modified), and the author asks for credit to *Gif*. Keep the repo private if it contains the raw pack, and credit "Gif" in the README.
+## Pixel-art rules
 
-### Animal health states
+New sprites must follow these:
 
-Each animal (except birds) has 3 color variants to show health:
+1. **One palette**: only the 27 `px-*` colours of the design system (≈8 per sprite).
+2. **A 1px `#3b2f22` outline** around every silhouette; inner details 1px, never anti-aliased.
+3. **Light from the top-left**: highlights top-left, shading bottom-right.
+4. **Native grids**: icons 16×16, animals 32×32 (chicken 16×16, calf 24×24), characters 16×24, props 16/24/32/48 px, 1px transparent margin.
+5. **Whole-number scales only** (×2 on the farm, ×4 for hero shots; ×1.5 for 24px HUD icons is the one exception) and always `image-rendering: pixelated`.
+6. **Health is a palette swap, not a new drawing**: natural = healthy, green body (`#d9efb4`) = sick or recovering, lilac (`#ece0f7`) = weak (went hungry).
+7. **Never round, blur or rotate a sprite.** Flip with `scaleX(-1)` to face left.
 
-| State | Color | Meaning |
+## What changed when the pack was replaced (2026-12-03)
+
+- Animals: one walk strip per type **and** health, so pigs, sheep and chickens now change colour with health like the cows (no more CSS hue filter). Chickens walk instead of pecking.
+- Wildlife: the pack's bunnies, cats, mouse, fox and birds are gone; a few ducks waddle around and bees fly over.
+- Props: tall grass and berries → bushes, rocks → bushes, lamp → a wheat sign, bench/sack → barrel and seed bag, nests → eggs on the floor.
+- Farmer: a 2-frame blink (he faces the player) moved along the same 24s path, with little hops while walking.
+- Farm computer: one still sprite (the old 3-frame plant computer animation is gone).
+- News: basket + newspaper icons; the news page is the panel 9-slice with a masthead; the plane strip already faces right (no rotation).
+- Death cutscene and game over: no graveyard backdrop, blood or zombie hand any more (no art for them, and the design rule is "told gently"). A CSS night sky with a moon over grass tiles, the animal's `-weak` sprite, and the new gravestone with flowers.
+
+## Not in this repository
+
+| Asset | Source | Licence |
 |---|---|---|
-| Healthy | brown (cow/sheep) / pink (pig) | Fed this year |
-| Sick | green | Underfed 1 year |
-| Dying | purple | Underfed 2 years in a row → leaves the farm |
+| Font `public/assets/fonts/PixelOperator8(-Bold).ttf` (referenced by `src/index.css` and `pitch.html`; falls back to monospace) | "Pixel Operator" by Jayvee Enaguas | CC0 |
+| Cow moo `sounds/moo.ogg` | "Mudchute cow 1" by Secretlondon, Wikimedia Commons | CC BY-SA 3.0 |
+| Pig oink, sheep baa, hen cluck `sounds/{oink,baa,cluck}.mp3` | SoundBible.com #1220, #1012, #1022 | CC BY 3.0 |
+| Music loop `sounds/music_lite.wav` | SuperRetroRanch pack | not redistributable |
+| Death sting `gore/sting.wav` | "Bassy 11", Horror Hit Soundpack 1, OpenGameArt | CC0 |
 
-### Death-cutscene + computer packs (downloaded 2026-11-29, ⚠️ licence TBD)
+`sound.js` synthesizes every sound when its file is missing, so the game is fully playable without them.
 
-External packs Ariane downloaded; **source/licence still to confirm before the demo** (ask Ariane for the itch.io/OpenGameArt links, then fill this in).
+## README media (`.github/readme/`)
 
-| Folder | Files | Use | Licence |
-|---|---|---|---|
-| `graveyard/` | gravestones, zombie hand, shovel, stones, fences, flowers, trees, `parallax/bg.png` (night cemetery), tileset | **Death cutscene** (RIP tombstone, dark B&W backdrop) | "2D 16px Graveyard" by **segart** (itch.io) — verify terms |
-| `gore/blood_splatter.png` | 7-frame red blood splat (224×32) | **Death cutscene** — the splat (stays red / Sin City) | **CC0** — OpenGameArt "Simple blood splatter" |
-| `gore/sting.wav` | deep horror hit ("Bassy 11") | **Death cutscene** — the sting on death | **CC0** — OpenGameArt "Horror Hit Soundpack 1" |
-| `computer/plant/` | `Computer Plant *.png` | Decoration for the **Computer modal** (UI/Soukaina's screen) | ⚠️ TBD (ask Ariane) |
-| `computer/icons/` | `buttons.png`, `file_icons.png`, `panels.png` | Icons for the **Computer modal** (UI/Soukaina's screen) | ⚠️ TBD (ask Ariane) |
+Screenshots and GIFs of the running game and of `pitch.html` (rendered in English), regenerated from real engine states with the new art. `slide-stack.png` has no sprites and was kept.
 
-## Where files go
+## Pitch deck (`public/pitch.html`)
 
-```
-public/assets/
-├── fonts/
-├── tiles/                        ← ground, fences, trees, rocks, water PNGs
-├── sprites/
-│   ├── cow/                      ← brown (healthy), green (sick), purple (dying)
-│   ├── pig/                      ← pink (healthy), green (sick), purple (dying)
-│   ├── sheep/                    ← brown (healthy), green (sick), purple (dying)
-│   ├── bird/                     ← idle + nest
-│   ├── crops/                    ← wheat growth + icon
-│   ├── coin.png
-│   ├── heart.png
-│   ├── building.png
-│   ├── objects_01.png
-│   └── objects_02.png
-├── graveyard/                   ← death-cutscene pack (tombstones, zombie hand, night bg) — segart (itch.io)
-├── gore/                        ← blood_splatter.png + sting.wav (CC0, death cutscene)
-├── computer/                    ← Computer-modal pack (plant + icons), UI's screen — licence TBD
-└── sounds/
-    ├── music_lite.wav           ← mono 16kHz ~2MB (big originals removed)
-    └── moo.ogg                  ← real cow moo (CC BY-SA 3.0, see Credits)
-```
+Self-contained 9-slide deck (no build, no library, no network) that reuses the sprites via relative `assets/...` paths. Slide 1 is a living farm at 3×; the last slide is the asset library, rendered from the `ASSETS` list in the page's script (add a sprite there to show it).
 
-Reference them from code as `/assets/...` (Vite serves `public/` at the root). Pixel art: add `image-rendering: pixelated` when scaling.
-
-## Credits
-
-Keep the README "Credits" section updated with every external asset and its licence.
-
-- **Cow moo** (`public/assets/sounds/moo.ogg`): "Mudchute cow 1" by Secretlondon, via Wikimedia Commons, licensed **CC BY-SA 3.0** — https://commons.wikimedia.org/wiki/File:Mudchute_cow_1.ogg . Downsampled music loop is from the SuperRetroRanch pack (check its licence).
-- **Pig oink, sheep baa, hen cluck** (`public/assets/sounds/{oink,baa,cluck}.mp3`): SoundBible.com sounds #1220, #1012, #1022, licensed **CC BY 3.0** (Attribution 3.0, per `src/scene/sound.js`). ⚠️ Author names still to add: CC BY requires them.
-- **README media** (`.github/readme/`): screenshots and GIFs of the running game and of `pitch.html` (rendered in English), regenerated from real engine states. They show the game, not the raw sprite sheets.
-- **Death cutscene** — blood: "Simple blood splatter" (**CC0**, OpenGameArt); sting: "Horror Hit Soundpack 1" (**CC0**, OpenGameArt); tombstone/graveyard: "2D 16px Graveyard" by **segart** (https://segart.itch.io/2d-16px-graveyard-tileset — confirm terms).
-
-### Pitch deck (`public/pitch.html`)
-
-A self-contained 13-slide pitch (no build, no JS library, no network) that reuses the scene sprites, `PixelOperator8` and the game's colours via relative `assets/...` paths. Served at `/pitch.html` by `npm run dev` and `npm run preview` (Vite copies `public/` into `dist/`). Keys: → / Space / click = next, ← = back, F = fullscreen; `#N` in the URL opens slide N. "Open the game" on the demo slide links to `./`. It carries the "Gif" credit on the "Thank you" slide.
-
-- **Slide 1** is a living farm at 3× scale: the card drops in, props pop in one by one (replays each time the slide opens), animals walk and turn inside the fence (`.roam` track + `.face` walker, `wander`/`face` keyframes), coins rise from the pen, birds fly over, chickens peck, a cat sleeps on the bench.
-- **Slide 13 (appendix)** is the asset library: every scene sprite and tile, animated at its real frame count. It's rendered from the `ASSETS` list in the page's script, so add a new sprite there to show it.
-
-### News basket sprites (`public/assets/news/`)
-
-- `plane.png`: `ship_0005.png` from Kenney "Pixel Shmup" (Ships), licence **CC0** (see the pack's `License.txt`). Rotated 90° in CSS to fly right.
-- `newspaper_filled.png`, `newspaper_blank.png`: pixel newspaper sprites supplied by the team (from Downloads: `FilledNewspaper_New2.png`, `BlankNewspaper_New_1.png`); **source/licence to confirm** before publishing. The blank one is the 9-slice background of the two news pages; the filled one is in the farm basket and on the plane banner.
-
-- `newspaper_*_small.png`: the same two sprites box-downscaled to 12×14 px so the papers in the farm basket use the same 3 px-per-pixel grid as `basket.svg`.
-
-**Last updated:** 2026-11-30 — README credits table (all external assets) + SoundBible animal sounds listed; death cutscene assets wired (graveyard, CC0 blood + sting; computer packs licence-TBD); pitch deck; news basket sprites (plane, newspapers, basket).
+**Last updated:** 2026-12-03 — the SuperRetroRanch pack and every other external image replaced by the team's own 184-sprite 8-bit set (shipped publicly); `src/scene/art.js`; gentle death cutscene; README media regenerated.

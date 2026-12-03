@@ -24,4 +24,4 @@ Sounds (hurt, power_up, coin) belong to the farm scene (#4), not this popup.
 - **BREAKING NEWS** (`screens/BreakingNews.jsx`): red bubble popping out at the start of the year (`game.breaking`); *Got it* → `dismissBreaking`.
 - **Sick animals / the vet:** a cow gets sick from the `sick` event (scenario or the random `vet` event) **or from hunger** (unfed at year end → sick, `lastResults.becameSick`). The **shop always has a Vet row**: one *Treat ($X)* button per sick animal → `treatAnimal(state, id)` (**cash only**; works in the year and at the event). Treated = no milk this year, then healthy. Untreated = no milk and she dies at the end of the next year (`lastResults.died`; `sickAnimals()[i].dying` flags the last year). "One year later" is never blocked.
 
-**Last updated:** 2026-11-29 — scenario events: scripted farmEvent, sick cows, breaking news.
+**Last updated:** 2026-12-03 — title icon by tone: heart (bad), star (good), calendar (neutral).

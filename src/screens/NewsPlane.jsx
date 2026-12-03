@@ -2,6 +2,8 @@
 // Click it to open the news basket. Display only: App decides what clicking does.
 // Docs: docs/modules/news-basket.md
 import { useState } from 'react'
+import Sprite from '../scene/Sprite.jsx'
+import { strip } from '../scene/art.js'
 
 export default function NewsPlane({ count, onOpen }) {
   const [gone, setGone] = useState(false) // after the flight ends, the basket badge keeps the alert
@@ -14,7 +16,7 @@ export default function NewsPlane({ count, onOpen }) {
         </span>
         <span className="newsplane__rope" />
         <span className="newsplane__puffs" aria-hidden="true"><i /><i /><i /></span>
-        <img className="newsplane__plane" src="/assets/news/plane.png" alt="" />
+        <Sprite className="newsplane__plane" src={strip('plane-fly-32x16-2f')} frames={2} w={96} h={48} fps={10} />
       </button>
     </div>
   )

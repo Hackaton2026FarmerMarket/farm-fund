@@ -1,0 +1,3 @@
+# Icons
+
+16×16 objects shown at 24px (×1.5) beside a number, or at 32px in modal titles. What each one stands for in the game: coin = money, hay = feed, heart = health and the vet alert, crate = Shop, sign-wheat = Next year, calendar = year recap, computer = Farm Computer, news-basket and newspaper = the news, piggy-bank and bank = savings, stocks = investments, vet = the vet bill, sun = drought, ribbon = county-fair prize, egg, milk and wool = farm produce, star = retirement score, arrow-up and arrow-down = last year's change, lock = a company not on the market yet, sound-on and sound-off = the mute button. `bubble-hay` and `bubble-heart` (16×18) float above an animal that is hungry or sick.

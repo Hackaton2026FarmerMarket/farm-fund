@@ -3,15 +3,10 @@
 import { useState } from 'react'
 import { stockValue, animalKinds } from '../engine.js'
 import { money } from './Money.jsx'
+import { animalStill, icon } from '../scene/art.js'
 
 const Icon = ({ src, alt }) => <img src={src} alt={alt} className="hud__icon" />
 
-const ANIMAL_ICON = {
-  cow: '/assets/sprites/cow/cow_01_brown_idle_down_32x32.png',
-  pig: '/assets/sprites/pig/pig_01_pink_idle_down_32x32.png',
-  sheep: '/assets/sprites/sheep/sheep_01_brown_brown_wooly_idle_down_32x32.png',
-  chicken: '/assets/sprites/bird/bird_01_idle_right_16x20.png',
-}
 
 export default function HUD({ game, onRestart }) {
   const [confirming, setConfirming] = useState(false)
@@ -37,12 +32,12 @@ export default function HUD({ game, onRestart }) {
         </span>
         {animalKinds(game).map((k) => (
           <span key={k.type} className="hud__item" title={k.label}>
-            <Icon src={ANIMAL_ICON[k.type]} alt={k.label} />
+            <Icon src={animalStill(k.type)} alt={k.label} />
             {k.count}
           </span>
         ))}
         <span className="hud__item" title="Hay bales">
-          <Icon src="/assets/scene/hay.png" alt="Hay" />
+          <Icon src={icon('hay')} alt="Hay" />
           {game.hay}
         </span>
         <button className="hud__reset" onClick={() => setConfirming(true)} title="Start a new game">

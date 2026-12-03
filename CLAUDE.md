@@ -2,7 +2,7 @@
 
 Educational browser game (Vite + React 19, plain JS, no backend). **The game plays a scripted 10-year scenario (`src/data/scenario.json`: real companies 2002–2011 with progressive unlocks 4→6→8→all, BREAKING NEWS bubbles, sick cows to treat or lose) — deterministic.** **No setup page:** the player starts right away at **age 25 with $10,000** and 6 cows (retirement defaults: **65**, goal **$1M**, random hidden start year). Every year they read the news, **feed the cows first**, then buy cows, save (+3%/yr) or invest in **4 companies drawn at random** from the database that year (14 real companies, fictional yearly returns inspired by 2000–2010). **The calendar year is never shown during play**: only *Year N*. A random mid-year event (vet bill, calf, prize…) tests their savings. **At age 65 the game ends**: goal reached → win summary; not reached → what happened, why, and a short education text.
 
-> **Version note:** v2 is fully playable: engine, market, results and retirement summary (branch `v2-play`). The farm scene still uses emoji cows (#4).
+> **Version note:** v2 is fully playable: engine, market, results and retirement summary. All art is the team's own 8-bit SVG set (`public/assets/`, `docs/assets.md`).
 
 **Lessons:** needs first · keep savings for emergencies · don't put all your eggs in one basket · inflation is real · time and steady investing reach big goals.
 
@@ -34,7 +34,7 @@ Educational browser game (Vite + React 19, plain JS, no backend). **The game pla
 | `src/App.jsx` | Holds state, layout, opens modals. Only place with `setState` | shared | `docs/modules/app-shell.md` |
 | `src/screens/` | HUD, ActionBar, NewsPlane + NewsBasket (`docs/modules/news-basket.md`), Shop, Market, Bank, EventPopup, Results, End, Modal | #1 | `docs/modules/<screen>.md` |
 | `src/scene/` | Farm scene, clickable animals, hay, animations | #4 | `docs/modules/farm-scene.md` |
-| `public/assets/` | SuperRetroRanch pack (tiles, sounds) + animal sprites (cow, pig, sheep, chicken) | #4 | `docs/assets.md` |
+| `public/assets/` | The team's own 8-bit art: 184 SVG sprites in 14 groups (animals, strips, icons, companies, farm, tiles…), paths via `src/scene/art.js`. Fonts and sounds are not shipped | #4 | `docs/assets.md` |
 | `docs/` | Knowledge base — start at `docs/README.md` | all | — |
 | `scripts/kb/kb.mjs` | KB sync engine (hooks, pre-commit, CLI) | — | `docs/kb-maintenance.md` |
 

@@ -15,7 +15,8 @@ The KB describes the code **as it is**, plus the contract for parts not built ye
 | Build a screen or the farm | its doc in [modules/](modules/) (board below) |
 | Know the database format (data ↔ engine contract) | [database.md](database.md) |
 | Edit news, multipliers, events, or verify prices | [data.md](data.md) |
-| Find / credit assets, font, sounds | [assets.md](assets.md) |
+| Find / credit assets, font, sounds; pixel-art rules | [assets.md](assets.md) |
+| Pick a next feature (7 options with sprites ready) | [feature-ideas.md](feature-ideas.md) |
 | Know how judges score us + prepare Q&A | [judging.md](judging.md) |
 | Rehearse the demo | [demo.md](demo.md) |
 | Set up, run, test, deploy | [setup.md](setup.md) |

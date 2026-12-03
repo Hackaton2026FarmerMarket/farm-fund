@@ -66,7 +66,7 @@ vet $500 (weight 3) · fence $1,500 (2) · roof $2,000 (1) · calf (2) · fair +
 - Optional `mid_year_percent` per company (forced-sale price; otherwise halfway between 1 and the yearly return).
 - Real historical returns instead of fictional ones, if the team wants the "real history" claim.
 
-**Last updated:** 2026-11-29 — v2: data team file + extras overlay (inflation, recaps, kid texts, news, events).
+**Last updated:** 2026-12-03 — each scripted company has a `logo` (its mark in `public/assets/companies/`); the 14-company file has it for the 6 companies drawn so far.
 
 ## Scenario data (2002–2011)
 

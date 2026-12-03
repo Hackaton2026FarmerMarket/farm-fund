@@ -12,4 +12,4 @@ New stories arrive in a wicker basket that sits **in the farm scene** (left of t
 
 ## Open questions
 
-**Last updated:** 2026-11-29
+**Last updated:** 2026-12-03 — the plane is the `plane-fly-32x16-2f` strip (via `<Sprite>`, faces right), the basket and papers are the `news-basket` / `newspaper` icons, the page is the panel 9-slice.

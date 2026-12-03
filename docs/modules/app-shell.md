@@ -29,7 +29,7 @@ Initial state: `?fake` → `fakeState`; otherwise a new game (age 25, $10,000), 
 - Theme in `index.css`: `--bg --panel --ink --muted --good --bad --border --radius --pixel`; v2 classes at the end of the file (goal bar, stalls, split bar, results table, end sections; `.setup*` classes are unused leftovers). Pixel font from `/assets/fonts/PixelOperator8.ttf` when present.
 - Fits 1280×720.
 
-**Last updated:** 2026-11-29 — no setup page: game starts right away.
+**Last updated:** 2026-12-03 — `index.css` uses the team's own sprites (coin icon, news page = panel 9-slice with a newspaper masthead, tutorial farmer = `farmer-idle` strip at 8x, game over = CSS night sky + gravestone, `.company__logo`).
 
 - 2026-11-29: `App.jsx` shows `BreakingNews` (phase `year` + `game.breaking`); `index.css` adds the breaking bubble, event choice and green sick-animal styles.
 

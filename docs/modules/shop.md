@@ -16,4 +16,4 @@ Engine: `act(buyHay, qty)`, `act(buyCow)`, `canAdvance`, `hungryCount`, `price`,
 - 🐄 Cow: price, yearly milk vs hay cost, herd n / 8; button says why it's disabled (🔒 feed first, pen full).
 - Footer: prices rise every year (inflation).
 
-**Last updated:** 2026-11-29 — v2, dollars.
+**Last updated:** 2026-12-03 — icons: crate (title), vet (Vet row), hay, and each animal's idle sprite.

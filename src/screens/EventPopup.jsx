@@ -3,13 +3,14 @@
 import Modal from './Modal.jsx'
 import { money } from './Money.jsx'
 import { endYear, getCompany } from '../engine.js'
+import { icon } from '../scene/art.js'
 
 const Icon = ({ src, alt }) => <img src={src} alt={alt} className="shop__icon" />
 
 const TITLE_ICON = {
-  bad: '/assets/sprites/heart.png',
-  good: '/assets/scene/chest.png',
-  neutral: '/assets/scene/sign_blank.png',
+  bad: icon('heart'),
+  good: icon('star'),
+  neutral: icon('calendar'),
 }
 const TITLE_LABEL = { bad: 'Uh-oh!', good: 'Good news!', neutral: 'Mid-year' }
 

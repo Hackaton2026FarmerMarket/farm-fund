@@ -13,7 +13,7 @@ The engine reads **one file: `src/data/investment_market.json`** (one import lin
 
 Both become the same normalized shape, so either can be edited freely.
 
-**Overlay (`src/data/extras.json`, contract format)** is merged on top, by calendar year and ticker: `years[]` (inflation, feedShock, recap), `companies[]` (display fields only: emoji, kidText, genericName…), `news[]` (appended), `events[]` (replaces the event list). Overlay entries for a year or ticker the main file doesn't have are ignored (validation warns about unknown tickers). This lets the data team keep editing their file without merge conflicts with text additions.
+**Overlay (`src/data/extras.json`, contract format)** is merged on top, by calendar year and ticker: `years[]` (inflation, feedShock, recap), `companies[]` (display fields only: emoji, logo, kidText, genericName…), `news[]` (appended), `events[]` (replaces the event list). Overlay entries for a year or ticker the main file doesn't have are ignored (validation warns about unknown tickers). This lets the data team keep editing their file without merge conflicts with text additions.
 
 ### Contract format
 
@@ -26,6 +26,7 @@ Both become the same normalized shape, so either can be edited freely.
     {
       "ticker": "AAPL",
       "name": "Apple",
+      "logo": "shiny-fruit",
       "emoji": "🍎",
       "kidText": "Makes computers and music players.",
       "genericName": "a computer maker",
@@ -60,6 +61,7 @@ Both become the same normalized shape, so either can be edited freely.
 | `years[].recap` | | "What happened in the world" lines for the results screen. The engine always adds the year's biggest winner/loser among the companies the player saw (or "every company fell/grew") | only the generated line |
 | `companies[].ticker` | ✔ | Unique id | — |
 | `companies[].name`, `emoji`, `kidText` | ✔ / opt. / ✔ | Shown on the market stall | emoji → 📈 |
+| `companies[].logo` | | The company's 16px mark, a file name in `public/assets/companies/` (`"shiny-fruit"` → `shiny-fruit.svg`); lowercase letters, digits and `-` only (validated) | the emoji is shown |
 | `companies[].genericName` | | "an airline", for younger players | name |
 | `companies[].returns[year].end` | ✔ per listed year | Price at start of next year ÷ price at start of this year (`0.42` = −58%) | company not offered that year; held value unchanged |
 | `companies[].returns[year].mid` | | Price at mid-year ÷ start of year (forced sales) | `1 + (end − 1) / 2` |
@@ -90,7 +92,7 @@ Check your edits with `npm test` (or `node -e "import('./src/database.js').then(
 
 `rounds.json` and `companies.json` (v1, 2020–2022) are no longer read by the engine. `companies.json` is still imported by the v1 Market screen until #1 moves it to `offeredCompanies(game)`; then #2 can delete both.
 
-**Last updated:** 2026-11-29 — extras.json overlay; recap = data lines + generated winner/loser.
+**Last updated:** 2026-12-03 — optional `companies[].logo` (the company mark in `public/assets/companies/`); extras.json overlay; recap = data lines + generated winner/loser.
 
 ## Scenario file (`src/data/scenario.json`, contract format)
 

@@ -1,6 +1,6 @@
 // Farm scene: grass field, farmhouse in the middle, 4 fenced pens around it,
-// trees/rocks/props at the edges, the "Stocks & Bank" board and the hay counter.
-// Art: SuperRetroRanch pack, cropped into public/assets/scene/ (see docs/assets.md).
+// trees/bushes/props at the edges, the farm computer and the news basket.
+// Art: the team's own 8-bit sprites in public/assets/ (src/scene/art.js, docs/assets.md).
 // Docs: docs/modules/farm-scene.md
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Animal from './Animal.jsx'
@@ -11,9 +11,11 @@ import { useGameSounds } from './useGameSounds.js'
 import { play } from './sound.js'
 import { feedAnimal, feedType, hayFor } from '../engine.js'
 import { CONFIG } from '../config.js'
+import { animalWalk, farm, healthOf, icon, WALK_FRAME } from './art.js'
 import './Farm.css'
 
-const S = (name) => `/assets/scene/${name}.png`
+const HAY = icon('hay')
+const CRATE = icon('crate')
 
 // When a cow leaves the herd, play the dramatic death cutscene. ON by default (team
 // decision to reverse "animals never die"); add ?soft to the URL for the gentle version.
@@ -27,26 +29,26 @@ const PENS = [
   { type: 'chicken', label: 'Chickens', position: 'bottom-right' },
 ]
 
-// Decorative nests sitting in the Chickens pen floor (positions are % of the pen ground).
-const CHICKEN_NESTS = [
+// Eggs laid on the Chickens pen floor, behind the hens (positions are % of the pen ground).
+const CHICKEN_EGGS = [
   { left: '4%', bottom: '8%' },
   { right: '8%', top: '12%' },
 ]
 
-// Purely decorative props: [sprite, css class modifier]
+// Purely decorative props: [image, css class modifier] (sizes in Farm.css)
 const DECOR = [
-  ['tree_big', 'tree-1'],
-  ['tree_small', 'tree-2'],
-  ['tree_big_orange', 'tree-3'],
-  ['tree_small', 'tree-4'],
-  ['tree_big', 'tree-5'],
-  ['tree_small_orange', 'tree-6'],
-  ['rock_1', 'rock-1'],
-  ['rock_2', 'rock-2'],
-  ['well', 'well'],
-  ['barrel', 'barrel-1'],
-  ['barrel_water', 'barrel-2'],
-  ['lamp', 'lamp'],
+  [farm('tree'), 'tree-1'],
+  [farm('tree'), 'tree-2'],
+  [farm('tree-autumn'), 'tree-3'],
+  [farm('tree'), 'tree-4'],
+  [farm('tree'), 'tree-5'],
+  [farm('tree-autumn'), 'tree-6'],
+  [farm('bush'), 'bush-1'],
+  [farm('bush'), 'bush-2'],
+  [farm('well'), 'well'],
+  [farm('barrel'), 'barrel-1'],
+  [farm('barrel'), 'barrel-2'],
+  [icon('sign-wheat'), 'sign'],
 ]
 
 export default function Farm({ game, act, onOpenComputer, onOpenNews }) {
@@ -79,7 +81,7 @@ export default function Farm({ game, act, onOpenComputer, onOpenNews }) {
     if (!a.fed && game.hay < eats) {
       play('hurt')
       const kind = CONFIG.animals[a.type ?? 'cow']?.label ?? 'Cow'
-      flash(<>A {kind.toLowerCase()} eats {eats} <img className="farm__notice-hay" src={S('hay')} alt="hay" />, you only have {game.hay}. Buy more at the <img className="farm__notice-hay" src="/assets/scene/crate.png" alt="shop" /> shop.</>)
+      flash(<>A {kind.toLowerCase()} eats {eats} <img className="farm__notice-hay" src={HAY} alt="hay" />, you only have {game.hay}. Buy more at the <img className="farm__notice-hay" src={CRATE} alt="shop" /> shop.</>)
       return
     }
     act(feedAnimal, a.id)
@@ -90,10 +92,10 @@ export default function Farm({ game, act, onOpenComputer, onOpenNews }) {
     const need = hungry.reduce((n, a) => n + hayFor(a), 0)
     if (game.hay < Math.min(...hungry.map(hayFor))) {
       play('hurt')
-      flash(<>Not enough <img className="farm__notice-hay" src={S('hay')} alt="hay" />: you have {game.hay}, you need {need}. Buy more at the <img className="farm__notice-hay" src="/assets/scene/crate.png" alt="shop" /> shop.</>)
+      flash(<>Not enough <img className="farm__notice-hay" src={HAY} alt="hay" />: you have {game.hay}, you need {need}. Buy more at the <img className="farm__notice-hay" src={CRATE} alt="shop" /> shop.</>)
       return
     }
-    if (game.hay < need) flash(<>Only some were fed: you have {game.hay} of {need} <img className="farm__notice-hay" src={S('hay')} alt="hay" />.</>)
+    if (game.hay < need) flash(<>Only some were fed: you have {game.hay} of {need} <img className="farm__notice-hay" src={HAY} alt="hay" />.</>)
     act(feedType, type)
   }
 
@@ -105,14 +107,14 @@ export default function Farm({ game, act, onOpenComputer, onOpenNews }) {
       <MuteButton />
       {notice && <div className="farm__notice" role="status">{notice}</div>}
       {dying.length > 0 && <DeathCutscene key={dying.map((a) => a.id).join('-')} animals={dying} onDone={endDeath} />}
-      {DECOR.map(([sprite, mod]) => (
-        <img key={mod} className={`farm__decor farm__decor--${mod}`} src={S(sprite)} alt="" />
+      {DECOR.map(([src, mod]) => (
+        <img key={mod} className={`farm__decor farm__decor--${mod}`} src={src} alt="" />
       ))}
 
       <Decor />
 
       <div className="farmhouse">
-        <img className="farmhouse__building" src={S('farmhouse')} alt="Farmhouse" />
+        <img className="farmhouse__building" src={farm('farmhouse')} alt="Farmhouse" />
         <span className="plaque farmhouse__label">Farm</span>
       </div>
       <Farmer />
@@ -127,27 +129,27 @@ export default function Farm({ game, act, onOpenComputer, onOpenNews }) {
             </span>
             {list.some((a) => !a.fed) && (
               <button type="button" className="pen__feed" onClick={() => feedAll(pen.type, list)} title={`Feed every hungry ${pen.label.toLowerCase()}`}>
-                <img className="farm__notice-hay" src={S('hay')} alt="" /> Feed all
+                <img className="farm__notice-hay" src={HAY} alt="" /> Feed all
               </button>
             )}
             <div className="pen__ground">
-              {pen.type === 'chicken' && CHICKEN_NESTS.map((pos, i) => (
-                <span key={`nest-${i}`} className="pen__nest" style={pos}>
-                  <img className="pen__nest-img" src="/assets/scene/critters/nest.png" alt="" />
-                  <img className="pen__egg" src="/assets/scene/critters/egg.png" alt="" />
-                </span>
+              {pen.type === 'chicken' && CHICKEN_EGGS.map((pos, i) => (
+                <img key={`egg-${i}`} className="pen__egg" style={pos} src={icon('egg')} alt="" />
               ))}
               {list.map((a, i) => {
                 const feed = () => tryFeed(a)
                 const title = a.sick ? `${a.name} is sick: visit the vet in the shop` : a.fed ? a.name : `${a.name} is hungry: click to feed`
-                // Cows: health-coloured sprite. Other animals keep the ambient critters' own motion.
+                // Cows walk in lanes (Animal.jsx). Other animals follow their pen's motion templates.
+                // Both use the same health strips: the colour IS the health (palette swap).
                 if (pen.type === 'cow') return <Animal key={a.id} animal={a} index={i} onClick={feed} />
                 const pool = PEN_CRITTERS[pen.type]
-                const { key: _tplKey, ...tpl } = pool[i % pool.length] // drop the template's own key (we key by animal id)
+                const { fdur = 0.6, ...tpl } = pool[i % pool.length]
+                const size = (WALK_FRAME[pen.type] ?? 32) * 2 // 2x on the farm
                 return (
-                  <Critter key={a.id} {...tpl} id={`${pen.type}-${a.id}`} onClick={feed} title={title} sick={a.sick || a.healing}>
-                    {!a.fed && <img className="animal__bubble" src="/assets/scene/hay.png" alt="" />}
-                    {(a.weak || a.sick) && <img className="animal__alert" src="/assets/sprites/heart.png" alt="" />}
+                  <Critter key={a.id} {...tpl} kind="roam" frames={4} src={animalWalk(pen.type, healthOf(a))} w={size} h={size}
+                    fdur={a.weak ? fdur * 1.7 : fdur} id={`${pen.type}-${a.id}`} onClick={feed} title={title}>
+                    {!a.fed && <img className="animal__bubble" src={icon('bubble-hay')} alt="" />}
+                    {(a.weak || a.sick) && <img className="animal__alert" src={icon('heart')} alt="" />}
                   </Critter>
                 )
               })}
@@ -161,7 +163,7 @@ export default function Farm({ game, act, onOpenComputer, onOpenNews }) {
         <span className="farm__basket-label farm__computer-label">Computer</span>
         <img
           className="farm__computer-sprite"
-          src="/assets/sprites/computer-plant/idle1.png"
+          src={icon('computer')}
           alt="Open Stocks & Bank"
           title="Open the stock market and the bank"
           role="button"
@@ -173,10 +175,10 @@ export default function Farm({ game, act, onOpenComputer, onOpenNews }) {
 
       <button type="button" className="farm__basket" onClick={onOpenNews} title="Read the news basket">
          <span className="farm__basket-icon" aria-hidden="true">
-          <img className="farm__paper farm__paper--1" src="/assets/news/newspaper_old_filled_small.png" alt="" />
-          <img className="farm__paper farm__paper--2" src="/assets/news/newspaper_old_filled_small.png" alt="" />
-          <img className="farm__paper farm__paper--3" src="/assets/news/newspaper_old_blank_small.png" alt="" />
-          <img className="farm__basket-img" src="/assets/news/basket.svg" alt="" />
+          <img className="farm__paper farm__paper--1" src={icon('newspaper')} alt="" />
+          <img className="farm__paper farm__paper--2" src={icon('newspaper')} alt="" />
+          <img className="farm__paper farm__paper--3" src={icon('newspaper')} alt="" />
+          <img className="farm__basket-img" src={icon('news-basket')} alt="" />
         </span>
         <span className="farm__basket-label">News</span>
       </button>
