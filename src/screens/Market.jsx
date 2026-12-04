@@ -8,6 +8,7 @@ import {
   allocation, num, buyStock, canAdvance, isAllIn, lastYearChange, newsFor,
   offeredCompanies, otherHoldings, sellStock, stockValue,
 } from '../engine.js'
+import { companyLogo } from '../scene/art.js'
 
 const AMOUNTS = [1_000, 5_000, 10_000]
 const pct = (x) => `${x >= 0 ? '▲ +' : '▼ −'}${Math.round(Math.abs(x) * 100)}%`
@@ -82,7 +83,7 @@ function Stall({ c, game, act, canBuy, buyAmount, sellOnly = false }) {
   return (
     <div className={sellOnly ? 'stall stall--old' : 'stall'}>
       <div className="stall__head">
-        <span className="stall__emoji">{c.emoji}</span>
+        <span className="stall__emoji">{c.logo ? <img className="company__logo" src={companyLogo(c.logo)} alt="" /> : c.emoji}</span>
         <div>
           <strong>{c.name}</strong>
           <small>{c.sector}</small>

@@ -1,6 +1,7 @@
 // Retirement summary (phase 'end'): won → what went well; not won → what happened and why;
 // always a little education. Play again starts a new game. Docs: docs/modules/end-screen.md
 import { money } from './Money.jsx'
+import { farm } from '../scene/art.js'
 
 const PARTS = [
   ['cash', '🪙 Cash'],
@@ -68,7 +69,7 @@ function GameOver({ end, onRestart }) {
   return (
     <div className="gameover">
       <div className="gameover__grave">
-        <img className="gameover__stone" src="/assets/graveyard/graveStone.png" alt="" draggable="false" />
+        <img className="gameover__stone" src={farm('gravestone')} alt="" draggable="false" />
       </div>
       <h1 className="gameover__title">Game over</h1>
       <p className="gameover__text">Your last animal is gone.</p>

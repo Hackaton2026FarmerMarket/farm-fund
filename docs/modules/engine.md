@@ -118,7 +118,7 @@ Goal (exit 1 if broken): balanced ends richer than allIn and hoarder. So $250k =
 - [ ] Save/continue with localStorage (long games).
 - [ ] With 10 years of data, a 35-year game repeats the cycle 3.5 times: more data years would help (#2).
 
-**Last updated:** 2026-11-29 — start at 25 with $10,000; no setup page (options still accepted for URL demos); sim re-run.
+**Last updated:** 2026-12-03 — `database.js` passes `companies[].logo` through and validates it (file-name characters only); the scenario test checks every logo file exists.
 
 ## Scenario support (v3)
 

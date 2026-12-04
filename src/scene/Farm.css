@@ -1,4 +1,5 @@
-/* Farm scene. Pixel art is 16px tiles drawn at 2-3x with image-rendering: pixelated.
+/* Farm scene. The team's own 8-bit art (SVG, crisp edges), always drawn at a whole-number
+   scale of its native size (16px tiles at 3x, animals at 2x) with image-rendering: pixelated.
    Docs: docs/modules/farm-scene.md */
 
 .farm-area {
@@ -18,7 +19,7 @@
     radial-gradient(ellipse 26% 20% at 82% 52%, rgb(40 90 50 / 0.24), transparent 70%),
     radial-gradient(ellipse 30% 18% at 50% 4%, rgb(255 255 200 / 0.18), transparent 70%),
     radial-gradient(ellipse 24% 18% at 50% 98%, rgb(40 90 50 / 0.22), transparent 70%),
-    url('/assets/scene/grass.png') 0 0 / var(--tile) var(--tile) repeat;
+    url('/assets/tiles-and-ui/grass-tile.svg') 0 0 / var(--tile) var(--tile) repeat;
 }
 .farm img { image-rendering: pixelated; }
 
@@ -68,22 +69,22 @@
   z-index: 2;
   filter: drop-shadow(0 4px 2px rgb(0 0 0 / 0.18));
 }
-.farm__decor--tree-1, .farm__decor--tree-3, .farm__decor--tree-5 { width: 144px; }   /* 48px → 3x */
+.farm__decor--tree-1, .farm__decor--tree-3, .farm__decor--tree-5 { width: 128px; }   /* 32px → 4x */
 .farm__decor--tree-2, .farm__decor--tree-4, .farm__decor--tree-6 { width: 96px; }    /* 32px → 3x */
-.farm__decor--tree-1 { top: -34px; left: -26px; }
+.farm__decor--tree-1 { top: -30px; left: -22px; }
 .farm__decor--tree-2 { top: 40%; left: -30px; }
-.farm__decor--tree-3 { top: -40px; right: -30px; }
+.farm__decor--tree-3 { top: -34px; right: -26px; }
 .farm__decor--tree-4 { top: 38%; right: -34px; }
-.farm__decor--tree-5 { bottom: -40px; left: -38px; }
-.farm__decor--tree-6 { bottom: -22px; right: -24px; }
-.farm__decor--rock-1, .farm__decor--rock-2 { width: 40px; z-index: 1; }
-.farm__decor--rock-1 { top: 3%; left: 40%; }
-.farm__decor--rock-2 { bottom: 3%; right: 38%; }
-.farm__decor--well { width: 72px; top: 15%; left: 50%; transform: translate(-50%, -50%); z-index: 3; }
-.farm__decor--barrel-1, .farm__decor--barrel-2 { width: 40px; z-index: 6; }
-.farm__decor--barrel-1 { top: calc(50% + 36px); left: calc(50% + 74px); }
-.farm__decor--barrel-2 { top: calc(50% + 40px); left: calc(50% + 104px); }
-.farm__decor--lamp { width: 36px; height: 72px; top: calc(50% - 64px); left: calc(50% - 118px); z-index: 6; }
+.farm__decor--tree-5 { bottom: -30px; left: -30px; }
+.farm__decor--tree-6 { bottom: -18px; right: -22px; }
+.farm__decor--bush-1, .farm__decor--bush-2 { width: 32px; z-index: 1; }   /* 16px → 2x */
+.farm__decor--bush-1 { top: 3%; left: 40%; }
+.farm__decor--bush-2 { bottom: 3%; right: 38%; }
+.farm__decor--well { width: 72px; top: 15%; left: 50%; transform: translate(-50%, -50%); z-index: 3; }   /* 24px → 3x */
+.farm__decor--barrel-1, .farm__decor--barrel-2 { width: 32px; z-index: 6; }   /* 16px → 2x */
+.farm__decor--barrel-1 { top: calc(50% + 40px); left: calc(50% + 78px); }
+.farm__decor--barrel-2 { top: calc(50% + 44px); left: calc(50% + 106px); }
+.farm__decor--sign { width: 48px; top: calc(50% - 30px); left: calc(50% - 150px); z-index: 6; }   /* 16px → 3x */
 
 /* ---- Farmhouse (center) ---- */
 .farmhouse {
@@ -98,7 +99,7 @@
   pointer-events: none;
 }
 .farmhouse__building {
-  width: 176px; /* 64px → 2.75x */
+  width: 192px; /* 48×40 → 4x */
   filter: drop-shadow(0 6px 3px rgb(0 0 0 / 0.25));
 }
 .farmhouse__label { margin-top: -6px; font-size: 13px; }
@@ -111,17 +112,17 @@
   display: flex;
   flex-direction: column;
   z-index: 4;
-  /* dirt patch: 3x3 tiles, 9-slice */
+  /* dirt floor: the 16px dirt tile repeated at 3x (it also runs under the transparent border) */
   border: 24px solid transparent;
-  border-image: url('/assets/scene/dirt_9.png') 16 fill / 24px round;
+  background: url('/assets/tiles-and-ui/dirt-tile.svg') 0 0 / 48px 48px repeat;
 }
-/* fence drawn on top of the dirt, 9-slice too */
+/* fence drawn on top of the dirt: a 24px 9-slice with 8px corners, at 3x */
 .pen::after {
   content: '';
   position: absolute;
-  inset: -22px;
-  border: 30px solid transparent;
-  border-image: url('/assets/scene/fence_9.png') 16 / 30px round;
+  inset: -14px;
+  border: 24px solid transparent;
+  border-image: url('/assets/tiles-and-ui/fence-9slice.svg') 33.334% / 24px round;
   pointer-events: none;
   z-index: 0;
 }
@@ -164,19 +165,18 @@
   font-size: 11px;
 }
 
-/* Decorative nests (each with an egg) on the Chickens pen floor, behind the hens. */
-.pen__nest {
+/* Eggs on the Chickens pen floor, behind the hens (16px icon at the 1.5x icon scale). */
+.pen__egg {
   position: absolute;
-  width: 28px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   z-index: 0;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.2));
 }
-.pen__nest img { position: absolute; image-rendering: pixelated; }
-.pen__nest-img { left: 0; bottom: 0; width: 28px; filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.25)); }
-.pen__egg { left: 6px; bottom: 7px; width: 18px; }
 
 
-/* ---- Plant computer (clickable sprite on the grass) ---- */
+/* ---- Farm computer (clickable sprite on the grass) ---- */
 .farm__computer {
   position: absolute;
   top: calc(50% - 13px); /* sprite level with the News basket icon (the basket's label sits below its centre) */
@@ -184,8 +184,8 @@
   transform: translate(50%, -50%);
   transition: transform 0.12s;
   z-index: 7;
-  width: 76px;
-  height: 76px;
+  width: 64px;
+  height: 64px;
 }
 /* Hovering the computer grows the sprite and its label together, like the News basket. */
 .farm__computer:hover { transform: translate(50%, -50%) scale(1.1); }
@@ -198,20 +198,14 @@
   z-index: 2;
 }
 .farm__computer-sprite {
-  width: 76px;
-  height: 76px;
+  width: 64px; /* 16px → 4x */
+  height: 64px;
   image-rendering: pixelated;
   cursor: pointer;
   transition: transform 0.15s;
-  animation: computer-idle 1.2s steps(1) infinite;
   filter: drop-shadow(0 4px 2px rgb(0 0 0 / 0.3));
 }
 .farm__computer-sprite:focus-visible { outline: 3px solid #ffe28a; outline-offset: 4px; border-radius: 4px; }
-@keyframes computer-idle {
-  0%   { content: url('/assets/sprites/computer-plant/idle1.png'); }
-  33%  { content: url('/assets/sprites/computer-plant/idle2.png'); }
-  66%  { content: url('/assets/sprites/computer-plant/idle3.png'); }
-}
 
 /* ---- Hay counter (bottom center) ---- */
 .farm__hay {
@@ -251,16 +245,14 @@
 .animal--hungry:hover { animation-play-state: paused; }
 @keyframes turn { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(-1); } }
 
+/* hay speech bubble (16×18 sprite at 2x) floating above a hungry animal */
 .animal__bubble {
   position: absolute;
-  top: -14px;
-  left: 20px;
-  width: 24px;
-  height: 24px;
-  padding: 2px;
-  background: #fff3d6;
-  border: 2px solid #5b3320;
-  border-radius: 50%;
+  top: -30px;
+  left: calc(50% - 16px);
+  width: 32px;
+  height: 36px;
+  image-rendering: pixelated;
   z-index: 2;
   animation: nudge 1.4s ease-in-out infinite;
 }
@@ -307,22 +299,23 @@
   filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.18));
 }
 
-/* Vegetable plots: small dirt patch with a grid of ripe crops */
+/* Vegetable plot: a row of watered farmland tiles, a ripe crop drawn on each (16px at 3x) */
 .plot {
   position: absolute;
   transform: translateX(-50%);
   display: grid;
-  gap: 0 4px;
-  padding: 2px;
-  border: 16px solid transparent;
-  border-image: url('/assets/scene/dirt_9.png') 16 fill / 16px round;
+  gap: 0;
+  filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.18));
 }
-.plot img { width: 32px; height: 32px; }
-.plot--tall img { height: 64px; }
+.plot img {
+  width: 48px;
+  height: 48px;
+  background: url('/assets/farmland/plot-watered.svg') 0 0 / 48px 48px;
+}
 
 /* Wild animals: size, position and movement come inline from Decor.jsx */
 .critter { position: absolute; }
-.critter__body, .critter__peck { display: block; }
+.critter__body { display: block; }
 .sky { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
 .critter--fly { z-index: 2; filter: drop-shadow(0 14px 2px rgb(0 0 0 / 0.15)); }
 @keyframes critter-fly { from { left: -40px; } to { left: calc(100% + 40px); } }
@@ -330,41 +323,55 @@
 .critter--click { cursor: pointer; }
 .critter--click:hover { animation-play-state: paused; filter: brightness(1.08); }
 .critter--click:focus-visible { outline: 2px solid #ffe28a; border-radius: 4px; }
-/* hens pecking the ground */
-.critter__peck { animation: critter-peck 1.4s ease-in-out infinite; transform-origin: 50% 90%; }
-@keyframes critter-peck { 0%, 60%, 100% { transform: none; } 70%, 85% { transform: translateY(3px) rotate(14deg); } }
 
 /* ===== Farmer ===== */
-/* Combined sheet farmer.png: 3 frames × 12 rows of 32×32 → drawn at 2x (192×768).
-   Rows 0-3 walk (down, left, right, up) · 4-7 water · 8-11 idle. */
+/* Two strips of 16×24 frames drawn at 3x (48×72 per frame), stacked; the 24s loop shows one:
+   farmer-walk-16x24-4f while he walks (a bouncy step: land, left foot up, land, right foot up),
+   farmer-idle-16x24-4f while he stands (breathes in, out, blinks). He walks out of the farmhouse,
+   waters the plot at two spots and goes back. He faces the player, so no flipping. */
 .farmer {
   position: absolute;
   left: calc(50% - 64px);
   top: calc(50% + 66px);
-  width: 64px;
-  height: 64px;
-  margin: -60px 0 0 -32px; /* anchor = feet */
+  width: 48px;
+  height: 72px;
+  margin: -68px 0 0 -24px; /* anchor = feet */
   z-index: 6;
   pointer-events: none;
   filter: drop-shadow(0 3px 1px rgb(0 0 0 / 0.2));
   animation: farmer-path 24s linear infinite;
 }
 .farmer__sprite {
-  width: 100%;
-  height: 100%;
-  background: url('/assets/scene/critters/farmer.png') 0 0 / 192px 768px no-repeat;
+  position: absolute;
+  inset: 0;
+  background: 0 0 / 192px 72px no-repeat;
   image-rendering: pixelated;
-  animation:
-    farmer-step 0.8s step-end infinite,
-    farmer-pose 24s linear infinite;
 }
-/* walk cycle uses all 3 frames as 1-2-3-2 (frame 2 = standing), like the pack's RPG Maker sheets */
-@keyframes farmer-step {
+.farmer__sprite--idle {
+  background-image: url('/assets/animation-strips/farmer-idle-16x24-4f.svg');
+  animation: farmer-idle 2.4s step-end infinite, farmer-standing 24s step-end infinite;
+}
+.farmer__sprite--walk {
+  background-image: url('/assets/animation-strips/farmer-walk-16x24-4f.svg');
+  animation: farmer-walk 0.6s steps(4) infinite, farmer-walking 24s step-end infinite;
+}
+/* idle frames: 0 stand · 1 breathe in (1px lower) · 2 stand · 3 blink */
+@keyframes farmer-idle {
   0%   { background-position-x: 0; }
-  25%  { background-position-x: -64px; }
-  50%  { background-position-x: -128px; }
-  75%  { background-position-x: -64px; }
-  100% { background-position-x: 0; }
+  35%  { background-position-x: -48px; }
+  60%  { background-position-x: 0; }
+  88%  { background-position-x: -144px; }
+  95%, 100% { background-position-x: 0; }
+}
+@keyframes farmer-walk { to { background-position-x: -192px; } }
+/* which strip shows: walking during 8–24%, 40–50% and 66–84% of the path, standing otherwise */
+@keyframes farmer-walking {
+  0% { opacity: 0; } 8% { opacity: 1; } 24% { opacity: 0; } 40% { opacity: 1; }
+  50% { opacity: 0; } 66% { opacity: 1; } 84%, 100% { opacity: 0; }
+}
+@keyframes farmer-standing {
+  0% { opacity: 1; } 8% { opacity: 0; } 24% { opacity: 1; } 40% { opacity: 0; }
+  50% { opacity: 1; } 66% { opacity: 0; } 84%, 100% { opacity: 1; }
 }
 @keyframes farmer-path {
   0%, 8%    { left: calc(50% - 64px);  top: calc(50% + 66px); }
@@ -373,18 +380,6 @@
   50%, 66%  { left: calc(50% + 46px);  top: calc(66% - 2px); }
   74%       { left: calc(50% - 64px);  top: calc(66% - 2px); }
   84%, 100% { left: calc(50% - 64px);  top: calc(50% + 66px); }
-}
-/* which row: idle down → walk down → walk left → water → walk right → water → walk left → walk up → idle */
-@keyframes farmer-pose {
-  0%, 7.99%    { background-position-y: -512px; }
-  8%, 15.99%   { background-position-y: 0; }
-  16%, 23.99%  { background-position-y: -64px; }
-  24%, 39.99%  { background-position-y: -256px; }
-  40%, 49.99%  { background-position-y: -128px; }
-  50%, 65.99%  { background-position-y: -256px; }
-  66%, 73.99%  { background-position-y: -64px; }
-  74%, 83.99%  { background-position-y: -192px; }
-  84%, 100%    { background-position-y: -512px; }
 }
 
 /* ---- News basket (left of the farmhouse, mirrors the Stocks & Bank board) ---- */
@@ -408,23 +403,23 @@
 .farm__basket-icon {
   position: relative;
   display: block;
-  width: 78px;
-  height: 66px;
+  width: 64px;
+  height: 76px;
   filter: drop-shadow(0 5px 2px rgb(0 0 0 / 0.3));
 }
-/* little newspapers sticking out of the basket (pixel sprites) */
+/* little newspapers sticking out of the basket (16px icons at 2x, the basket at 4x) */
 .farm__paper {
   position: absolute;
-  top: 0;
-  width: 36px; /* 12 px sprite x 3 = the same 3px-per-pixel grid as the basket */
+  top: 6px;
+  width: 32px;
   image-rendering: pixelated;
   filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.3));
 }
-.farm__paper--1 { left: 6px; transform: rotate(-16deg); }
-.farm__paper--2 { left: 36px; transform: rotate(14deg); }
-.farm__paper--3 { left: 21px; top: -8px; transform: rotate(-2deg); }
+.farm__paper--1 { left: 2px; }
+.farm__paper--2 { left: 30px; top: 8px; }
+.farm__paper--3 { left: 16px; top: 0; }
 .farm__basket:hover .farm__paper--3 { animation: paper-peek 0.5s ease-in-out infinite alternate; }
-@keyframes paper-peek { to { transform: translateY(-5px) rotate(4deg); } }
+@keyframes paper-peek { to { transform: translateY(-6px); } }
 .farm__basket-label {
   margin-top: -4px;
   padding: 2px 10px;
@@ -452,10 +447,7 @@
   border-radius: 12px;
   animation: pulse 1s ease-in-out infinite;
 }
-.farm__basket-img { position: absolute; left: 0; bottom: 0; width: 78px; image-rendering: pixelated; }
-
-/* Sick or recovering pigs, sheep and chickens turn green, like the cows. */
-.critter--sick .critter__body { filter: hue-rotate(75deg) saturate(1.8) brightness(0.95); }
+.farm__basket-img { position: absolute; left: 0; bottom: 0; width: 64px; image-rendering: pixelated; }
 
 /* "Feed all" button: sits on the pen's fence line, on the same side as the sign. */
 .pen__feed {

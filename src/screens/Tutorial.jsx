@@ -110,7 +110,7 @@ export default function Tutorial({ game, onDone, modal }) {
         )
       })}
       <div className="tutorial__scene">
-        <div className="tutorial__farmer" aria-hidden="true" />
+        <div className={`tutorial__farmer${inIntro && intro === 0 ? ' tutorial__farmer--wave' : ''}`} aria-hidden="true" />
         <div className="tutorial__bubble">
           <h3>{content.title}</h3>
           <p>{content.text}</p>

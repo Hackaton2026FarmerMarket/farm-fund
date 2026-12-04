@@ -19,4 +19,4 @@ Reads `game.lastResults` (shape in [engine.md](engine.md#lastresults)).
 - 🎯 Goal: progress bar, fortune of goal, years to go.
 - Button: **Next year →** (**Continue →** when no animal is left: game over follows), or **Retire 🏖️** when the farmer reached the retirement age.
 
-**Last updated:** 2026-11-29 — v2: age, goal progress, all holdings.
+**Last updated:** 2026-12-03 — heading icons: calendar (title), newspaper (what happened), milk (your farm).

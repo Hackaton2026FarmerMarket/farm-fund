@@ -4,6 +4,7 @@
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
 import * as E from './engine.js'
 import { setDatabase, validateDatabase, normalizeDatabase, rawDatabase, rawExtras, rawScenario } from './database.js'
 import { CONFIG, PHASES } from './config.js'
@@ -389,6 +390,8 @@ test('scenario: valid data, starts at 25 and retires at 35 with its own goal', (
   assert.equal(s.retireAge, 35)
   assert.equal(s.goal, rawScenario.scenario.goal)
   assert.deepEqual(s.offered, ['KO', 'RY', 'NT', 'SU'])
+  // every company has its own mark on the farm computer, and the file exists
+  for (const c of rawScenario.companies) assert.ok(existsSync(new URL(`../public/assets/companies/${c.logo}.svg`, import.meta.url)), `${c.ticker} logo`)
   setDatabase(FIXTURE)
 })
 

@@ -58,6 +58,7 @@ function normalizeBase(input) {
       ticker: c.ticker,
       name: c.name ?? c.ticker,
       emoji: c.emoji ?? guessEmoji(label),
+      logo: typeof c.logo === 'string' ? c.logo : null, // mark in public/assets/companies/<logo>.svg (emoji when null)
       kidText: c.kidText ?? c.description ?? c.sector ?? c.industry ?? '',
       genericName: c.genericName ?? (c.sector ? `a ${String(c.sector).toLowerCase()} company` : c.name),
       delistedAfter: typeof c.delistedAfter === 'number' ? c.delistedAfter : null, // later years: shares are worthless
@@ -153,6 +154,7 @@ export function validateDatabase(input, overlay = null) {
   for (const c of db.companies) {
     if (!c.ticker) errors.push(`A company has no ticker (${c.name}).`)
     if (seen.has(c.ticker)) errors.push(`Duplicate ticker ${c.ticker}.`)
+    if (c.logo !== null && !/^[a-z0-9-]+$/.test(c.logo)) errors.push(`${c.ticker}: logo must be a file name like "shiny-fruit" (got "${c.logo}").`)
     seen.add(c.ticker)
     for (const [year, r] of Object.entries(c.returns)) {
       if (!(typeof r.end === 'number' && r.end > 0)) errors.push(`${c.ticker} ${year}: return must give a positive multiplier (got ${r.end}).`)

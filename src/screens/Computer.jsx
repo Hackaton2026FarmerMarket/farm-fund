@@ -6,8 +6,11 @@ import { money } from './Money.jsx'
 import Modal from './Modal.jsx'
 import { buyShares, sharePrice, sellStock, canAdvance, deposit, withdraw, offeredCompanies, otherHoldings, lastYearChange } from '../engine.js'
 import { CONFIG } from '../config.js'
+import { companyLogo, icon } from '../scene/art.js'
 
-const Coin = () => <img src="/assets/scene/coin.png" alt="" className="computer__coin" />
+const Coin = () => <img src={icon('coin')} alt="" className="computer__coin" />
+// The company's own mark (from the database), or its emoji when it has none.
+const Logo = ({ c }) => (c.logo ? <img src={companyLogo(c.logo)} alt="" className="company__logo" /> : <span className="company__logo">{c.emoji}</span>)
 
 function Stepper({ value, onMinus, onPlus, disableMinus, disablePlus }) {
   return (
@@ -76,7 +79,7 @@ export default function Computer({ game, act, onClose }) {
                   return (
                     <div key={c.ticker} className="stall-row">
                       <div className="stall-row__info">
-                        <strong>{c.name} <span className="stall-row__price">{money(price)}</span></strong>
+                        <strong><Logo c={c} /> {c.name} <span className="stall-row__price">{money(price)}</span></strong>
                         <span className="stall-row__desc">{c.kidText}</span>
                         {change !== null && <span className="stall-row__change" style={{ color: change >= 0 ? 'var(--good)' : 'var(--bad)' }}>
                           Last year: {change >= 0 ? '+' : ''}{Math.round(change * 100)}%
@@ -107,7 +110,7 @@ export default function Computer({ game, act, onClose }) {
                     {held.map((c) => (
                       <div key={c.ticker} className="stall-row">
                         <div className="stall-row__info">
-                          <strong>{c.name}</strong>
+                          <strong><Logo c={c} /> {c.name}</strong>
                         </div>
                         <div className="stall-row__holding">
                           <strong>{money(game.holdings[c.ticker])}</strong>

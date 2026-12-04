@@ -2,15 +2,10 @@
 import Modal from './Modal.jsx'
 import { money } from './Money.jsx'
 import { buyAnimal, buyHay, animalKinds, canTreat, hayNeeded, hungryCount, price, sickAnimals, treatAnimal } from '../engine.js'
+import { animalStill, icon } from '../scene/art.js'
 
 const Icon = ({ src, alt }) => <img src={src} alt={alt} className="shop__icon" />
 
-const ANIMAL_SPRITE = {
-  cow: '/assets/sprites/cow/cow_01_brown_idle_down_32x32.png',
-  pig: '/assets/sprites/pig/pig_01_pink_idle_down_32x32.png',
-  sheep: '/assets/sprites/sheep/sheep_01_brown_brown_wooly_idle_down_32x32.png',
-  chicken: '/assets/sprites/bird/bird_01_idle_right_16x20.png',
-}
 
 export default function Shop({ game, act, onClose }) {
   const hay = price(game.feedPrice)
@@ -18,14 +13,14 @@ export default function Shop({ game, act, onClose }) {
   const sick = sickAnimals(game)
   const need = Math.max(0, hayNeeded(game) - game.hay)
   return (
-    <Modal title={<><Icon src="/assets/scene/crate.png" alt="" /> Shop</>} onClose={onClose}>
+    <Modal title={<><Icon src={icon('crate')} alt="" /> Shop</>} onClose={onClose}>
       <div className="computer">
         <div className="computer__screen">
           <div className="stall-list">
             {/* ---- Vet: always in the shop; one Treat button per sick animal ---- */}
             <div className={`stall-row${sick.length ? ' stall-row--urgent' : ''}`}>
               <div className="stall-row__info">
-                <strong><Icon src="/assets/sprites/heart.png" alt="Vet" /> Vet</strong>
+                <strong><Icon src={icon('vet')} alt="Vet" /> Vet</strong>
                 <span className="stall-row__desc">
                   {sick.length === 0 ? 'All your animals are healthy.' : 'Sick animals give no milk. Untreated, they do not make it.'}
                 </span>
@@ -49,7 +44,7 @@ export default function Shop({ game, act, onClose }) {
             {/* ---- Hay ---- */}
             <div className="stall-row">
               <div className="stall-row__info">
-                <strong><Icon src="/assets/scene/hay.png" alt="Hay" /> Hay</strong>
+                <strong><Icon src={icon('hay')} alt="Hay" /> Hay</strong>
                 <span className="stall-row__desc">{game.hay} bale{game.hay === 1 ? '' : 's'} · {hungry} hungry · cow 5, pig 3, sheep 3, chicken 1 bales</span>
               </div>
               <div className="shop__actions">
@@ -69,7 +64,7 @@ export default function Shop({ game, act, onClose }) {
             {animalKinds(game).map((k) => (
               <div key={k.type} className="stall-row">
                 <div className="stall-row__info">
-                  <strong><Icon src={ANIMAL_SPRITE[k.type] || ''} alt={k.label} /> {k.label}</strong>
+                  <strong><Icon src={animalStill(k.type)} alt={k.label} /> {k.label}</strong>
                   <span className="stall-row__desc">{k.count} / {k.max}</span>
                 </div>
                 <div className="shop__actions">

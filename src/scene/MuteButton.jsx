@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { isMuted, toggleMuted, onMuteChange, play } from './sound.js'
+import { icon } from './art.js'
 import './scene.css' // keeps the scene's CSS (mute button + death cutscene) loaded
 
 // Mute toggle rendered in the corner of the farm. The scene owns all sounds,
@@ -26,7 +27,7 @@ export default function MuteButton() {
       aria-label={muted ? 'Unmute sounds' : 'Mute sounds'}
       title={muted ? 'Unmute' : 'Mute'}
     >
-      {muted ? '🔇' : '🔊'}
+      <img src={icon(muted ? 'sound-off' : 'sound-on')} alt="" />
     </button>
   )
 }

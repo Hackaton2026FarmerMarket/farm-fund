@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src=".github/readme/hero.gif" width="100%" alt="Farm Fund: an animated pixel-art farm with cows, sheep and pigs walking in a pen while gold coins rise out of it. The opening slide of our pitch deck.">
+<img src=".github/readme/hero.gif" width="100%" alt="Farm Fund: an animated pixel-art farm with a cow, a sheep, a pig, a calf and a chicken walking in a pen while gold coins rise out of it, and the news plane flying over. The opening slide of our pitch deck.">
 
 <h3>A pixel-art farm game that teaches kids to manage money<br>with the <em>real</em> stock market of 2002–2011, without ever telling you the year.</h3>
 
@@ -15,7 +15,7 @@
 </div>
 
 > [!IMPORTANT]
-> **This is the public showcase of Farm Fund.** It holds the full code, docs and tests, but **no asset files**: no sprites, sounds, music or fonts. The game uses the *SuperRetroRanch* pixel-art pack by **Gif**, whose licence allows using it in the game but not sharing the files. So the playable version, with all the art, lives in our team's private repository. The GIFs and screenshots below are the real game, and every artist is credited in [Credits](#-credits).
+> **This is the public showcase of Farm Fund, and it's playable.** It holds the full code, docs and tests, and **all of the game's art: 186 original 8-bit sprites drawn by our team** (`public/assets/`). Only the font and the sounds are left out; the game falls back to a monospace font and synthesized sounds. The GIFs and screenshots below show this build.
 
 > ### ✋ Raise your hand if you've ever thought: *“I should have bought Bitcoin when I was 10.”*
 >
@@ -45,9 +45,9 @@ We rarely practice money decisions before they get expensive. Saving, diversifyi
 - **At 35 you retire**, and the game explains *why* you reached your goal or missed it, using what *you* did.
 
 <div align="center">
-  <img src=".github/readme/gameplay.gif" width="100%" alt="Gameplay recording: a BREAKING NEWS bubble about a mad-cow crisis, the player feeds every pen, opens the farm computer, buys Shiny Fruit shares, a calf is born mid-year, and the year recap shows every company going up.">
+  <img src=".github/readme/gameplay.gif" width="100%" alt="Gameplay recording: a BREAKING NEWS bubble about a mad-cow crisis, the player buys hay and feeds every pen, opens the farm computer, buys Shiny Fruit shares, a calf is born mid-year, and the year recap shows the result.">
   <br>
-  <sub><b>Real gameplay, Year 2.</b> The mad-cow crisis breaks · feed every pen · buy <i>Shiny Fruit</i> on the farm computer · a calf is born · one year later, the market has bounced back.</sub>
+  <sub><b>Real gameplay, Year 2.</b> The mad-cow crisis breaks · buy hay and feed every pen · buy <i>Shiny Fruit</i> on the farm computer · a calf is born · one year later, the recap.</sub>
 </div>
 
 ### What makes it more than a budgeting quiz
@@ -95,7 +95,7 @@ stateDiagram-v2
 <table>
   <tr>
     <td width="50%"><img src=".github/readme/screen-tutorial.png" alt="Tutorial: the farmer welcomes you to the farm"></td>
-    <td width="50%"><img src=".github/readme/screen-farm.png" alt="The farm: four pens, every hungry animal shows a hay bubble"></td>
+    <td width="50%"><img src=".github/readme/screen-farm.png" alt="The farm: four pens, every hungry animal shows a hay bubble, the news plane flies over"></td>
   </tr>
   <tr>
     <td align="center"><sub><b>Tutorial.</b> The farmer walks you through your first year.</sub></td>
@@ -110,15 +110,15 @@ stateDiagram-v2
     <td align="center"><sub><b>The news basket.</b> Clues sorted into tech / energy / world.</sub></td>
   </tr>
   <tr>
-    <td><img src=".github/readme/screen-computer.png" alt="The farm computer: stocks with price, last year's change, holdings, and buy steppers"></td>
-    <td><img src=".github/readme/screen-event.png" alt="Mid-year event: a cow hurt her leg and there is no cash for the vet"></td>
+    <td><img src=".github/readme/screen-computer.png" alt="The farm computer: each company with its own pixel mark, price, last year's change, holdings, and buy steppers"></td>
+    <td><img src=".github/readme/screen-event.png" alt="Mid-year event: a cow hurt her leg and needs the vet; she shows green, the sick colour"></td>
   </tr>
   <tr>
-    <td align="center"><sub><b>The farm computer.</b> Share price, last year's change, what you own, and the bank.</sub></td>
-    <td align="center"><sub><b>Mid-year surprise.</b> The vet wants 1,500 in cash. You have 1,494…</sub></td>
+    <td align="center"><sub><b>The farm computer.</b> Each company's own mark, share price, last year's change, what you own, and the bank.</sub></td>
+    <td align="center"><sub><b>Mid-year surprise.</b> Daisy hurt her leg: pay the vet 1,500, or lose her.</sub></td>
   </tr>
   <tr>
-    <td><img src=".github/readme/screen-results.png" alt="Year 7 recap: the crash, every holding before and after, total stocks down 49%"></td>
+    <td><img src=".github/readme/screen-results.png" alt="Year 7 recap: the crash, every holding before and after, total stocks down 52%"></td>
     <td><img src=".github/readme/screen-end.png" alt="Retirement day: what happened, good to know, your fortune"></td>
   </tr>
   <tr>
@@ -221,7 +221,7 @@ const act = (fn, ...args) => setGame((s) => fn(s, ...args))
 | **Database-driven, validated content** | No ticker, year or event is hard-coded. `database.js` auto-detects **two data formats**: the data arrived in a different shape than planned, so we wrote an adapter instead of a rewrite. `validateDatabase()` runs in the tests, so broken data fails the build, not the demo. |
 | **Every number in `config.js`** | Prices, milk, interest, inflation fallback, vet costs, star thresholds. We rebalanced the economy with the simulator without touching game code. |
 | **Versioned `localStorage` save** | Refresh and you're exactly where you were. Bumping `SAVE_VERSION` drops saves from an older state shape instead of crashing. |
-| **Pixel art in pure CSS** | Sprite strips animated with `steps()`, fences and fields drawn with `border-image` 9-slices, `image-rendering: pixelated`. No canvas, no game engine. |
+| **Pixel art in pure CSS** | Our own SVG sprites (crisp edges, whole-number scales), strips animated with `steps()`, fences and panels drawn with `border-image` 9-slices, health shown as a palette swap. No canvas, no game engine. |
 | **Web Audio API** | Real animal samples, with synthesized fallbacks, behind a mute button. |
 
 ### 🧪 Tested, not just demoed
@@ -285,7 +285,7 @@ npm run dev        # → http://localhost:5173
 | `npm run build` / `npm run preview` | Static production build in `dist/` (works offline, deploys anywhere) |
 | `npm run kb:check` / `npm run kb:status` | Stale docs / team status board |
 
-> **🎨 No assets in this repository.** `public/assets/` is empty on purpose (see [why](public/assets/README.md)). The engine, the tests (`npm test`), the simulator and the build all work, but the game runs without its art, sounds and font. The GIFs and screenshots above show the full game.
+> **🎨 All the art is here.** `public/assets/` holds our 186 original sprites ([what's inside](public/assets/README.md)). The font and the sounds are not included: the game uses a monospace fallback and synthesized sounds, and plays end to end.
 
 <details>
 <summary><b>📁 Project map</b></summary>
@@ -299,11 +299,11 @@ src/
 ├── data/              scenario.json · investment_market.json · extras.json
 ├── App.jsx            the only setState, modals, versioned save
 ├── screens/           HUD, computer (stocks + bank), shop, news basket, events, results, end
-├── scene/             pixel farm, animals, decor, sounds, death cutscene
+├── scene/             pixel farm, animals, decor, sounds, death cutscene, art.js (every sprite path)
 └── mock/fakeState.js  a full fake state to build UI before the engine exists
 public/
 ├── pitch.html         the pitch deck: one self-contained file
-└── assets/            empty in this public repo (art, fonts and sounds: see Credits)
+└── assets/            our own 8-bit art: 186 SVG sprites (no fonts or sounds)
 scripts/
 ├── simulate.mjs       the balance simulator
 └── kb/kb.mjs          the knowledge-base sync engine (hooks, pre-commit, CLI)
@@ -318,7 +318,7 @@ Start with [`CLAUDE.md`](CLAUDE.md) (the 2-minute brief and golden rules) or [`d
 
 ## 🎬 The pitch deck
 
-[`public/pitch.html`](public/pitch.html) is a single HTML file: no build, no library, no network. It reuses the game's own sprites and font, and slide 1 is a living farm made only of CSS animations (it's the GIF at the top of this page). Open it at `localhost:5173/pitch.html`, then use **→ / Space / click** for next, **←** for back, **F** for fullscreen, and `#N` in the URL to jump to slide *N*.
+[`public/pitch.html`](public/pitch.html) is a single HTML file: no build, no library, no network. It reuses the game's own sprites, and slide 1 is a living farm made only of CSS animations (it's the GIF at the top of this page). Open it at `localhost:5173/pitch.html`, then use **→ / Space / click** for next, **←** for back, **F** for fullscreen, and `#N` in the URL to jump to slide *N*.
 
 <table>
   <tr>
@@ -338,7 +338,7 @@ Start with [`CLAUDE.md`](CLAUDE.md) (the 2-minute brief and golden rules) or [`d
 
 - **Classroom mode.** A teacher shares one game, the whole class plays the same market, then everyone compares debriefs.
 - **More history.** The engine already supports a 14-company random mode and longer games. Adding years is a data-only change.
-- **Deeper farm.** Crops, loans with interest, more animal types (the sprites are already in the pack).
+- **Deeper farm.** Seven options, each with its sprites already drawn: weather and seasons, a farmers' market, bank loans, insurance, badges, a rumor-or-fact news desk, new animals and buildings. See [`docs/feature-ideas.md`](docs/feature-ideas.md).
 - **Translations**, French first. Almost all player text lives in the data files.
 
 ---
@@ -358,22 +358,22 @@ Start with [`CLAUDE.md`](CLAUDE.md) (the 2-minute brief and golden rules) or [`d
 
 ## 🎨 Credits
 
-Farm Fund stands on the work of these artists. Thank you! These files are used in the game, but **none of them are included in this public repository**.
+**All the art in this repository is ours.** Every sprite, tile, icon and company mark in `public/assets/` was drawn from scratch for Farm Fund by the team (186 SVG sprites on one 27-colour palette). No pixel is traced from another pack or from a company's real logo.
+
+The hackathon build used the *SuperRetroRanch* pack by **Gif**, a few CC0 sprites (Kenney, OpenGameArt) and a graveyard tileset by **segart**; thank you to them. None of it is used any more.
+
+These are used by the game but **not included in this repository**:
 
 | Asset | Author | Licence |
 |---|---|---|
-| **SuperRetroRanch** pack: farm tiles, animals (cows, pigs, sheep, birds), farmer, crops, buildings, props, coins, music loop | **Gif**, *Super Retro World* series ([itch.io](https://gif-superretroworld.itch.io)) | Commercial licence. Credit to **Gif**. The files may not be redistributed. |
 | **Pixel Operator** font (`PixelOperator8`) | **Jayvee Enaguas** (HarvettFox96) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Cow moo, *“Mudchute cow 1”* | **Secretlondon**, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mudchute_cow_1.ogg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Pig oink, sheep baa, hen cluck | [SoundBible.com](https://soundbible.com) (sounds #1220, #1012, #1022) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
-| *“2D 16px Graveyard”* tileset (game-over scene) | **segart** ([itch.io](https://segart.itch.io/2d-16px-graveyard-tileset)) | Per the author's itch.io terms |
-| *“Simple blood splatter”* (game-over scene) | [OpenGameArt](https://opengameart.org) | CC0 |
+| Background music loop | **Gif**, *SuperRetroRanch* | Commercial licence, not redistributable |
 | *“Bassy 11”* from *Horror Hit Soundpack 1* (game-over sting) | [OpenGameArt](https://opengameart.org) | CC0 |
-| News plane, from *Pixel Shmup* | **Kenney** ([kenney.nl](https://kenney.nl/assets/pixel-shmup)) | CC0 |
-| Newspaper, farm-computer and UI panel sprites | Gathered by the team | Source and licence being confirmed |
 | Market data: annual price performance, 2002–2011 | [companiesmarketcap.com](https://companiesmarketcap.com) | Used for education |
 
-The art and sounds belong to their authors and are used under their own licences. Company names in the game are kid-friendly parodies, and nothing here is financial advice.
+Company names in the game are kid-friendly parodies, and nothing here is financial advice.
 
 <div align="center">
   <br>

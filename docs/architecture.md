@@ -32,7 +32,7 @@ Full paths on purpose: the KB hook detects new folders by looking for them here.
 | `src/data/` | `investment_market.json` (#2) + `extras.json` overlay | #2 | [data](data.md), [database](database.md) |
 | `src/screens/` | `HUD`, `ActionBar`, `Modal`, `Journal`, `Shop`, `Market`, `Bank`, `EventPopup`, `Results`, `End` | #1 | one doc each in [modules/](modules/) |
 | `src/scene/` | `Farm`, `Cow` (+ future `Hay`, sprites, sound hooks) | #4 | [farm-scene](modules/farm-scene.md) |
-| `public/assets/` | Brackeys pack, fonts, sounds, cow sprites | #4 | [assets](assets.md) |
+| `public/assets/` | The team's own 8-bit SVG art (paths via `src/scene/art.js`); fonts and sounds not shipped | #4 | [assets](assets.md) |
 | `scripts/simulate.mjs` | Balance simulation (`npm run sim`) | #3 | [engine](modules/engine.md#simulation) |
 | `scripts/kb/` | KB sync engine | — | [kb-maintenance](kb-maintenance.md) |
 | `docs/` | Knowledge base | all | [README](README.md) |
@@ -86,7 +86,7 @@ No setup screen. URL params (`?start=&retire=&goal=&seed=`) set a repeatable gam
 
 None (refresh = new game). Optional stretch: save `game` to `localStorage` in `App.jsx`.
 
-**Last updated:** 2026-11-29 — setup screen removed; game starts at 25 with $10,000.
+**Last updated:** 2026-12-03 — `public/assets/` = the team's own 186 SVG sprites; screens get every image path from `src/scene/art.js`.
 
 - 2026-11-29: new `src/screens/BreakingNews.jsx` (breaking-news bubble) and `src/data/scenario.json` (default scripted scenario).
 

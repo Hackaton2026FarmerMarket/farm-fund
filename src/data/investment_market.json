@@ -16,6 +16,7 @@
     {
       "ticker": "ABX",
       "name": "Golden Digger",
+      "logo": "golden-digger",
       "category": "natural_resources",
       "sector": "Gold",
       "initial_price": 45.00,
@@ -48,6 +49,7 @@
     {
       "ticker": "MSFT",
       "name": "Mega Soft",
+      "logo": "mega-soft",
       "category": "company",
       "sector": "Technology",
       "initial_price": 65.00,
@@ -56,6 +58,7 @@
     {
       "ticker": "AAPL",
       "name": "Shiny Fruit",
+      "logo": "shiny-fruit",
       "category": "company",
       "sector": "Technology",
       "initial_price": 25.00,
@@ -72,6 +75,7 @@
     {
       "ticker": "BB",
       "name": "BerryPhone",
+      "logo": "berryphone",
       "category": "company",
       "sector": "Mobile Technology",
       "initial_price": 40.00,
@@ -88,6 +92,7 @@
     {
       "ticker": "BBD.B",
       "name": "SkyTrain Works",
+      "logo": "skytrain-works",
       "category": "company",
       "sector": "Aerospace",
       "initial_price": 15.00,
@@ -104,6 +109,7 @@
     {
       "ticker": "SU",
       "name": "Sunny Oil",
+      "logo": "sunny-oil",
       "category": "company",
       "sector": "Oil and Gas",
       "initial_price": 35.00,

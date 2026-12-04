@@ -4,6 +4,7 @@ import Modal from './Modal.jsx'
 import { money } from './Money.jsx'
 import { continueGame, getCompany, isGameOver } from '../engine.js'
 import { CONFIG } from '../config.js'
+import { icon } from '../scene/art.js'
 
 const Icon = ({ src, alt }) => <img src={src} alt={alt} className="shop__icon" />
 const pct = (x) => `${x >= 0 ? '+' : ''}${Math.round(x * 1000) / 10}%`
@@ -13,12 +14,12 @@ export default function Results({ game, act }) {
   if (!r) return null
   const stocks = Object.entries(r.stocks)
   return (
-    <Modal title={<><Icon src="/assets/scene/sign_wheat.png" alt="" /> Year {r.turn} recap</>}>
+    <Modal title={<><Icon src={icon('calendar')} alt="" /> Year {r.turn} recap</>}>
       <div className="computer">
         <div className="computer__screen results">
           {r.recap.length > 0 && (
             <div className="results__section">
-              <h3 className="results__heading"><Icon src="/assets/scene/sign_blank.png" alt="" /> What happened</h3>
+              <h3 className="results__heading"><Icon src={icon('newspaper')} alt="" /> What happened</h3>
               <ul className="results__list">
                 {r.recap.map((line) => <li key={line}>{line}</li>)}
               </ul>
@@ -26,7 +27,7 @@ export default function Results({ game, act }) {
           )}
 
           <div className="results__section">
-            <h3 className="results__heading"><Icon src="/assets/scene/hay.png" alt="" /> Your farm</h3>
+            <h3 className="results__heading"><Icon src={icon('milk')} alt="" /> Your farm</h3>
             <div className="results__row">
               <span>Farm produce</span> <strong className="results__up">+{money(r.milk)}</strong>
             </div>

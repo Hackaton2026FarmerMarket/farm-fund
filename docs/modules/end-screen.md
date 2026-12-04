@@ -21,4 +21,4 @@ Reads `game.end` (shape in [engine.md](engine.md#end-retirement-summary)) and `g
 - 📝 Moments to remember: lessons dated by age.
 - Play again → a new game (new random start year).
 
-**Last updated:** 2026-11-29 — game-over variant (no animals left).
+**Last updated:** 2026-12-03 — game over shows the team's gravestone (with flowers, in colour) under a CSS night sky; no graveyard backdrop.
