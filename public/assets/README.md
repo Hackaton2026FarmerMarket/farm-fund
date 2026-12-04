@@ -1,6 +1,6 @@
 # Farm Fund art
 
-Every image here is **original 8-bit art drawn from scratch for Farm Fund** by the team: 184 SVG sprites, tiles and icons. No pixel is traced from or derived from another pack or from any company's real logo, so the team owns it and it can be shared.
+Every image here is **original 8-bit art drawn from scratch for Farm Fund** by the team: 186 SVG sprites, tiles and icons. No pixel is traced from or derived from another pack or from any company's real logo, so the team owns it and it can be shared.
 
 Each file is drawn at 4× its native pixel size with crisp edges: show it at a whole-number scale with `image-rendering: pixelated`. Animation strips put their frames side by side (`cow-walk-32x32-4f` = four 32×32 frames). Every folder has a `README.md` with its usage notes, and [docs/assets.md](../../docs/assets.md) has the pixel-art rules and where each sprite is used.
 

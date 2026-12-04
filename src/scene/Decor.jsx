@@ -139,11 +139,13 @@ export const PEN_CRITTERS = {
   ],
 }
 
-// The farmer: walks out of the farmhouse, waters the corn plot, goes back inside. Loop in CSS.
+// The farmer: walks out of the farmhouse, waters the corn plot, goes back inside. Loop in CSS:
+// the walk strip shows while he moves, the idle strip (breathe + blink) while he stands.
 export function Farmer() {
   return (
     <div className="farmer" aria-hidden="true">
-      <div className="farmer__sprite" />
+      <div className="farmer__sprite farmer__sprite--idle" />
+      <div className="farmer__sprite farmer__sprite--walk" />
     </div>
   )
 }

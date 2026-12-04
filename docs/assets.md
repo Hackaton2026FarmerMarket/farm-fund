@@ -1,6 +1,6 @@
 # Assets
 
-**Status:** 🟢 the team's own 8-bit art, 184 SVG sprites in `public/assets/` · **Owner:** #4 (scene)
+**Status:** 🟢 the team's own 8-bit art, 186 SVG sprites in `public/assets/` · **Owner:** #4 (scene)
 
 ## Our own art
 
@@ -11,7 +11,7 @@ Each file is an SVG drawn at **4× its native pixel size** with `shape-rendering
 | Folder (`public/assets/…`) | What | Used in the game |
 |---|---|---|
 | `animals/` | Idle stills of cow, pig, sheep, chicken in 3 health states (`-sick`, `-weak`) + calf | HUD, shop rows, death cutscene (`-weak`) |
-| `animation-strips/` | 4-frame walks for every animal and health state, coin spin, farmer blink, news plane, duck, bee, rain/snow, … | Animals in the pens, ducks and bees, farmer, news plane, pitch deck |
+| `animation-strips/` | 4-frame walks for every animal and health state, coin spin, farmer idle / walk / wave, news plane, duck, bee, rain/snow, … | Animals in the pens, ducks and bees, farmer, news plane, pitch deck |
 | `icons/` | 27 objects at 16×16: coin, hay, heart, crate, sign-wheat, calendar, computer, news-basket, newspaper, vet, milk, egg, star, sound on/off, hay and heart speech bubbles, … | HUD, bottom bar, shop, events, recap, mute button, farm computer |
 | `companies/` | One mark per company (a mascot object, never the real logo) | Farm computer rows, via `logo` in the data (`docs/database.md`) |
 | `farm/` | Farmhouse, trees, bush, well, haystack, barrel, gravestone, farmer, crops | Farm scene, game over, pitch deck |
@@ -38,7 +38,7 @@ New sprites must follow these:
 - Animals: one walk strip per type **and** health, so pigs, sheep and chickens now change colour with health like the cows (no more CSS hue filter). Chickens walk instead of pecking.
 - Wildlife: the pack's bunnies, cats, mouse, fox and birds are gone; a few ducks waddle around and bees fly over.
 - Props: tall grass and berries → bushes, rocks → bushes, lamp → a wheat sign, bench/sack → barrel and seed bag, nests → eggs on the floor.
-- Farmer: a 2-frame blink (he faces the player) moved along the same 24s path, with little hops while walking.
+- Farmer (redrawn 2026-12-04, cuter: big sparkly eyes, rosy cheeks, straw hat): three strips, `farmer-idle-16x24-4f` (breathes + blinks), `farmer-walk-16x24-4f` (a bouncy front-facing walk) and `farmer-wave-16x24-2f` (waves hello in the tutorial). On the farm he walks the same 24s path and switches strips when he stops; he faces the player, so no flipping.
 - Farm computer: one still sprite (the old 3-frame plant computer animation is gone).
 - News: basket + newspaper icons; the news page is the panel 9-slice with a masthead; the plane strip already faces right (no rotation).
 - Death cutscene and game over: no graveyard backdrop, blood or zombie hand any more (no art for them, and the design rule is "told gently"). A CSS night sky with a moon over grass tiles, the animal's `-weak` sprite, and the new gravestone with flowers.
@@ -63,4 +63,4 @@ Screenshots and GIFs of the running game and of `pitch.html` (rendered in Englis
 
 Self-contained 9-slide deck (no build, no library, no network) that reuses the sprites via relative `assets/...` paths. Slide 1 is a living farm at 3×; the last slide is the asset library, rendered from the `ASSETS` list in the page's script (add a sprite there to show it).
 
-**Last updated:** 2026-12-03 — the SuperRetroRanch pack and every other external image replaced by the team's own 184-sprite 8-bit set (shipped publicly); `src/scene/art.js`; gentle death cutscene; README media regenerated.
+**Last updated:** 2026-12-04 — the farmer redrawn cuter with idle, walk and wave strips (186 sprites). Before: 2026-12-03 — the SuperRetroRanch pack and every other external image replaced by the team's own 186-sprite 8-bit set (shipped publicly); `src/scene/art.js`; gentle death cutscene; README media regenerated.

@@ -691,18 +691,30 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   max-width: min(640px, calc(100vw - 32px));
   pointer-events: auto;
 }
-/* farmer-idle-16x24-2f: 2 frames of 16×24 → one frame drawn at 8x (128×192); frame 2 is a blink. */
+/* farmer-idle-16x24-4f (breathe + blink) drawn at 8x (128×192 per frame); on the welcome
+   bubble he waves hello instead (farmer-wave-16x24-2f). Whole-pixel steps only, no CSS bob. */
 .tutorial__farmer {
   flex: none;
   width: 128px;
   height: 192px;
-  background: url('/assets/animation-strips/farmer-idle-16x24-2f.svg') 0 0 / 256px 192px no-repeat;
+  background: url('/assets/animation-strips/farmer-idle-16x24-4f.svg') 0 0 / 512px 192px no-repeat;
   image-rendering: pixelated;
   filter: drop-shadow(0 6px 2px rgb(0 0 0 / 0.35));
-  animation: tutorial-bob 1.2s ease-in-out infinite, tutorial-blink 2.4s step-end infinite;
+  animation: tutorial-idle 2.4s step-end infinite;
 }
-@keyframes tutorial-bob { 50% { transform: translateY(-6px); } }
-@keyframes tutorial-blink { 0% { background-position-x: 0; } 92% { background-position-x: -128px; } 100% { background-position-x: 0; } }
+.tutorial__farmer--wave {
+  background-image: url('/assets/animation-strips/farmer-wave-16x24-2f.svg');
+  background-size: 256px 192px;
+  animation: tutorial-wave 0.6s steps(2) infinite;
+}
+@keyframes tutorial-idle {
+  0%   { background-position-x: 0; }
+  35%  { background-position-x: -128px; }
+  60%  { background-position-x: 0; }
+  88%  { background-position-x: -384px; }
+  95%, 100% { background-position-x: 0; }
+}
+@keyframes tutorial-wave { to { background-position-x: -256px; } }
 .tutorial__bubble {
   position: relative;
   margin-bottom: 70px;

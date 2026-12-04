@@ -325,9 +325,10 @@
 .critter--click:focus-visible { outline: 2px solid #ffe28a; border-radius: 4px; }
 
 /* ===== Farmer ===== */
-/* farmer-idle-16x24-2f: 2 frames of 16×24 (a blink) → drawn at 3x (48×72 per frame).
-   He walks out of the farmhouse, waters the plot and goes back: the path moves him, a small
-   hop makes the steps, and the strip blinks. He always faces the player, so no flipping. */
+/* Two strips of 16×24 frames drawn at 3x (48×72 per frame), stacked; the 24s loop shows one:
+   farmer-walk-16x24-4f while he walks (a bouncy step: land, left foot up, land, right foot up),
+   farmer-idle-16x24-4f while he stands (breathes in, out, blinks). He walks out of the farmhouse,
+   waters the plot at two spots and goes back. He faces the player, so no flipping. */
 .farmer {
   position: absolute;
   left: calc(50% - 64px);
@@ -341,18 +342,36 @@
   animation: farmer-path 24s linear infinite;
 }
 .farmer__sprite {
-  width: 100%;
-  height: 100%;
-  background: url('/assets/animation-strips/farmer-idle-16x24-2f.svg') 0 0 / 96px 72px no-repeat;
+  position: absolute;
+  inset: 0;
+  background: 0 0 / 192px 72px no-repeat;
   image-rendering: pixelated;
-  animation:
-    farmer-blink 2s step-end infinite,
-    farmer-hop 24s linear infinite;
 }
-@keyframes farmer-blink {
+.farmer__sprite--idle {
+  background-image: url('/assets/animation-strips/farmer-idle-16x24-4f.svg');
+  animation: farmer-idle 2.4s step-end infinite, farmer-standing 24s step-end infinite;
+}
+.farmer__sprite--walk {
+  background-image: url('/assets/animation-strips/farmer-walk-16x24-4f.svg');
+  animation: farmer-walk 0.6s steps(4) infinite, farmer-walking 24s step-end infinite;
+}
+/* idle frames: 0 stand · 1 breathe in (1px lower) · 2 stand · 3 blink */
+@keyframes farmer-idle {
   0%   { background-position-x: 0; }
-  90%  { background-position-x: -48px; }
-  100% { background-position-x: 0; }
+  35%  { background-position-x: -48px; }
+  60%  { background-position-x: 0; }
+  88%  { background-position-x: -144px; }
+  95%, 100% { background-position-x: 0; }
+}
+@keyframes farmer-walk { to { background-position-x: -192px; } }
+/* which strip shows: walking during 8–24%, 40–50% and 66–84% of the path, standing otherwise */
+@keyframes farmer-walking {
+  0% { opacity: 0; } 8% { opacity: 1; } 24% { opacity: 0; } 40% { opacity: 1; }
+  50% { opacity: 0; } 66% { opacity: 1; } 84%, 100% { opacity: 0; }
+}
+@keyframes farmer-standing {
+  0% { opacity: 1; } 8% { opacity: 0; } 24% { opacity: 1; } 40% { opacity: 0; }
+  50% { opacity: 1; } 66% { opacity: 0; } 84%, 100% { opacity: 1; }
 }
 @keyframes farmer-path {
   0%, 8%    { left: calc(50% - 64px);  top: calc(50% + 66px); }
@@ -361,12 +380,6 @@
   50%, 66%  { left: calc(50% + 46px);  top: calc(66% - 2px); }
   74%       { left: calc(50% - 64px);  top: calc(66% - 2px); }
   84%, 100% { left: calc(50% - 64px);  top: calc(50% + 66px); }
-}
-/* little hops while walking (8–24% and 40–50% and 66–84% of the loop), still while watering */
-@keyframes farmer-hop {
-  0%, 8%, 24%, 40%, 50%, 66%, 84%, 100% { transform: translateY(0); }
-  10%, 14%, 18%, 22%, 42%, 46%, 68%, 72%, 76%, 80% { transform: translateY(-3px); }
-  12%, 16%, 20%, 44%, 48%, 70%, 74%, 78%, 82% { transform: translateY(0); }
 }
 
 /* ---- News basket (left of the farmhouse, mirrors the Stocks & Bank board) ---- */

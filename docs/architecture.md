@@ -86,7 +86,7 @@ No setup screen. URL params (`?start=&retire=&goal=&seed=`) set a repeatable gam
 
 None (refresh = new game). Optional stretch: save `game` to `localStorage` in `App.jsx`.
 
-**Last updated:** 2026-12-03 — `public/assets/` = the team's own 184 SVG sprites; screens get every image path from `src/scene/art.js`.
+**Last updated:** 2026-12-03 — `public/assets/` = the team's own 186 SVG sprites; screens get every image path from `src/scene/art.js`.
 
 - 2026-11-29: new `src/screens/BreakingNews.jsx` (breaking-news bubble) and `src/data/scenario.json` (default scripted scenario).
 

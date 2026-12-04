@@ -15,7 +15,7 @@
 </div>
 
 > [!IMPORTANT]
-> **This is the public showcase of Farm Fund, and it's playable.** It holds the full code, docs and tests, and **all of the game's art: 184 original 8-bit sprites drawn by our team** (`public/assets/`). Only the font and the sounds are left out; the game falls back to a monospace font and synthesized sounds. The GIFs and screenshots below show this build.
+> **This is the public showcase of Farm Fund, and it's playable.** It holds the full code, docs and tests, and **all of the game's art: 186 original 8-bit sprites drawn by our team** (`public/assets/`). Only the font and the sounds are left out; the game falls back to a monospace font and synthesized sounds. The GIFs and screenshots below show this build.
 
 > ### ✋ Raise your hand if you've ever thought: *“I should have bought Bitcoin when I was 10.”*
 >
@@ -285,7 +285,7 @@ npm run dev        # → http://localhost:5173
 | `npm run build` / `npm run preview` | Static production build in `dist/` (works offline, deploys anywhere) |
 | `npm run kb:check` / `npm run kb:status` | Stale docs / team status board |
 
-> **🎨 All the art is here.** `public/assets/` holds our 184 original sprites ([what's inside](public/assets/README.md)). The font and the sounds are not included: the game uses a monospace fallback and synthesized sounds, and plays end to end.
+> **🎨 All the art is here.** `public/assets/` holds our 186 original sprites ([what's inside](public/assets/README.md)). The font and the sounds are not included: the game uses a monospace fallback and synthesized sounds, and plays end to end.
 
 <details>
 <summary><b>📁 Project map</b></summary>
@@ -303,7 +303,7 @@ src/
 └── mock/fakeState.js  a full fake state to build UI before the engine exists
 public/
 ├── pitch.html         the pitch deck: one self-contained file
-└── assets/            our own 8-bit art: 184 SVG sprites (no fonts or sounds)
+└── assets/            our own 8-bit art: 186 SVG sprites (no fonts or sounds)
 scripts/
 ├── simulate.mjs       the balance simulator
 └── kb/kb.mjs          the knowledge-base sync engine (hooks, pre-commit, CLI)
@@ -358,7 +358,7 @@ Start with [`CLAUDE.md`](CLAUDE.md) (the 2-minute brief and golden rules) or [`d
 
 ## 🎨 Credits
 
-**All the art in this repository is ours.** Every sprite, tile, icon and company mark in `public/assets/` was drawn from scratch for Farm Fund by the team (184 SVG sprites on one 27-colour palette). No pixel is traced from another pack or from a company's real logo.
+**All the art in this repository is ours.** Every sprite, tile, icon and company mark in `public/assets/` was drawn from scratch for Farm Fund by the team (186 SVG sprites on one 27-colour palette). No pixel is traced from another pack or from a company's real logo.
 
 The hackathon build used the *SuperRetroRanch* pack by **Gif**, a few CC0 sprites (Kenney, OpenGameArt) and a graveyard tileset by **segart**; thank you to them. None of it is used any more.
 

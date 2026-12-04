@@ -74,14 +74,21 @@
   @keyframes strip { to { transform: translateX(-100%); } }
   .s4 > img { width: 400%; }
   .s2 > img { width: 200%; animation-timing-function: steps(2); }
-  /* farmer-idle-16x24-2f at 4x: he blinks */
+  /* farmer-idle-16x24-4f at 4x: he breathes and blinks · .walk = farmer-walk strip · .wave = farmer-wave strip */
   .farmer {
     display: inline-block;
     width: 64px; height: 96px;
-    background: url('assets/animation-strips/farmer-idle-16x24-2f.svg') 0 0 / 128px 96px;
-    animation: farmer 1.6s steps(2) infinite;
+    background: url('assets/animation-strips/farmer-idle-16x24-4f.svg') 0 0 / 256px 96px;
+    animation: farmer 2.4s step-end infinite;
   }
-  @keyframes farmer { to { background-position: -128px 0; } }
+  @keyframes farmer {
+    0% { background-position: 0 0; } 35% { background-position: -64px 0; } 60% { background-position: 0 0; }
+    88% { background-position: -192px 0; } 95%, 100% { background-position: 0 0; }
+  }
+  .farmer.walk { background-image: url('assets/animation-strips/farmer-walk-16x24-4f.svg'); animation: farmer-walk .6s steps(4) infinite; }
+  @keyframes farmer-walk { to { background-position: -256px 0; } }
+  .farmer.wave { background-image: url('assets/animation-strips/farmer-wave-16x24-2f.svg'); background-size: 128px 96px; animation: farmer-wave .6s steps(2) infinite; }
+  @keyframes farmer-wave { to { background-position: -128px 0; } }
   /* coin-spin-16x16-4f at 3x */
   .coin {
     width: 48px; height: 48px;
@@ -311,7 +318,7 @@
     <span class="prop pop sprite s4" style="left:452px;top:534px;width:48px;height:48px;--d:.95s"><img src="assets/animation-strips/duck-walk-16x16-4f.svg" alt="" style="animation:none"></span>
 
     <!-- the farmer walks the path -->
-    <div class="roam" style="left:150px;top:520px;width:200px"><span class="face" style="animation-duration:12s;animation-delay:-4s"><span class="farmer"></span></span></div>
+    <div class="roam" style="left:150px;top:520px;width:200px"><span class="face" style="animation-duration:12s;animation-delay:-4s"><span class="farmer walk"></span></span></div>
 
     <!-- crop field -->
     <div class="field pop" style="--d:.7s">
@@ -378,7 +385,7 @@
       </div>
       <div class="arrow">›</div>
       <div class="step">
-        <div class="ico"><span class="farmer px" style="width:48px;height:72px;background-size:96px 72px;animation-name:farmer72"></span></div>
+        <div class="ico"><span class="farmer px" style="width:48px;height:72px;background-size:192px 72px;animation-name:farmer72"></span></div>
         <div class="n">05</div><h3>Résultats</h3>
         <p>Un an plus tard : ce qui s’est passé et l’impact de vos choix.</p>
       </div>
@@ -444,7 +451,7 @@
     </div>
     <div class="scene" style="height:110px">
       <img src="assets/farm/tree.svg" style="left:120px;width:96px">
-      <span class="farmer px" style="left:560px"></span>
+      <span class="farmer wave px" style="left:560px"></span>
       <img src="assets/farm/tree-autumn.svg" style="right:120px;width:96px">
     </div>
     <p style="position:absolute;bottom:8px;left:0;right:0;font-size:12px;color:rgba(255,255,255,.7)">Graphismes : pixel art original de l’équipe Farm Fund · Police : PixelOperator8 (CC0)</p>
@@ -455,7 +462,7 @@
     <div class="kicker">Annexe · bibliothèque graphique</div>
     <h2>Tout le décor de la ferme, prêt à l’emploi.</h2>
     <div class="lib" id="lib"></div>
-    <p class="foot" style="margin-top:14px">public/assets · 184 sprites originaux dessinés par l’équipe · aussi : champs, météo, marché, prêts, assurance, badges, bureau des nouvelles, expansion</p>
+    <p class="foot" style="margin-top:14px">public/assets · 186 sprites originaux dessinés par l’équipe · aussi : champs, météo, marché, prêts, assurance, badges, bureau des nouvelles, expansion</p>
   </section>
 
 </div>
@@ -469,7 +476,10 @@
   /* size variants of the animated sprites (keyframes can't use variables in Safari) */
   @keyframes coin64 { to { background-position: -256px 0; } }
   @keyframes coin24 { to { background-position: -96px 0; } }
-  @keyframes farmer72 { to { background-position: -96px 0; } }
+  @keyframes farmer72 {
+    0% { background-position: 0 0; } 35% { background-position: -48px 0; } 60% { background-position: 0 0; }
+    88% { background-position: -144px 0; } 95%, 100% { background-position: 0 0; }
+  }
 </style>
 
 <script>
@@ -491,7 +501,7 @@
       ['farm/farmhouse.svg', 'maison', 48, 40], ['farm/well.svg', 'puits', 24, 24], ['farm/tree.svg', 'arbre', 32, 32],
       ['farm/tree-autumn.svg', 'arbre automne', 32, 32], ['farm/bush.svg', 'buisson', 16, 16], ['farm/haystack.svg', 'botte de foin', 24, 20],
       ['farm/barrel.svg', 'tonneau', 16, 16], ['farm/gravestone.svg', 'pierre tombale', 16, 16],
-      ['animation-strips/farmer-idle-16x24-2f.svg', 'fermier', 16, 24, 2], ['animation-strips/plane-fly-32x16-2f.svg', 'avion des nouvelles', 32, 16, 2],
+      ['animation-strips/farmer-idle-16x24-4f.svg', 'fermier', 16, 24, 4], ['animation-strips/farmer-walk-16x24-4f.svg', 'fermier qui marche', 16, 24, 4], ['animation-strips/farmer-wave-16x24-2f.svg', 'fermier qui salue', 16, 24, 2], ['animation-strips/plane-fly-32x16-2f.svg', 'avion des nouvelles', 32, 16, 2],
       ['animation-strips/coin-spin-16x16-4f.svg', 'pièce', 16, 16, 4], ['animation-strips/bee-fly-8x8-2f.svg', 'abeille', 8, 8, 2],
       ['farm/crop-wheat.svg', 'blé', 16, 16], ['farm/crop-corn.svg', 'maïs', 16, 16], ['farm/crop-carrot.svg', 'carotte', 16, 16],
       ['farm/crop-pumpkin.svg', 'citrouille', 16, 16], ['farm/crop-tomato.svg', 'tomate', 16, 16],

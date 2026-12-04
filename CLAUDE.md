@@ -34,7 +34,7 @@ Educational browser game (Vite + React 19, plain JS, no backend). **The game pla
 | `src/App.jsx` | Holds state, layout, opens modals. Only place with `setState` | shared | `docs/modules/app-shell.md` |
 | `src/screens/` | HUD, ActionBar, NewsPlane + NewsBasket (`docs/modules/news-basket.md`), Shop, Market, Bank, EventPopup, Results, End, Modal | #1 | `docs/modules/<screen>.md` |
 | `src/scene/` | Farm scene, clickable animals, hay, animations | #4 | `docs/modules/farm-scene.md` |
-| `public/assets/` | The team's own 8-bit art: 184 SVG sprites in 14 groups (animals, strips, icons, companies, farm, tiles…), paths via `src/scene/art.js`. Fonts and sounds are not shipped | #4 | `docs/assets.md` |
+| `public/assets/` | The team's own 8-bit art: 186 SVG sprites in 14 groups (animals, strips, icons, companies, farm, tiles…), paths via `src/scene/art.js`. Fonts and sounds are not shipped | #4 | `docs/assets.md` |
 | `docs/` | Knowledge base — start at `docs/README.md` | all | — |
 | `scripts/kb/kb.mjs` | KB sync engine (hooks, pre-commit, CLI) | — | `docs/kb-maintenance.md` |
 
